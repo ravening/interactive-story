@@ -1,0 +1,334 @@
+storyId: muni_and_the_lost_star
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 7
+estimatedDurationMinutes: 8
+characters:
+  - id: muni
+    nameKey: characters.muni
+  - id: twi
+    nameKey: characters.twi
+  - id: owl
+    nameKey: characters.owl
+startBeatId: intro
+
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/intro_night_sky.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: sparkle
+    transitions:
+      next: meet_twi
+
+  - id: meet_twi
+    type: narration
+    illustration: illustrations/sparkling_path.svg
+    textKey: beats.meet_twi.narration
+    audioKey: audio/kn-IN/meet_twi.wav
+    sfx: twinkle
+    transitions:
+      next: find_star_choice
+
+  - id: find_star_choice
+    type: choice
+    illustration: illustrations/choice_path_rock.svg
+    textKey: beats.find_star_choice.prompt
+    hintKey: beats.find_star_choice.hint
+    audioKey: audio/kn-IN/find_star_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: sparkling_path
+          labelKey: beats.find_star_choice.options.sparkling_path
+          illustration: illustrations/sparkling_path.svg
+          setVariable:
+            route: sparkling_path
+        - id: big_rock
+          labelKey: beats.find_star_choice.options.big_rock
+          illustration: illustrations/big_rock.svg
+          setVariable:
+            route: big_rock
+    transitions:
+      branches:
+        sparkling_path: path_scene
+        big_rock: rock_scene
+      onMaxAttempts: path_scene
+
+  - id: path_scene
+    type: narration
+    illustration: illustrations/sparkling_path.svg
+    textKey: beats.path_scene.narration
+    audioKey: audio/kn-IN/path_scene.wav
+    sfx: twinkle
+    transitions:
+      next: gate_sound
+
+  - id: rock_scene
+    type: narration
+    illustration: illustrations/big_rock.svg
+    textKey: beats.rock_scene.narration
+    audioKey: audio/kn-IN/rock_scene.wav
+    sfx: twinkle
+    transitions:
+      next: gate_sound
+
+  - id: gate_sound
+    type: sound_prompt
+    illustration: illustrations/wooden_gate.svg
+    textKey: beats.gate_sound.prompt
+    hintKey: beats.gate_sound.hint
+    audioKey: audio/kn-IN/gate_sound.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: click_click
+          labelKey: beats.gate_sound.choices.click_click
+        - id: clap_action
+          labelKey: beats.gate_sound.choices.clap_action
+    transitions:
+      onSuccess: gate_opens
+      onMaxAttempts: gate_help
+
+  - id: gate_opens
+    type: narration
+    illustration: illustrations/wooden_gate.svg
+    textKey: beats.gate_opens.narration
+    audioKey: audio/kn-IN/gate_opens.wav
+    sfx: gate_open
+    transitions:
+      next: owl_greeting
+
+  - id: gate_help
+    type: narration
+    illustration: illustrations/wooden_gate.svg
+    textKey: beats.gate_help.narration
+    audioKey: audio/kn-IN/gate_help.wav
+    sfx: gate_open
+    transitions:
+      next: owl_greeting
+
+  - id: owl_greeting
+    type: narration
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_greeting.narration
+    audioKey: audio/kn-IN/owl_greeting.wav
+    sfx: twinkle
+    transitions:
+      next: owl_sound_question
+
+  - id: owl_sound_question
+    type: speech_question
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_sound_question.prompt
+    hintKey: beats.owl_sound_question.hint
+    audioKey: audio/kn-IN/owl_sound_question.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: hoot_hoot
+          labelKey: beats.owl_sound_question.choices.hoot_hoot
+    transitions:
+      onSuccess: owl_happy
+      onMaxAttempts: owl_help
+
+  - id: owl_happy
+    type: narration
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_happy.narration
+    audioKey: audio/kn-IN/owl_happy.wav
+    sfx: sparkle
+    transitions:
+      next: stomp_movement
+
+  - id: owl_help
+    type: narration
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_help.narration
+    audioKey: audio/kn-IN/owl_help.wav
+    sfx: sparkle
+    transitions:
+      next: stomp_movement
+
+  - id: stomp_movement
+    type: movement_prompt
+    illustration: illustrations/garden_stomp.svg
+    textKey: beats.stomp_movement.prompt
+    hintKey: beats.stomp_movement.hint
+    audioKey: audio/kn-IN/stomp_movement.wav
+    sfx: stomp
+    interaction:
+      mode: sound_or_speech
+      targetId: stomp_drum
+      requiredTaps: 1
+      maxAttempts: 3
+    transitions:
+      onSuccess: cross_stream_narration
+      onMaxAttempts: cross_stream_narration
+
+  - id: cross_stream_narration
+    type: narration
+    illustration: illustrations/glowing_fruits.svg
+    textKey: beats.cross_stream_narration.narration
+    audioKey: audio/kn-IN/cross_stream_narration.wav
+    sfx: twinkle
+    transitions:
+      next: count_fruits
+
+  - id: count_fruits
+    type: counting
+    illustration: illustrations/glowing_fruits.svg
+    textKey: beats.count_fruits.prompt
+    hintKey: beats.count_fruits.hint
+    audioKey: audio/kn-IN/count_fruits.wav
+    interaction:
+      mode: speech
+      expectedNumber: 3
+      maxAttempts: 3
+      quickChoices:
+        - id: count_2
+          labelKey: beats.count_fruits.choices.two
+          value: "2"
+        - id: count_3
+          labelKey: beats.count_fruits.choices.three
+          value: "3"
+        - id: count_4
+          labelKey: beats.count_fruits.choices.four
+          value: "4"
+    transitions:
+      onSuccess: share_fruit_choice
+      onMaxAttempts: star_help
+
+  - id: star_help
+    type: narration
+    illustration: illustrations/glowing_fruits.svg
+    textKey: beats.star_help.narration
+    audioKey: audio/kn-IN/star_help.wav
+    sfx: sparkle
+    transitions:
+      next: share_fruit_choice
+
+  - id: share_fruit_choice
+    type: choice
+    illustration: illustrations/glowing_fruits.svg
+    textKey: beats.share_fruit_choice.prompt
+    hintKey: beats.share_fruit_choice.hint
+    audioKey: audio/kn-IN/share_fruit_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: twi_friend
+          labelKey: beats.share_fruit_choice.options.twi_friend
+          illustration: illustrations/sparkling_path.svg
+          setVariable:
+            sharedWith: twi
+        - id: owl_grandma
+          labelKey: beats.share_fruit_choice.options.owl_grandma
+          illustration: illustrations/owl_branch.svg
+          setVariable:
+            sharedWith: owl
+    transitions:
+      branches:
+        twi_friend: share_twi_scene
+        owl_grandma: share_owl_scene
+      onMaxAttempts: share_twi_scene
+
+  - id: share_twi_scene
+    type: narration
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.share_twi_scene.narration
+    audioKey: audio/kn-IN/share_twi_scene.wav
+    sfx: sparkle
+    transitions:
+      next: find_star_color_question
+
+  - id: share_owl_scene
+    type: narration
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.share_owl_scene.narration
+    audioKey: audio/kn-IN/share_owl_scene.wav
+    sfx: sparkle
+    transitions:
+      next: find_star_color_question
+
+  - id: find_star_color_question
+    type: speech_question
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.find_star_color_question.prompt
+    hintKey: beats.find_star_color_question.hint
+    audioKey: audio/kn-IN/find_star_color_question.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: yellow_gold
+          labelKey: beats.find_star_color_question.choices.yellow_gold
+    transitions:
+      onSuccess: star_warm_narration
+      onMaxAttempts: star_color_help
+
+  - id: star_warm_narration
+    type: narration
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.star_warm_narration.narration
+    audioKey: audio/kn-IN/star_warm_narration.wav
+    sfx: twinkle
+    transitions:
+      next: star_whisper
+
+  - id: star_color_help
+    type: narration
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.star_color_help.narration
+    audioKey: audio/kn-IN/star_color_help.wav
+    sfx: twinkle
+    transitions:
+      next: star_whisper
+
+  - id: star_whisper
+    type: speech_question
+    illustration: illustrations/star_sky_flight.svg
+    textKey: beats.star_whisper.prompt
+    hintKey: beats.star_whisper.hint
+    audioKey: audio/kn-IN/star_whisper.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: fly_star
+          labelKey: beats.star_whisper.choices.fly_star
+        - id: twinkle_star
+          labelKey: beats.star_whisper.choices.twinkle_star
+    transitions:
+      onSuccess: star_flies_scene
+      onMaxAttempts: star_flies_scene
+
+  - id: star_flies_scene
+    type: narration
+    illustration: illustrations/star_sky_flight.svg
+    textKey: beats.star_flies_scene.narration
+    audioKey: audio/kn-IN/star_flies_scene.wav
+    sfx: sparkle
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/star_home.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: star_friend_badge
+      titleKey: rewards.star_friend_badge.title
+      descriptionKey: rewards.star_friend_badge.description

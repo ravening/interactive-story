@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Golden star glowing inside a pond lotus">
+  <defs>
+    <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="#1C2B47"/>
+  <path d="M0 295 Q400 265 800 295 L800 480 L0 480 Z" fill="#2A5B7C"/>
+  <!-- Gentle pond ripples -->
+  <ellipse cx="520" cy="360" rx="130" ry="38" fill="none" stroke="#93C5FD" stroke-width="2" opacity="0.35">
+    <animate attributeName="rx" values="115;155;115" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.45;0.1;0.45" dur="3.5s" repeatCount="indefinite"/>
+  </ellipse>
+  <!-- Lily pads -->
+  <ellipse cx="260" cy="375" rx="95" ry="28" fill="#3B7A57"/>
+  <ellipse cx="520" cy="360" rx="115" ry="34" fill="#3B7A57"/>
+  <!-- Pink lotus & glowing pulsing star -->
+  <g transform="translate(520,335)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3s" repeatCount="indefinite"/>
+      <ellipse cx="-42" cy="10" rx="34" ry="18" transform="rotate(-20 -42 10)" fill="#F9A8D4"/>
+      <ellipse cx="42" cy="10" rx="34" ry="18" transform="rotate(20 42 10)" fill="#F9A8D4"/>
+      <ellipse cx="0" cy="18" rx="44" ry="20" fill="#F472B6"/>
+      <circle cx="0" cy="-12" r="55" fill="url(#lotusGlow)">
+        <animate attributeName="r" values="46;64;46" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <polygon points="0,-46 10,-24 34,-21 16,-5 21,18 0,6 -21,18 -16,-5 -34,-21 -10,-24" fill="#FBBF24" stroke="#FFFBEB" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" values="-4 0 -12;4 0 -12;-4 0 -12" dur="2.6s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+  </g>
+  <!-- Muni watching joyfully -->
+  <g transform="translate(120,235)">
+    <ellipse cx="88" cy="115" rx="68" ry="50" fill="#8EA6C2"/>
+    <ellipse cx="32" cy="80" rx="32" ry="42" fill="#7892B0"/>
+    <circle cx="88" cy="70" r="42" fill="#9BB3CE"/>
+    <path d="M124 72 Q158 76 154 96 Q148 104 140 96 Q142 84 122 82 Z" fill="#9BB3CE"/>
+    <rect x="46" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+    <rect x="104" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+    <circle cx="102" cy="60" r="5" fill="#1E293B"/>
+    <circle cx="104" cy="58" r="2" fill="#FFFFFF"/>
+  </g>
+</svg>

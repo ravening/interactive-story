@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Wooden garden gate with golden lock">
+  <rect width="800" height="480" fill="#243754"/>
+  <!-- Hedge wall -->
+  <path d="M0 180 Q130 140 260 185 T540 175 T800 185 L800 480 L0 480 Z" fill="#2E5440"/>
+  <path d="M0 375 Q400 350 800 375 L800 480 L0 480 Z" fill="#467259"/>
+  <!-- Wooden gate -->
+  <path d="M275 405 L275 235 Q275 135 400 135 Q525 135 525 235 L525 405 Z" fill="#8B5A3C" stroke="#5C3A24" stroke-width="10"/>
+  <line x1="400" y1="138" x2="400" y2="405" stroke="#5C3A24" stroke-width="5"/>
+  <line x1="335" y1="155" x2="335" y2="405" stroke="#6E442B" stroke-width="3"/>
+  <line x1="465" y1="155" x2="465" y2="405" stroke="#6E442B" stroke-width="3"/>
+  <!-- Golden lock gently jiggling -->
+  <g transform="translate(382,255)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0 18 14;-6 18 14;6 18 14;0 18 14" dur="2.6s" repeatCount="indefinite"/>
+      <circle cx="18" cy="24" r="30" fill="#FDE047" opacity="0.22">
+        <animate attributeName="opacity" values="0.12;0.35;0.12" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <path d="M6 16 L6 6 Q6 -8 18 -8 Q30 -8 30 6 L30 16" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round"/>
+      <rect x="0" y="14" width="36" height="30" rx="8" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2"/>
+      <circle cx="18" cy="27" r="4.5" fill="#451A03"/>
+    </g>
+  </g>
+</svg>

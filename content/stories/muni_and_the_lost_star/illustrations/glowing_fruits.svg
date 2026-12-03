@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Three glowing golden fruits">
+  <rect width="800" height="480" fill="#233654"/>
+  <path d="M0 325 Q400 290 800 325 L800 480 L0 480 Z" fill="#406E54"/>
+  <!-- Lush bush -->
+  <circle cx="300" cy="285" r="90" fill="#2E5942"/>
+  <circle cx="400" cy="255" r="105" fill="#34654B"/>
+  <circle cx="505" cy="285" r="90" fill="#2E5942"/>
+  <!-- 3 Gently glowing & bobbing fruits -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="2.8s" repeatCount="indefinite"/>
+    <circle cx="305" cy="275" r="42" fill="#FDE047" opacity="0.28">
+      <animate attributeName="r" values="36;48;36" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="305" cy="275" r="26" fill="#FBBF24" stroke="#FEF9C3" stroke-width="3"/>
+    <ellipse cx="312" cy="246" rx="10" ry="5" transform="rotate(-25 312 246)" fill="#86EFAC"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,-4;0,0;0,-4" dur="3.1s" repeatCount="indefinite"/>
+    <circle cx="405" cy="225" r="44" fill="#FDE047" opacity="0.28">
+      <animate attributeName="r" values="48;36;48" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="405" cy="225" r="27" fill="#FB923C" stroke="#FEF9C3" stroke-width="3"/>
+    <ellipse cx="412" cy="195" rx="10" ry="5" transform="rotate(-25 412 195)" fill="#86EFAC"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="2.6s" repeatCount="indefinite"/>
+    <circle cx="500" cy="278" r="42" fill="#FDE047" opacity="0.28">
+      <animate attributeName="r" values="36;48;36" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="278" r="26" fill="#FBBF24" stroke="#FEF9C3" stroke-width="3"/>
+    <ellipse cx="507" cy="249" rx="10" ry="5" transform="rotate(-25 507 249)" fill="#86EFAC"/>
+  </g>
+</svg>

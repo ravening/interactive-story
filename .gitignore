@@ -1,0 +1,61 @@
+# ---- Python (backend) ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+backend/.venv/
+.venv/
+venv/
+env/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---- Node / Vite (frontend) ----
+node_modules/
+frontend/dist/
+.vite/
+.vite-cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Local runtime data (not source) ----
+# SQLite sessions, parent PIN hash, and activity logs are per-machine state
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+# Generated TTS cache; story audio under content/ is tracked on purpose
+data/tts_cache/
+
+# ---- Local configuration ----
+.env
+.env.*
+!.env.example
+
+# ---- Editor / OS ----
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- Logs ----
+*.log
+
+tasks

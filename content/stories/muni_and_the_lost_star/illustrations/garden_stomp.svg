@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Stepping stones in the flower garden">
+  <rect width="800" height="480" fill="#2A4063"/>
+  <path d="M0 300 Q400 260 800 305 L800 480 L0 480 Z" fill="#457359"/>
+  <!-- Stepping stones -->
+  <ellipse cx="260" cy="405" rx="58" ry="22" fill="#CBD5E1"/>
+  <ellipse cx="420" cy="390" rx="62" ry="24" fill="#CBD5E1"/>
+  <ellipse cx="585" cy="408" rx="58" ry="22" fill="#CBD5E1"/>
+  <!-- Flowers gently swaying -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-4 120 375;4 120 375;-4 120 375" dur="3.4s" repeatCount="indefinite"/>
+    <circle cx="120" cy="360" r="10" fill="#F9A8D4"/>
+    <circle cx="120" cy="360" r="4" fill="#FDE047"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="4 690 370;-4 690 370;4 690 370" dur="3.2s" repeatCount="indefinite"/>
+    <circle cx="690" cy="355" r="11" fill="#F9A8D4"/>
+    <circle cx="690" cy="355" r="4" fill="#FDE047"/>
+  </g>
+  <!-- Muni playfully bouncing/stomping -->
+  <g transform="translate(175,215)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="1.6s" repeatCount="indefinite"/>
+      <ellipse cx="88" cy="115" rx="66" ry="48" fill="#8EA6C2"/>
+      <ellipse cx="32" cy="80" rx="30" ry="40" fill="#7892B0"/>
+      <circle cx="88" cy="70" r="40" fill="#9BB3CE"/>
+      <path d="M122 72 Q155 62 156 45 Q154 36 144 40 Q142 54 120 60 Z" fill="#9BB3CE"/>
+      <rect x="46" y="135" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <rect x="104" y="125" width="24" height="38" rx="11" fill="#7D96B3"/>
+      <circle cx="102" cy="60" r="5" fill="#1E293B"/>
+      <circle cx="104" cy="58" r="2" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

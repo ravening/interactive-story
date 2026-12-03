@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Fork between sparkling path and big rock">
+  <rect width="800" height="480" fill="#243554"/>
+  <circle cx="150" cy="80" r="2.5" fill="#FFF7D6">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="520" cy="65" r="3" fill="#FFF7D6">
+    <animate attributeName="opacity" values="0.9;0.35;0.9" dur="2.7s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M0 320 Q400 280 800 320 L800 480 L0 480 Z" fill="#3B634E"/>
+  <!-- Left sparkling path -->
+  <path d="M360 480 Q280 390 190 320 L250 320 Q340 390 420 480 Z" fill="#E6D5A9"/>
+  <circle cx="230" cy="340" r="6" fill="#FDE68A">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="270" cy="375" r="7" fill="#FDE68A">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="315" cy="415" r="6" fill="#FDE68A">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;6,-8;0,0" dur="3s" repeatCount="indefinite"/>
+    <circle cx="205" cy="300" r="18" fill="#FBBF24" opacity="0.35"/>
+    <circle cx="205" cy="300" r="7" fill="#FEF08A"/>
+  </g>
+  <!-- Right big rock -->
+  <path d="M440 480 Q490 395 575 340 L630 345 Q555 405 505 480 Z" fill="#C2B59B"/>
+  <path d="M510 355 Q525 235 635 235 Q730 235 735 355 Z" fill="#7D8597"/>
+  <path d="M535 345 Q560 270 635 265 Q685 265 695 345 Z" fill="#9299A9"/>
+  <path d="M525 352 Q565 330 610 352 Z" fill="#4E7A5B"/>
+  <!-- Signpost -->
+  <rect x="392" y="295" width="16" height="115" rx="5" fill="#7C5836"/>
+  <path d="M315 305 L395 305 L395 335 L315 335 L295 320 Z" fill="#D9A05B"/>
+  <path d="M405 325 L485 325 L505 340 L485 355 L405 355 Z" fill="#C68B49"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Wise Grandma Owl on a moonlit banyan branch">
+  <rect width="800" height="480" fill="#1E2D4A"/>
+  <circle cx="140" cy="80" r="2.5" fill="#FFF7D6">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3.1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="670" cy="75" r="38" fill="#FEF08A" opacity="0.9"/>
+  <circle cx="685" cy="68" r="32" fill="#1E2D4A"/>
+  <path d="M0 360 Q400 325 800 365 L800 480 L0 480 Z" fill="#3B634E"/>
+  <!-- Tree trunk and branch -->
+  <rect x="65" y="110" width="68" height="370" rx="16" fill="#5C4033"/>
+  <path d="M110 215 Q310 190 520 225" stroke="#5C4033" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <circle cx="150" cy="120" r="80" fill="#2A4E3B"/>
+  <circle cx="270" cy="110" r="70" fill="#234232"/>
+  <circle cx="430" cy="130" r="65" fill="#2A4E3B"/>
+  <!-- Grandma Owl gently nodding and blinking -->
+  <g transform="translate(390,128)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-2 48 90;2 48 90;-2 48 90" dur="3.6s" repeatCount="indefinite"/>
+      <ellipse cx="48" cy="52" rx="34" ry="42" fill="#A17C5B"/>
+      <ellipse cx="48" cy="62" rx="22" ry="26" fill="#E6D5B8"/>
+      <circle cx="35" cy="34" r="13" fill="#FFFBEB"/>
+      <circle cx="61" cy="34" r="13" fill="#FFFBEB"/>
+      <ellipse cx="35" cy="34" rx="5" ry="5" fill="#1E293B">
+        <animate attributeName="ry" values="5;5;5;0.6;5" keyTimes="0;0.45;0.85;0.92;1" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="61" cy="34" rx="5" ry="5" fill="#1E293B">
+        <animate attributeName="ry" values="5;5;5;0.6;5" keyTimes="0;0.45;0.85;0.92;1" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+      <polygon points="48,40 42,50 54,50" fill="#F59E0B"/>
+      <circle cx="35" cy="34" r="15" fill="none" stroke="#D97706" stroke-width="2.5"/>
+      <circle cx="61" cy="34" r="15" fill="none" stroke="#D97706" stroke-width="2.5"/>
+    </g>
+  </g>
+  <!-- Muni looking up -->
+  <g transform="translate(175,260)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.4s" repeatCount="indefinite"/>
+      <ellipse cx="88" cy="115" rx="68" ry="50" fill="#8EA6C2"/>
+      <ellipse cx="32" cy="80" rx="32" ry="42" fill="#7892B0"/>
+      <circle cx="88" cy="70" r="42" fill="#9BB3CE"/>
+      <path d="M124 70 Q162 60 158 38 Q154 30 144 35 Q145 52 122 58 Z" fill="#9BB3CE"/>
+      <rect x="46" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <rect x="104" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <circle cx="102" cy="58" r="5" fill="#1E293B"/>
+      <circle cx="104" cy="56" r="2" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

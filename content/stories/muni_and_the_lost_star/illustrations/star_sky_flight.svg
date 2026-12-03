@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Star flying back up to the moon and friends">
+  <rect width="800" height="480" fill="#172542"/>
+  <circle cx="160" cy="90" r="3" fill="#FFFBEB">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="290" cy="55" r="3" fill="#FFFBEB">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="630" cy="85" r="3.5" fill="#FFFBEB">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="715" cy="75" r="42" fill="#FDE68A" opacity="0.92"/>
+  <circle cx="732" cy="68" r="36" fill="#172542"/>
+  <!-- Upward sparkling trail -->
+  <path d="M400 320 Q435 220 420 120" stroke="#FDE047" stroke-width="6" stroke-dasharray="10 8" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" values="0;36" dur="1.8s" repeatCount="indefinite"/>
+  </path>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="-10,90;0,0;0,-12;-10,90" dur="4.2s" repeatCount="indefinite"/>
+    <polygon points="420,70 434,102 468,105 442,128 450,162 420,144 390,162 398,128 372,105 406,102" fill="#FBBF24" stroke="#FFFBEB" stroke-width="3.5"/>
+  </g>
+  <!-- Twi floating -->
+  <g transform="translate(530,220)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;8,-10;0,0" dur="2.8s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="34" fill="#FDE047" opacity="0.35"/>
+      <ellipse cx="0" cy="4" rx="15" ry="10" fill="#FACC15"/>
+    </g>
+  </g>
+  <path d="M0 365 Q400 330 800 370 L800 480 L0 480 Z" fill="#3D6750"/>
+  <!-- Muni waving trunk -->
+  <g transform="translate(185,250)">
+    <ellipse cx="88" cy="115" rx="68" ry="50" fill="#8EA6C2"/>
+    <ellipse cx="32" cy="80" rx="32" ry="42" fill="#7892B0"/>
+    <circle cx="88" cy="70" r="42" fill="#9BB3CE"/>
+    <path d="M126 70 Q168 56 164 26 Q160 18 150 24 Q152 46 122 58 Z" fill="#9BB3CE">
+      <animateTransform attributeName="transform" type="rotate" values="-4 126 65;6 126 65;-4 126 65" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <rect x="46" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+    <rect x="104" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+    <circle cx="102" cy="60" r="5" fill="#1E293B"/>
+    <circle cx="104" cy="58" r="2" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,0 +1,382 @@
+storyId: festival_sweet
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 5
+  - 8
+estimatedDurationMinutes: 9
+characters:
+  - id: anna
+    nameKey: characters.anna
+  - id: thangi
+    nameKey: characters.thangi
+startBeatId: intro
+
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: sparkle
+    transitions:
+      next: pan_sound
+
+  - id: pan_sound
+    type: sound_prompt
+    illustration: illustrations/kitchen.svg
+    textKey: beats.pan_sound.prompt
+    hintKey: beats.pan_sound.hint
+    audioKey: audio/kn-IN/pan_sound.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: chit_chit
+          labelKey: beats.pan_sound.choices.chit_chit
+          value: "ಚಿಟ್ ಚಿಟ್"
+        - id: clap_action
+          labelKey: beats.pan_sound.choices.clap_action
+          value: "ಚಪ್ಪಾಳೆ"
+    transitions:
+      onSuccess: pan_happy
+      onMaxAttempts: pan_help
+
+  - id: pan_happy
+    type: narration
+    illustration: illustrations/kitchen.svg
+    textKey: beats.pan_happy.narration
+    audioKey: audio/kn-IN/pan_happy.wav
+    sfx: twinkle
+    transitions:
+      next: plate_ready
+
+  - id: pan_help
+    type: narration
+    illustration: illustrations/kitchen.svg
+    textKey: beats.pan_help.narration
+    audioKey: audio/kn-IN/pan_help.wav
+    sfx: twinkle
+    transitions:
+      next: plate_ready
+
+  - id: plate_ready
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.plate_ready.narration
+    audioKey: audio/kn-IN/plate_ready.wav
+    sfx: sparkle
+    transitions:
+      next: count_sweets
+
+  - id: count_sweets
+    type: counting
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.count_sweets.prompt
+    hintKey: beats.count_sweets.hint
+    audioKey: audio/kn-IN/count_sweets.wav
+    interaction:
+      mode: speech
+      expectedNumber: 4
+      maxAttempts: 3
+      quickChoices:
+        - id: count_two
+          labelKey: beats.count_sweets.choices.two
+          value: "ಎರಡು"
+        - id: count_three
+          labelKey: beats.count_sweets.choices.three
+          value: "ಮೂರು"
+        - id: count_four
+          labelKey: beats.count_sweets.choices.four
+          value: "ನಾಲ್ಕು"
+    transitions:
+      onSuccess: count_happy
+      onMaxAttempts: count_help
+
+  - id: count_happy
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.count_happy.narration
+    audioKey: audio/kn-IN/count_happy.wav
+    sfx: twinkle
+    transitions:
+      next: sweet_name
+
+  - id: count_help
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.count_help.narration
+    audioKey: audio/kn-IN/count_help.wav
+    sfx: twinkle
+    transitions:
+      next: sweet_name
+
+  - id: sweet_name
+    type: speech_question
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.sweet_name.prompt
+    hintKey: beats.sweet_name.hint
+    audioKey: audio/kn-IN/sweet_name.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: answer_laddoo
+          labelKey: beats.sweet_name.choices.laddoo
+          value: "ಲಡ್ಡು"
+    transitions:
+      onSuccess: name_happy
+      onMaxAttempts: name_help
+
+  - id: name_happy
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.name_happy.narration
+    audioKey: audio/kn-IN/name_happy.wav
+    sfx: sparkle
+    transitions:
+      next: thangi_wants
+
+  - id: name_help
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.name_help.narration
+    audioKey: audio/kn-IN/name_help.wav
+    sfx: sparkle
+    transitions:
+      next: thangi_wants
+
+  - id: thangi_wants
+    type: narration
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.thangi_wants.narration
+    audioKey: audio/kn-IN/thangi_wants.wav
+    sfx: twinkle
+    transitions:
+      next: big_piece_choice
+
+  - id: big_piece_choice
+    type: choice
+    illustration: illustrations/sweet_plate.svg
+    textKey: beats.big_piece_choice.prompt
+    hintKey: beats.big_piece_choice.hint
+    audioKey: audio/kn-IN/big_piece_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: give_big
+          labelKey: beats.big_piece_choice.options.give_big
+          illustration: illustrations/sharing_scene.svg
+          setVariable:
+            sweetChoice: give_big
+        - id: keep_big
+          labelKey: beats.big_piece_choice.options.keep_big
+          illustration: illustrations/sweet_plate.svg
+          setVariable:
+            sweetChoice: keep_big
+    transitions:
+      branches:
+        give_big: give_big_scene
+        keep_big: keep_big_scene
+      onMaxAttempts: give_big_scene
+
+  - id: give_big_scene
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.give_big_scene.narration
+    audioKey: audio/kn-IN/give_big_scene.wav
+    sfx: sparkle
+    transitions:
+      next: amma_smile
+
+  - id: keep_big_scene
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.keep_big_scene.narration
+    audioKey: audio/kn-IN/keep_big_scene.wav
+    sfx: sparkle
+    transitions:
+      next: amma_smile
+
+  - id: amma_smile
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.amma_smile.narration
+    audioKey: audio/kn-IN/amma_smile.wav
+    sfx: twinkle
+    transitions:
+      next: wrap_sweets
+
+  - id: wrap_sweets
+    type: narration
+    illustration: illustrations/kitchen.svg
+    textKey: beats.wrap_sweets.narration
+    audioKey: audio/kn-IN/wrap_sweets.wav
+    sfx: sparkle
+    transitions:
+      next: grandma_house
+
+  - id: grandma_house
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.grandma_house.narration
+    audioKey: audio/kn-IN/grandma_house.wav
+    sfx: twinkle
+    transitions:
+      next: knock_steps
+
+  - id: knock_steps
+    type: movement_prompt
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.knock_steps.prompt
+    hintKey: beats.knock_steps.hint
+    audioKey: audio/kn-IN/knock_steps.wav
+    sfx: stomp
+    interaction:
+      mode: sound_or_speech
+      targetId: knock_door
+      requiredTaps: 3
+      minSoundCount: 1
+      maxAttempts: 3
+    transitions:
+      onSuccess: door_open
+      onMaxAttempts: door_help
+
+  - id: door_open
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.door_open.narration
+    audioKey: audio/kn-IN/door_open.wav
+    sfx: gate_open
+    transitions:
+      next: who_brought
+
+  - id: door_help
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.door_help.narration
+    audioKey: audio/kn-IN/door_help.wav
+    sfx: gate_open
+    transitions:
+      next: who_brought
+
+  - id: who_brought
+    type: speech_question
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.who_brought.prompt
+    hintKey: beats.who_brought.hint
+    audioKey: audio/kn-IN/who_brought.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: good_children
+          labelKey: beats.who_brought.choices.good_children
+          value: "ಒಳ್ಳೆಯ ಮಕ್ಕಳು"
+    transitions:
+      onSuccess: grandma_happy
+      onMaxAttempts: grandma_help
+
+  - id: grandma_happy
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.grandma_happy.narration
+    audioKey: audio/kn-IN/grandma_happy.wav
+    sfx: sparkle
+    transitions:
+      next: give_grandma_choice
+
+  - id: grandma_help
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.grandma_help.narration
+    audioKey: audio/kn-IN/grandma_help.wav
+    sfx: sparkle
+    transitions:
+      next: give_grandma_choice
+
+  - id: give_grandma_choice
+    type: choice
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.give_grandma_choice.prompt
+    hintKey: beats.give_grandma_choice.hint
+    audioKey: audio/kn-IN/give_grandma_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: give_all
+          labelKey: beats.give_grandma_choice.options.give_all
+          illustration: illustrations/sharing_scene.svg
+          setVariable:
+            grandmaShare: give_all
+        - id: give_half
+          labelKey: beats.give_grandma_choice.options.give_half
+          illustration: illustrations/sweet_plate.svg
+          setVariable:
+            grandmaShare: give_half
+    transitions:
+      branches:
+        give_all: give_all_scene
+        give_half: give_half_scene
+      onMaxAttempts: give_all_scene
+
+  - id: give_all_scene
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.give_all_scene.narration
+    audioKey: audio/kn-IN/give_all_scene.wav
+    sfx: sparkle
+    transitions:
+      next: back_home
+
+  - id: give_half_scene
+    type: narration
+    illustration: illustrations/sharing_scene.svg
+    textKey: beats.give_half_scene.narration
+    audioKey: audio/kn-IN/give_half_scene.wav
+    sfx: sparkle
+    transitions:
+      next: back_home
+
+  - id: back_home
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.back_home.narration
+    audioKey: audio/kn-IN/back_home.wav
+    sfx: twinkle
+    transitions:
+      next: last_sweet
+
+  - id: last_sweet
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.last_sweet.narration
+    audioKey: audio/kn-IN/last_sweet.wav
+    sfx: twinkle
+    transitions:
+      next: laughter
+
+  - id: laughter
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.laughter.narration
+    audioKey: audio/kn-IN/laughter.wav
+    sfx: sparkle
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: sharing_kid_badge
+      titleKey: rewards.sharing_kid_badge.title
+      descriptionKey: rewards.sharing_kid_badge.description

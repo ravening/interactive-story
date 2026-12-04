@@ -1,0 +1,48 @@
+storyId: _template
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 7
+estimatedDurationMinutes: 2
+characters:
+  - id: child
+    nameKey: characters.child
+startBeatId: intro
+
+# A three-beat skeleton: narration, one interactive beat with the full answer
+# contract, ending. Copy this folder, rename it (no leading underscore) and grow it.
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    sfx: sparkle
+    transitions:
+      next: ask_bird
+
+  - id: ask_bird
+    type: speech_question
+    illustration: illustrations/cover.svg
+    textKey: beats.ask_bird.prompt
+    hintKey: beats.ask_bird.hint
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: answer_bird
+          labelKey: beats.ask_bird.choices.bird
+    transitions:
+      onSuccess: ending
+      onMaxAttempts: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    sfx: celebration
+    reward:
+      id: template_badge
+      titleKey: rewards.template_badge.title
+      descriptionKey: rewards.template_badge.description

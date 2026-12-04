@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಸಂಜೆ ಮಳೆಯಲ್ಲಿ ಹೊರಗೆ ನಿಂತಿರುವ ನಾಯಿಮರಿ ಡಾಲಿ">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2B45"/>
+      <stop offset="55%" stop-color="#33496B"/>
+      <stop offset="100%" stop-color="#5B6B84"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33514A"/>
+      <stop offset="100%" stop-color="#1F352F"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF1C9" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFF1C9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD98A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFD98A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#sky)"/>
+
+  <!-- Moon behind the rain clouds -->
+  <circle cx="672" cy="88" r="74" fill="url(#moonGlow)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="672" cy="88" r="30" fill="#FFF3CE" opacity="0.92"/>
+  <circle cx="684" cy="82" r="27" fill="#33496B" opacity="0.55"/>
+
+  <!-- Slow evening clouds -->
+  <g fill="#3B5170" opacity="0.85">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;14,0;0,0" dur="14s" repeatCount="indefinite"/>
+      <path d="M48 128 Q82 84 140 96 Q182 70 226 98 Q276 96 288 132 Q244 160 150 154 Q76 154 48 128 Z"/>
+    </g>
+  </g>
+  <g fill="#435A7A" opacity="0.7">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-12,0;0,0" dur="17s" repeatCount="indefinite"/>
+      <path d="M470 76 Q504 48 552 60 Q596 44 620 76 Q656 84 652 106 Q614 126 540 118 Q478 114 470 76 Z"/>
+    </g>
+  </g>
+
+  <!-- Rain -->
+  <g stroke="#B7D2E6" stroke-width="2.4" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="opacity" values="0.32;0.72;0.32" dur="4.2s" repeatCount="indefinite"/>
+    <line x1="70" y1="60" x2="62" y2="98"/>
+    <line x1="132" y1="30" x2="124" y2="68"/>
+    <line x1="196" y1="66" x2="188" y2="104"/>
+    <line x1="252" y1="22" x2="244" y2="60"/>
+    <line x1="318" y1="54" x2="310" y2="92"/>
+    <line x1="380" y1="26" x2="372" y2="64"/>
+    <line x1="442" y1="70" x2="434" y2="108"/>
+    <line x1="508" y1="34" x2="500" y2="72"/>
+    <line x1="566" y1="62" x2="558" y2="100"/>
+    <line x1="626" y1="28" x2="618" y2="66"/>
+    <line x1="688" y1="68" x2="680" y2="106"/>
+    <line x1="744" y1="40" x2="736" y2="78"/>
+    <line x1="96" y1="150" x2="88" y2="188"/>
+    <line x1="222" y1="160" x2="214" y2="198"/>
+    <line x1="356" y1="146" x2="348" y2="184"/>
+    <line x1="492" y1="156" x2="484" y2="194"/>
+    <line x1="604" y1="144" x2="596" y2="182"/>
+    <line x1="726" y1="158" x2="718" y2="196"/>
+    <line x1="160" y1="240" x2="152" y2="278"/>
+    <line x1="300" y1="228" x2="292" y2="266"/>
+    <line x1="430" y1="242" x2="422" y2="280"/>
+    <line x1="560" y1="230" x2="552" y2="268"/>
+    <line x1="700" y1="244" x2="692" y2="282"/>
+  </g>
+
+  <!-- Little houses with one warm window -->
+  <g fill="#26334B">
+    <path d="M18 322 L18 262 L82 224 L146 262 L146 322 Z"/>
+    <path d="M152 322 L152 278 L208 246 L264 278 L264 322 Z"/>
+    <path d="M556 322 L556 270 L618 232 L680 270 L680 322 Z"/>
+    <path d="M686 322 L686 286 L736 258 L786 286 L786 322 Z"/>
+  </g>
+  <circle cx="80" cy="286" r="44" fill="url(#windowGlow)">
+    <animate attributeName="opacity" values="0.55;0.95;0.55" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="66" y="270" width="28" height="26" rx="4" fill="#FFC96B"/>
+  <line x1="80" y1="270" x2="80" y2="296" stroke="#B98338" stroke-width="3"/>
+  <line x1="66" y1="283" x2="94" y2="283" stroke="#B98338" stroke-width="3"/>
+  <rect x="176" y="286" width="22" height="20" rx="3" fill="#3A4B66"/>
+  <rect x="592" y="286" width="24" height="22" rx="3" fill="#3A4B66"/>
+
+  <!-- Trees behind the street -->
+  <circle cx="494" cy="286" r="46" fill="#274236"/>
+  <circle cx="538" cy="300" r="34" fill="#20382E"/>
+  <rect x="488" y="300" width="14" height="30" rx="5" fill="#4A3527"/>
+
+  <!-- Wet street -->
+  <path d="M0 322 Q200 306 400 318 Q600 330 800 310 L800 480 L0 480 Z" fill="url(#ground)"/>
+  <path d="M0 356 Q240 342 470 356 Q640 366 800 352 L800 480 L0 480 Z" fill="#294741" opacity="0.85"/>
+
+  <!-- Puddles with soft ripples -->
+  <g>
+    <ellipse cx="612" cy="430" rx="96" ry="20" fill="#3C5A63" opacity="0.85"/>
+    <ellipse cx="612" cy="428" rx="54" ry="10" fill="#5C8290" opacity="0.55">
+      <animate attributeName="rx" values="40;62;40" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.55;0.2;0.55" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g>
+    <ellipse cx="188" cy="452" rx="70" ry="15" fill="#3C5A63" opacity="0.8"/>
+    <ellipse cx="188" cy="451" rx="34" ry="7" fill="#5C8290" opacity="0.45">
+      <animate attributeName="rx" values="24;40;24" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.45;0.15;0.45" dur="6s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- Garden fence -->
+  <g fill="#6B4A33">
+    <rect x="700" y="296" width="12" height="66" rx="4"/>
+    <rect x="734" y="290" width="12" height="72" rx="4"/>
+    <rect x="768" y="296" width="12" height="66" rx="4"/>
+    <rect x="692" y="316" width="98" height="9" rx="4"/>
+    <rect x="692" y="342" width="98" height="9" rx="4"/>
+  </g>
+
+  <!-- Dolly the puppy, standing in the rain with wet ears -->
+  <g transform="translate(330,296)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="4s" repeatCount="indefinite"/>
+      <path d="M-54 58 Q-92 44 -84 14" stroke="#D9A87C" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="58" rx="56" ry="44" fill="#EBC49B"/>
+      <ellipse cx="0" cy="66" rx="36" ry="32" fill="#F7E4CC"/>
+      <ellipse cx="-24" cy="98" rx="21" ry="12" fill="#F3D8B8"/>
+      <ellipse cx="24" cy="98" rx="21" ry="12" fill="#F3D8B8"/>
+      <circle cx="0" cy="2" r="45" fill="#F0CDA4"/>
+      <ellipse cx="-42" cy="10" rx="17" ry="29" fill="#C99062"/>
+      <ellipse cx="42" cy="10" rx="17" ry="29" fill="#C99062"/>
+      <ellipse cx="0" cy="20" rx="23" ry="17" fill="#F9E9D5"/>
+      <ellipse cx="0" cy="12" rx="7" ry="5" fill="#3B2A22"/>
+      <path d="M0 17 L0 22 M0 22 Q-6 27 -11 23 M0 22 Q6 27 11 23" stroke="#A9754F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="-16" cy="-4" r="5.4" fill="#2B2118"/>
+      <circle cx="16" cy="-4" r="5.4" fill="#2B2118"/>
+      <circle cx="-14.4" cy="-6" r="1.7" fill="#FFFFFF"/>
+      <circle cx="17.6" cy="-6" r="1.7" fill="#FFFFFF"/>
+      <circle cx="-27" cy="16" r="8" fill="#F6D9C0" opacity="0.8"/>
+      <ellipse cx="-48" cy="36" rx="3.4" ry="5" fill="#B7D2E6"/>
+      <ellipse cx="47" cy="38" rx="3.2" ry="4.6" fill="#B7D2E6"/>
+      <ellipse cx="52" cy="48" rx="2.6" ry="4" fill="#B7D2E6">
+        <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.4s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+  </g>
+
+  <!-- Foreground bush -->
+  <path d="M0 480 L0 430 Q40 402 86 424 Q128 406 160 436 Q196 430 214 460 L214 480 Z" fill="#22403A"/>
+  <path d="M600 480 Q640 452 690 468 Q740 452 800 470 L800 480 Z" fill="#22403A"/>
+</svg>

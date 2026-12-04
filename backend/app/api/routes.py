@@ -1,4 +1,5 @@
 from collections import defaultdict
+from typing import Literal
 from fastapi import (
     APIRouter,
     Depends,
@@ -16,20 +17,21 @@ from pydantic import BaseModel
 
 from app.engine.intent_engine import KannadaIntentEngine
 from app.engine.kannada_guard import ensure_kannada_only
-from app.engine.kannada_pronunciation import prepare_kannada_for_tts
+from app.engine.kannada_pronunciation import prepare_kannada_for_tts, pronunciation_candidates
 from app.engine.story_engine import StoryEngine, StoryEngineError
 from app.models.session import (
     ChoiceRequest,
     CreateSessionRequest,
     SafetyEscalateRequest,
     SessionState,
+    SetVoiceRequest,
     SoundEventRequest,
     SpeechAnswerRequest,
     TouchEventRequest,
     TurnResult,
 )
 from app.models.settings import ActivityLogEntry, ParentSettings, UpdatePinRequest, VerifyPinRequest
-from app.models.story import BeatType, StorySummary
+from app.models.story import BeatType, LocaleBundle, StorySummary
 from app.services.session_store import SessionStore
 from app.services.settings_store import SettingsStore
 from app.services.speech_service import LocalKannadaSpeechService
@@ -41,6 +43,11 @@ router = APIRouter()
 class TtsPreviewRequest(BaseModel):
     text: str
     speed: float | None = None
+    voice: Literal["female", "male"] | None = None
+
+
+class PronunciationCandidatesRequest(BaseModel):
+    word: str
 
 
 class ConnectionHub:
@@ -68,6 +75,7 @@ class ConnectionHub:
             "progress": "feedback",
             "paused": "session_paused",
             "resumed": "narration_started",
+            "voice_changed": "narration_started",
             "safety_paused": "safety_paused",
             "completed": "story_completed",
         }.get(result.outcome, "feedback")
@@ -134,23 +142,36 @@ def _load_session_context(
     return session, story, locale
 
 
-def _attach_feedback_audio(
+def _attach_turn_audio(
     result: TurnResult,
     speech_service: LocalKannadaSpeechService,
     settings: ParentSettings,
+    locale: LocaleBundle,
 ) -> None:
-    """Synthesize local Kannada WAV for dynamic feedback (retry/hint/progress/safety) when needed."""
-    if result.outcome in {"retry", "hint", "progress", "safety_paused"} and settings.ttsEngine == "mms-tts-kan":
+    """Synthesize local Kannada WAV for dynamic feedback and praise when needed."""
+    if settings.ttsEngine not in {"svara", "mms-tts-kan"}:
+        return
+
+    def render(text: str) -> str | None:
         try:
             wav_path = speech_service.synthesize_kannada_wav(
-                text=result.feedbackText,
+                text=text,
                 speed=settings.ttsSpeed,
+                voice=result.session.voiceGender,
                 pronunciation_overrides=settings.pronunciationOverrides,
+                story_lexicon=locale.tts_lexicon(),
+                engine=settings.ttsEngine,
             )
-            result.feedbackAudioUrl = f"/api/v1/speech/cache/{wav_path.name}"
+            return f"/api/v1/speech/cache/{wav_path.name}"
         except Exception:
             # Never fail a story turn if local TTS cache generation hits a transient error
-            result.feedbackAudioUrl = None
+            return None
+
+    if result.outcome in {"retry", "hint", "progress", "safety_paused"}:
+        result.feedbackAudioUrl = render(result.feedbackText)
+
+    if result.praiseText:
+        result.praiseAudioUrl = render(result.praiseText)
 
 
 @router.get("/api/v1/health")
@@ -178,12 +199,14 @@ def get_story_detail(
     language: str = "kn-IN",
     repo: StoryRepository = Depends(get_repo),
     engine: StoryEngine = Depends(get_engine),
+    settings_store: SettingsStore = Depends(get_settings_store),
 ):
     try:
         story, locale = repo.get_story(story_id, language)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     start_beat = story.beat_map()[story.startBeatId]
+    voice = settings_store.get_settings().voiceGender
     return {
         "storyId": story.storyId,
         "language": language,
@@ -191,7 +214,7 @@ def get_story_detail(
         "subtitle": locale.subtitle,
         "estimatedDurationMinutes": story.estimatedDurationMinutes,
         "beats": [{"id": b.id, "type": b.type.value, "text": locale.resolve_key(b.textKey)} for b in story.beats],
-        "startBeat": engine.resolve_beat_view(story, locale, start_beat),
+        "startBeat": engine.resolve_beat_view(story, locale, start_beat, voice=voice),
     }
 
 
@@ -214,6 +237,7 @@ def get_kid_preferences(settings_store: SettingsStore = Depends(get_settings_sto
         "trailingSilenceMs": s.trailingSilenceMs,
         "ttsSpeed": s.ttsSpeed,
         "ttsEngine": s.ttsEngine,
+        "voiceGender": s.voiceGender,
         "micSensitivity": s.micSensitivity,
         "calmMode": s.calmMode,
     }
@@ -282,6 +306,7 @@ def clear_child_data(
 def prerender_story_audio(
     story_id: str,
     force: bool = True,
+    voice: Literal["female", "male"] | None = None,
     x_parent_pin: str | None = Header(default=None),
     repo: StoryRepository = Depends(get_repo),
     settings_store: SettingsStore = Depends(get_settings_store),
@@ -293,20 +318,32 @@ def prerender_story_audio(
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     settings = settings_store.get_settings()
+    render_voice = voice or settings.voiceGender
     files = speech_service.pre_render_story_audio(
         story=story,
         locale=locale,
         speed=settings.ttsSpeed,
+        voice=render_voice,
         pronunciation_overrides=settings.pronunciationOverrides,
         force=force,
+        engine=settings.ttsEngine,
     )
     settings_store.log_activity(
         ActivityLogEntry(eventType="audio_prerendered", storyId=story_id, details=f"{len(files)} ಕನ್ನಡ ಆಡಿಯೋ ಕ್ಲಿಪ್‌ಗಳು ತಯಾರಾಗಿವೆ")
     )
-    return {"storyId": story_id, "generatedFiles": files, "count": len(files)}
+    return {"storyId": story_id, "voice": render_voice, "generatedFiles": files, "count": len(files)}
 
 
 # ---------------- Local Kannada TTS & STT Endpoints ----------------
+
+@router.post("/api/v1/speech/pronunciation-candidates")
+def suggest_pronunciations(body: PronunciationCandidatesRequest) -> dict:
+    """Respelling ideas for the parent pronunciation lab; previewing is a separate TTS call."""
+    return {
+        "word": body.word,
+        "candidates": pronunciation_candidates(body.word),
+    }
+
 
 @router.post("/api/v1/speech/tts")
 def synthesize_tts(
@@ -315,19 +352,23 @@ def synthesize_tts(
     speech_service: LocalKannadaSpeechService = Depends(get_speech_service),
 ) -> dict[str, str]:
     settings = settings_store.get_settings()
+    voice = body.voice or settings.voiceGender
     try:
         safe_text = ensure_kannada_only(body.text)
         prepared = prepare_kannada_for_tts(safe_text, settings.pronunciationOverrides)
         wav_path = speech_service.synthesize_kannada_wav(
             text=safe_text,
             speed=body.speed or settings.ttsSpeed,
+            voice=voice,
             pronunciation_overrides=settings.pronunciationOverrides,
+            engine=settings.ttsEngine,
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {
         "audioUrl": f"/api/v1/speech/cache/{wav_path.name}",
         "preparedText": prepared,
+        "voice": voice,
     }
 
 
@@ -370,6 +411,9 @@ async def test_kannada_stt(
         filename_hint=audio.filename or "audio.webm",
         model_name=settings.sttModel,
         initial_prompt=prompt,
+        language_mode=settings.sttLanguageMode,
+        engine=settings.sttEngine,
+        model_path=settings.sttModelPath or None,
     )
 
     intent_summary = None
@@ -410,7 +454,7 @@ def create_session(
         raise HTTPException(status_code=403, detail="Story is currently disabled by parent settings")
     try:
         story, locale = repo.get_story(body.storyId, body.language)
-        session = engine.create_session(story, body.childProfileId, body.language)
+        session = engine.create_session(story, body.childProfileId, body.language, voice_gender=settings.voiceGender)
         result = engine.start_session(story, locale, session)
     except (KeyError, StoryEngineError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -506,7 +550,7 @@ async def submit_answer(
         )
     except StoryEngineError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    _attach_feedback_audio(result, speech_service, settings)
+    _attach_turn_audio(result, speech_service, settings, locale)
     store.save(result.session)
     if settings.saveTranscripts and result.intentInfo:
         settings_store.log_activity(
@@ -543,11 +587,19 @@ async def submit_voice_turn(
     raw = await audio.read()
     beat = story.beat_map()[session.currentBeatId]
     prompt = engine.build_stt_prompt_for_beat(story, locale, session.currentBeatId)
-    stt = speech_service.transcribe_kannada_audio(
+    def evaluate_for_beat(transcript: str) -> tuple[bool, float]:
+        intent = engine.intent_engine.classify_and_evaluate(beat, locale, transcript)
+        return intent.matched, intent.confidence
+
+    stt = speech_service.transcribe_bilingual(
         audio_bytes=raw,
         filename_hint=audio.filename or "utterance.webm",
         model_name=settings.sttModel,
         initial_prompt=prompt,
+        language_mode=settings.sttLanguageMode,
+        evaluate=evaluate_for_beat,
+        engine=settings.sttEngine,
+        model_path=settings.sttModelPath or None,
     )
 
     if stt.is_silence and stt.rms_energy < 0.045:
@@ -559,7 +611,7 @@ async def submit_voice_turn(
             outcome="silence_wait",
             feedback_text="ಧ್ವನಿ ಕೇಳಿಸಲಿಲ್ಲ ಪುಟ್ಟಾ. ನಾನು ಕಾಯುತ್ತಿದ್ದೇನೆ, ಮತ್ತೊಮ್ಮೆ ಹೇಳು!",
         )
-        _attach_feedback_audio(res, speech_service, settings)
+        _attach_turn_audio(res, speech_service, settings, locale)
         return res
 
     # For sound/movement beats, accept either spoken Kannada words OR real claps/stomps in audio
@@ -574,7 +626,7 @@ async def submit_voice_turn(
                     stt.transcript,
                     max_attempts_override=settings.maxAttemptsPerBeat,
                 )
-                _attach_feedback_audio(result, speech_service, settings)
+                _attach_turn_audio(result, speech_service, settings, locale)
                 store.save(result.session)
                 await hub.broadcast_turn(result)
                 return result
@@ -589,7 +641,7 @@ async def submit_voice_turn(
                 count=1,
                 max_attempts_override=settings.maxAttemptsPerBeat,
             )
-            _attach_feedback_audio(result, speech_service, settings)
+            _attach_turn_audio(result, speech_service, settings, locale)
             store.save(result.session)
             await hub.broadcast_turn(result)
             return result
@@ -605,7 +657,7 @@ async def submit_voice_turn(
     except StoryEngineError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    _attach_feedback_audio(result, speech_service, settings)
+    _attach_turn_audio(result, speech_service, settings, locale)
     store.save(result.session)
     if settings.saveTranscripts and result.intentInfo:
         settings_store.log_activity(
@@ -648,7 +700,7 @@ async def submit_sound(
         )
     except StoryEngineError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    _attach_feedback_audio(result, speech_service, settings)
+    _attach_turn_audio(result, speech_service, settings, locale)
     store.save(result.session)
     await hub.broadcast_turn(result)
     return result
@@ -678,7 +730,30 @@ async def submit_touch(
         )
     except StoryEngineError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    _attach_feedback_audio(result, speech_service, settings)
+    _attach_turn_audio(result, speech_service, settings, locale)
+    store.save(result.session)
+    await hub.broadcast_turn(result)
+    return result
+
+
+@router.post("/api/v1/sessions/{session_id}/voice", response_model=TurnResult)
+async def set_session_voice(
+    session_id: str,
+    body: SetVoiceRequest,
+    repo: StoryRepository = Depends(get_repo),
+    store: SessionStore = Depends(get_store),
+    settings_store: SettingsStore = Depends(get_settings_store),
+    speech_service: LocalKannadaSpeechService = Depends(get_speech_service),
+    engine: StoryEngine = Depends(get_engine),
+    hub: ConnectionHub = Depends(get_hub),
+) -> TurnResult:
+    session, story, locale = _load_session_context(session_id, repo, store)
+    settings = settings_store.get_settings()
+    try:
+        result = engine.set_voice(story, locale, session, body.voice)
+    except StoryEngineError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    _attach_turn_audio(result, speech_service, settings, locale)
     store.save(result.session)
     await hub.broadcast_turn(result)
     return result
@@ -700,7 +775,7 @@ async def request_hint(
         result = engine.request_hint(story, locale, session)
     except StoryEngineError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    _attach_feedback_audio(result, speech_service, settings)
+    _attach_turn_audio(result, speech_service, settings, locale)
     store.save(result.session)
     await hub.broadcast_turn(result)
     return result

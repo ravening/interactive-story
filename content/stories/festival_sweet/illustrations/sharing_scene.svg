@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಅಜ್ಜಿಯ ಮನೆಯ ಬಾಗಿಲಲ್ಲಿ ಅಣ್ಣ ತಂಗಿ ಸಿಹಿ ಹಿಡಿದು ನಿಂತಿದ್ದಾರೆ">
+  <defs>
+    <linearGradient id="grandmaWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4E1C2"/>
+      <stop offset="100%" stop-color="#E6C9A2"/>
+    </linearGradient>
+    <radialGradient id="doorLight" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFEBB8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFD179" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#grandmaWall)"/>
+  <rect x="0" y="400" width="800" height="80" fill="#D6B48B"/>
+  <rect x="0" y="400" width="800" height="10" fill="#C19A6E"/>
+
+  <!-- faint wall texture -->
+  <g fill="#D9B98F" opacity="0.5">
+    <circle cx="80" cy="120" r="7"/>
+    <circle cx="150" cy="90" r="5"/>
+    <circle cx="240" cy="140" r="6"/>
+    <circle cx="330" cy="96" r="5"/>
+    <circle cx="420" cy="140" r="6"/>
+    <circle cx="110" cy="220" r="5"/>
+    <circle cx="300" cy="210" r="5"/>
+    <circle cx="430" cy="250" r="5"/>
+  </g>
+
+  <!-- warm light from the doorway -->
+  <ellipse cx="616" cy="300" rx="230" ry="200" fill="url(#doorLight)">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="4.4s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- doorway -->
+  <path d="M498 404 L498 198 Q612 126 726 198 L726 404 Z" fill="#8A5A3B"/>
+  <path d="M516 404 L516 208 Q612 148 708 208 L708 404 Z" fill="#FFE3AE">
+    <animate attributeName="opacity" values="0.88;1;0.88" dur="3.6s" repeatCount="indefinite"/>
+  </path>
+  <rect x="490" y="396" width="248" height="14" rx="6" fill="#B08A63"/>
+
+  <!-- open door leaf -->
+  <polygon points="706,206 780,180 780,404 706,404" fill="#9C6340"/>
+  <polygon points="714,222 772,202 772,300 714,306" fill="#B07A50"/>
+  <polygon points="714,320 772,314 772,388 714,390" fill="#B07A50"/>
+
+  <!-- grandmother -->
+  <g transform="translate(612,404)">
+    <ellipse cx="0" cy="52" rx="52" ry="10" fill="#C9A377" opacity="0.6"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="4.6s" repeatCount="indefinite"/>
+      <path d="M-36 -6 Q-50 44 -40 50 L40 50 Q50 44 36 -6 Z" fill="#9DBFA6"/>
+      <path d="M-41 42 Q0 52 41 42 L40 50 Q0 60 -40 50 Z" fill="#7FA88F"/>
+      <path d="M-30 -2 L-28 -54 Q-26 -70 -8 -72 L8 -72 Q26 -70 28 -54 L30 -2 Z" fill="#9DBFA6"/>
+      <path d="M-26 -66 L-8 -70 L18 2 L2 4 Z" fill="#C6DCC9"/>
+      <rect x="-9" y="-88" width="18" height="20" rx="8" fill="#E9B98C"/>
+      <circle cx="0" cy="-104" r="21" fill="#E9B98C"/>
+      <path d="M-21 -106 Q-18 -130 0 -130 Q18 -130 21 -106 Q9 -116 0 -114 Q-9 -116 -21 -106 Z" fill="#F4F1EC"/>
+      <circle cx="19" cy="-118" r="10" fill="#F4F1EC"/>
+      <circle cx="0" cy="-112" r="2.6" fill="#C1553B"/>
+      <circle cx="-7" cy="-104" r="2.5" fill="#4A3B33"/>
+      <circle cx="7" cy="-104" r="2.5" fill="#4A3B33"/>
+      <path d="M-6 -94 Q0 -88 6 -94" stroke="#8A5A3B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-28 -52 Q-52 -44 -62 -20" stroke="#E9B98C" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M28 -52 Q52 -44 62 -20" stroke="#E9B98C" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="-65" cy="-15" r="8" fill="#E9B98C"/>
+      <circle cx="65" cy="-15" r="8" fill="#E9B98C"/>
+      <circle cx="-42" cy="-30" r="4" fill="#F2C97D"/>
+      <circle cx="42" cy="-30" r="4" fill="#F2C97D"/>
+    </g>
+  </g>
+
+  <!-- tulsi pot beside the door -->
+  <g transform="translate(462,400)">
+    <path d="M-26 0 L26 0 L20 40 L-20 40 Z" fill="#C1553B"/>
+    <rect x="-28" y="-6" width="56" height="12" rx="6" fill="#A8432E"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-2 0 -6;2 0 -6;-2 0 -6" dur="6s" repeatCount="indefinite"/>
+      <path d="M0 -6 Q-4 -34 0 -54" stroke="#5C8A5C" stroke-width="5" fill="none"/>
+      <circle cx="0" cy="-60" r="18" fill="#4C7A54"/>
+      <circle cx="-16" cy="-46" r="12" fill="#5C8A5C"/>
+      <circle cx="16" cy="-50" r="12" fill="#5C8A5C"/>
+    </g>
+  </g>
+
+  <!-- elder brother holding the leaf packet -->
+  <g transform="translate(206,392)">
+    <ellipse cx="0" cy="82" rx="34" ry="8" fill="#C9A377" opacity="0.65"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.6s" repeatCount="indefinite"/>
+      <rect x="-19" y="42" width="15" height="36" rx="7" fill="#4B6C8A"/>
+      <rect x="4" y="42" width="15" height="36" rx="7" fill="#4B6C8A"/>
+      <ellipse cx="-11" cy="80" rx="10" ry="5" fill="#7A4A2F"/>
+      <ellipse cx="12" cy="80" rx="10" ry="5" fill="#7A4A2F"/>
+      <path d="M-26 44 L-24 -30 Q-23 -48 -6 -50 L6 -50 Q23 -48 24 -30 L26 44 Z" fill="#F7E7C6"/>
+      <path d="M-26 30 Q0 38 26 30 L26 44 Q0 50 -26 44 Z" fill="#EBD9B4"/>
+      <path d="M-14 -48 Q0 -32 14 -48" stroke="#C1553B" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-24 -32 Q-38 -12 -35 16" stroke="#F7E7C6" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="-35" cy="21" r="8" fill="#E9B98C"/>
+      <path d="M24 -34 Q48 -42 58 -66" stroke="#F7E7C6" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="-70" r="8" fill="#E9B98C"/>
+      <circle cx="0" cy="-64" r="23" fill="#E9B98C"/>
+      <path d="M-23 -68 Q-20 -92 0 -92 Q20 -92 23 -68 Q10 -78 0 -76 Q-10 -78 -23 -68 Z" fill="#33302E"/>
+      <circle cx="-8" cy="-64" r="2.8" fill="#33302E"/>
+      <circle cx="8" cy="-64" r="2.8" fill="#33302E"/>
+      <path d="M-7 -54 Q0 -47 7 -54" stroke="#8A5A3B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-14" cy="-52" r="3.6" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="14" cy="-52" r="3.6" fill="#EFAEB6" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- leaf packet of sweets -->
+  <g transform="translate(282,318)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-3 0 0;3 0 0;-3 0 0" dur="3.4s" repeatCount="indefinite"/>
+      <path d="M-26 16 Q-28 -10 0 -28 Q28 -10 26 16 Q0 28 -26 16 Z" fill="#4C7A54"/>
+      <path d="M-17 11 Q-19 -6 0 -19 Q19 -6 17 11 Q0 22 -17 11 Z" fill="#6FA36F"/>
+      <circle cx="-5" cy="-2" r="7" fill="#E9A94A"/>
+      <circle cx="9" cy="0" r="7" fill="#E9A94A"/>
+      <circle cx="0" cy="-12" r="6" fill="#F0B45C"/>
+    </g>
+  </g>
+
+  <!-- little sister, waving -->
+  <g transform="translate(112,396)">
+    <ellipse cx="0" cy="76" rx="30" ry="7" fill="#C9A377" opacity="0.65"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-3;0,0;0,-3" dur="3s" repeatCount="indefinite"/>
+      <rect x="-14" y="46" width="11" height="28" rx="5" fill="#E9B98C"/>
+      <rect x="3" y="46" width="11" height="28" rx="5" fill="#E9B98C"/>
+      <ellipse cx="-8" cy="74" rx="9" ry="4.5" fill="#8A5A3B"/>
+      <ellipse cx="9" cy="74" rx="9" ry="4.5" fill="#8A5A3B"/>
+      <path d="M-22 -32 Q0 -44 22 -32 L34 48 Q0 60 -34 48 Z" fill="#EE9BA4"/>
+      <path d="M-34 40 Q0 52 34 40 L34 48 Q0 60 -34 48 Z" fill="#E58A94"/>
+      <circle cx="-22" cy="-46" r="9" fill="#33302E"/>
+      <circle cx="22" cy="-46" r="9" fill="#33302E"/>
+      <path d="M-22 -34 Q-34 -16 -32 10" stroke="#EE9BA4" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="-32" cy="15" r="7" fill="#E9B98C"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-6 22 -36;8 22 -36;-6 22 -36" dur="1.9s" repeatCount="indefinite"/>
+        <path d="M22 -36 Q42 -46 46 -68" stroke="#EE9BA4" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <circle cx="47" cy="-72" r="7" fill="#E9B98C"/>
+      </g>
+      <circle cx="0" cy="-56" r="21" fill="#E9B98C"/>
+      <path d="M-21 -60 Q-18 -82 0 -82 Q18 -82 21 -60 Q9 -68 0 -66 Q-9 -68 -21 -60 Z" fill="#33302E"/>
+      <circle cx="-7" cy="-56" r="2.6" fill="#33302E"/>
+      <circle cx="8" cy="-56" r="2.6" fill="#33302E"/>
+      <path d="M-6 -47 Q0 -41 6 -47" stroke="#8A5A3B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="-13" cy="-46" r="3.2" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="13" cy="-46" r="3.2" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="18" cy="-66" r="5.5" fill="#F2A63B"/>
+    </g>
+  </g>
+
+  <!-- sparkles over the sweets -->
+  <g fill="#FFF6D2">
+    <circle cx="268" cy="278" r="6">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="310" cy="296" r="4">
+      <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="246" cy="300" r="4">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

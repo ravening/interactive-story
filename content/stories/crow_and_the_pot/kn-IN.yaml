@@ -1,0 +1,323 @@
+language: kn-IN
+title: "ಕಾಗೆ ಮತ್ತು ನೀರಿನ ಮಡಕೆ"
+subtitle: "ಒಂದು ಜಾಣ ಕಾಗಿಯ ಪುಟ್ಟ ಕಥೆ"
+theme: "ಜಾಣತನ ಮತ್ತು ಛಲ"
+
+characters:
+  crow: "ಪುಟ್ಟ ಕಾಗೆ ಕಾಗಿ"
+  sparrow: "ಗುಬ್ಬಿ"
+
+# The single-speaker mms-tts-kan model clips short word endings. These spellings
+# keep the name clear when a child hears it in either voice.
+pronunciation:
+  tts:
+    "ಕಾಗಿ": "ಕಾಗೀ"
+    "ಕಾಗಿಗೆ": "ಕಾಗೀಗೆ"
+    "ಕಾಗಿಯ": "ಕಾಗೀಯ"
+    "ಗುಬ್ಬಿ": "ಗುಬ್ಬೀ"
+    "ಗುಬ್ಬಿಗೆ": "ಗುಬ್ಬೀಗೆ"
+    "ಗುಬ್ಬಿಯೂ": "ಗುಬ್ಬೀಯೂ"
+    "ಗುಬ್ಬಿಯನ್ನು": "ಗುಬ್ಬೀಯನ್ನು"
+
+rewards:
+  clever_friend_badge:
+    title: "ಜಾಣ ಗೆಳೆಯ"
+    description: "ನೀನು ಕಾಗಿಗೆ ಸಹಾಯ ಮಾಡಿದಿ! ಇಂದು ನೀನು ಜಾಣ ಗೆಳೆಯ!"
+
+feedback:
+  retry:
+    - "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳು."
+    - "ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ಗಟ್ಟಿಯಾಗಿ ಹೇಳು."
+  success:
+    - "ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+    - "ಸೂಪರ್! ನೀನು ಜಾಣ!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ನೀನು ಹೇಳಿದ್ದು ಸರಿ — {answer}!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಛಲ ಬಿಡಲಿಲ್ಲ! ಭಲೇ, {answer} ಸರಿ!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳುತ್ತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ಬೇಸಿಗೆ ಬಂತು. ಆಕಾಶದಲ್ಲಿ ಬಿಸಿಲು ಜೋರಾಗಿದೆ. ಹೊಲದಲ್ಲಿ ಎಲ್ಲೆಲ್ಲೂ ಒಣಗಿದೆ. ಪುಟ್ಟ ಕಾಗಿಗೆ ತುಂಬಾ ನೀರು ಬೇಕು."
+
+  search_water:
+    narration: "ಕಾಗಿ ಹಾರಿತು. ಕೆರೆ ಇತ್ತು, ಆದರೆ ಒಣಗಿತ್ತು. ಹಳ್ಳ ಇತ್ತು, ಅದೂ ಒಣಗಿತ್ತು. ಎಲ್ಲೂ ನೀರು ಸಿಗಲಿಲ್ಲ."
+
+  find_pot:
+    narration: "ಅಷ್ಟರಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಮರ ಕಂಡಿತು. ಮರದ ಕೆಳಗೆ ಎತ್ತರದ ಮಡಕೆ ಇತ್ತು. ಕಾಗಿ ಮಡಕೆಯ ಮೇಲೆ ಕೂತಿತು."
+
+  what_inside:
+    prompt: "ಮಡಕೆಯ ಒಳಗೆ ಏನಿದೆ? ನೋಡು! 'ನೀರು' ಅಂತ ಹೇಳು."
+    hint: "'ನೀರು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      say_water: "ನೀರು"
+    acceptedPatterns:
+      - "ನೀರು"
+      - "ನೀರಿದೆ"
+      - "ತಣ್ಣೀರು"
+      - "ನೀರು ಇದೆ"
+    englishPatterns:
+      - "water"
+      - "the water"
+      - "water inside"
+      - "some water"
+    romanizedPatterns:
+      - "neeru"
+      - "neeride"
+      - "tanni"
+      - "tanniru"
+
+  see_water:
+    narration: "ಕಾಗಿ ಒಳಗೆ ನೋಡಿತು. ತಳದಲ್ಲಿ ಸ್ವಲ್ಪ ನೀರು ಮಿಂಚುತ್ತಿತ್ತು. ಆದರೆ ನೀರು ತುಂಬಾ ಕೆಳಗೆ ಇತ್ತು."
+
+  beak_try:
+    narration: "ಕಾಗಿ ತನ್ನ ಕೊಕ್ಕನ್ನು ಒಳಗೆ ಹಾಕಿತು. ಕೊಕ್ಕು ಸ್ವಲ್ಪ ಒಳಗೆ ಹೋಯಿತು. ಆದರೆ ನೀರು ಸಿಗಲಿಲ್ಲ. ಕೊಕ್ಕು ಚಿಕ್ಕದು. ಮಡಕೆ ತುಂಬಾ ಆಳ."
+
+  tip_pot:
+    narration: "ಕಾಗಿ ಮಡಕೆಯನ್ನು ತಳ್ಳಲು ನೋಡಿತು. ಮಡಕೆ ದೊಡ್ಡದು, ತುಂಬಾ ಭಾರ. ಅದು ಅಲ್ಲಾಡಲಿಲ್ಲ."
+
+  meet_sparrow:
+    narration: "ಮರದ ಕೊಂಬೆಯಲ್ಲಿ ಗುಬ್ಬಿ ಕೂತಿತ್ತು. 'ಏನಾಯ್ತು ಕಾಗಿ?' ಅಂತ ಕೇಳಿತು. 'ನೀರು ಕೆಳಗಿದೆ, ನನ್ನ ಕೊಕ್ಕು ಸಿಗುತ್ತಿಲ್ಲ' ಅಂತ ಕಾಗಿ ಹೇಳಿತು."
+
+  what_to_do:
+    prompt: "ಈಗ ಏನು ಮಾಡೋಣ? ಮಡಕೆಗೆ ಸಣ್ಣ ಕಲ್ಲು ಹಾಕೋಣಾ? ಅಥವಾ ಮಡಕೆ ಒಡೆಯೋಣಾ?"
+    hint: "'ಕಲ್ಲು ಹಾಕೋಣ' ಅಥವಾ 'ಮಡಕೆ ಒಡೆಯೋಣ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    options:
+      pebbles: "ಕಲ್ಲು ಹಾಕೋಣ"
+      break_pot: "ಮಡಕೆ ಒಡೆಯೋಣ"
+    acceptedPatterns:
+      pebbles:
+        - "ಕಲ್ಲು ಹಾಕೋಣ"
+        - "ಕಲ್ಲು"
+        - "ಕಲ್ಲುಗಳು"
+        - "ಹಾಕೋಣ"
+      break_pot:
+        - "ಮಡಕೆ ಒಡೆಯೋಣ"
+        - "ಒಡೆಯೋಣ"
+        - "ಮಡಕೆ"
+        - "ಮಡಕೆ ಒಡೆ"
+    englishPatterns:
+      pebbles:
+        - "pebbles"
+        - "stones"
+        - "put stones"
+        - "drop stones"
+      break_pot:
+        - "break the pot"
+        - "break pot"
+        - "crack the pot"
+        - "break"
+    romanizedPatterns:
+      pebbles:
+        - "kallu hakona"
+        - "kallu"
+        - "kallugalu"
+        - "hakona"
+      break_pot:
+        - "made odevona"
+        - "odevona"
+        - "made"
+        - "made ode"
+
+  pebbles_idea:
+    narration: "ಕಾಗಿ ಕೆಳಗೆ ನೋಡಿತು. ಮರದ ಬಳಿ ಸಣ್ಣ ಸಣ್ಣ ಕಲ್ಲುಗಳು ಇದ್ದವು. 'ಸರಿ, ಮಡಕೆಗೆ ಕಲ್ಲು ಹಾಕೋಣ' ಅಂತ ಕಾಗಿ ಹೇಳಿತು."
+
+  pot_cracks:
+    narration: "ಕಾಗಿ ಮಡಕೆಗೆ ಕೊಕ್ಕಿನಿಂದ ಬಡಿಯಿತು. 'ಟಕ್!' ಮಡಕೆಗೆ ಒಂದು ಬಿರುಕು ಬಂತು. ಸ್ವಲ್ಪ ನೀರು ನೆಲಕ್ಕೆ ಸೋರಿತು. 'ಅಯ್ಯೋ, ಹೀಗೆ ಮಾಡಬೇಡ!' ಅಂತ ಗುಬ್ಬಿ ಕೂಗಿತು."
+
+  sparrow_idea:
+    narration: "ಗುಬ್ಬಿ ಬೇಗ ಹಾರಿ ಬಂತು. 'ಮಡಕೆ ಒಡೆದರೆ ನೀರೆಲ್ಲ ಹೋಗುತ್ತೆ! ಆ ಕಲ್ಲುಗಳನ್ನು ನೋಡು' ಅಂತ ಹೇಳಿತು."
+
+  first_pebble:
+    narration: "ಕಾಗಿ ಒಂದು ಸಣ್ಣ ಕಲ್ಲನ್ನು ಕೊಕ್ಕಿನಲ್ಲಿ ಎತ್ತಿಕೊಂಡಿತು. ಮಡಕೆಗೆ ಹಾಕಿತು. 'ಟಪ್!' ಅಂತ ಶಬ್ದ ಆಯಿತು."
+
+  count_pebbles:
+    prompt: "ಮಡಕೆಯ ಪಕ್ಕ ಎಷ್ಟು ಕಲ್ಲು ಇದೆ? ಒಂದೊಂದಾಗಿ ಎಣಿಸು!"
+    hint: "ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! 'ನಾಲ್ಕು' ಅಂತ ಹೇಳು."
+    choices:
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+      five: "ಐದು"
+    acceptedPatterns:
+      - "ನಾಲ್ಕು"
+      - "ನಾಲ್ಕು ಕಲ್ಲು"
+      - "ನಾಲ್ಕಿದೆ"
+      - "ಕಲ್ಲು ನಾಲ್ಕು"
+    englishPatterns:
+      - "four"
+      - "four stones"
+      - "there are four"
+    romanizedPatterns:
+      - "nalku"
+      - "naalku"
+      - "nalku kallu"
+      - "kallu nalku"
+
+  count_help:
+    narration: "ಸರಿ, ನಾನೇ ಹೇಳ್ತೀನಿ. ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! ನಾಲ್ಕು ಕಲ್ಲು ಇದೆ."
+
+  drop_pebble:
+    prompt: "ಈಗ ಒಂದು ಕಲ್ಲನ್ನು ಮಡಕೆಗೆ ಹಾಕು. 'ಟಪ್!' ಅಂತ ಹೇಳು, ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    hint: "'ಟಪ್' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ!"
+    choices:
+      tap_sound: "ಟಪ್!"
+      clap_action: "ಚಪ್ಪಾಳೆ!"
+    acceptedPatterns:
+      - "ಟಪ್"
+      - "ಟಪ್ ಟಪ್"
+      - "ಟಕ್"
+      - "ಟಕ್ ಟಕ್"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "tap"
+      - "plop"
+      - "clap"
+      - "drop"
+    romanizedPatterns:
+      - "tap"
+      - "tap tap"
+      - "tak"
+      - "chappale"
+
+  pebble_help:
+    narration: "ಪರವಾಗಿಲ್ಲ! ಕಾಗಿ ಒಂದು ಕಲ್ಲನ್ನು ಹಾಕಿತು. 'ಟಪ್!' ನೋಡು, ಶಬ್ದ ಆಯಿತು!"
+
+  water_rises:
+    narration: "ಕಲ್ಲು ಬಿದ್ದಾಗ ನೀರು ಸ್ವಲ್ಪ ಮೇಲೆ ಬಂತು. ಆದರೆ ಇನ್ನೂ ಸಾಕಾಗಿಲ್ಲ. ಇನ್ನೂ ಕಲ್ಲು ಬೇಕು!"
+
+  sparrow_cheer:
+    narration: "ಗುಬ್ಬಿ ಖುಷಿಯಿಂದ ಕೂಗಿತು. 'ಭಲೇ ಕಾಗಿ! ಇನ್ನೂ ಕಲ್ಲು ಬೇಕು. ನಾನೂ ಸಹಾಯ ಮಾಡ್ತೀನಿ!'"
+
+  flap_wings:
+    prompt: "ನೀನೂ ಸಹಾಯ ಮಾಡು. ಕಾಗಿಯ ಜೊತೆಗೆ ಮೂರು ಸಲ ರೆಕ್ಕೆ ಬಡಿ. ಒಂದು, ಎರಡು, ಮೂರು!"
+    hint: "ಮೂರು ಸಲ ರೆಕ್ಕೆ ಬಡಿ ಪುಟ್ಟಾ. ರೆಕ್ಕೆ ಬಡಿ, ರೆಕ್ಕೆ ಬಡಿ, ರೆಕ್ಕೆ ಬಡಿ!"
+    acceptedPatterns:
+      - "ರೆಕ್ಕೆ"
+      - "ರೆಕ್ಕೆ ಬಡಿ"
+      - "ಹಾರು"
+      - "ರೆಕ್ಕೆ ಬಡಿತ"
+      - "ಬಡಿ"
+    englishPatterns:
+      - "flap"
+      - "flap wings"
+      - "fly"
+      - "wings"
+    romanizedPatterns:
+      - "rekke"
+      - "rekke badi"
+      - "haru"
+      - "badi"
+
+  last_stones:
+    narration: "ಕಾಗಿ ಮತ್ತೆ ಮತ್ತೆ ಕಲ್ಲು ತಂದು ಹಾಕಿತು. ಗುಬ್ಬಿಯೂ ಸಣ್ಣ ಕಲ್ಲು ತಂದಿತು. ಮಡಕೆಯಲ್ಲಿ ನೀರು ಮೇಲೆ ಮೇಲೆ ಬಂತು."
+
+  water_full:
+    narration: "ನೋಡು! ನೀರು ಮಡಕೆಯ ಬಾಯಿ ತನಕ ಬಂತು. ಕಾಗಿಗೆ ತುಂಬಾ ಖುಷಿ!"
+
+  how_drink:
+    prompt: "ನೀರು ಮೇಲೆ ಬಂತು! ಈಗ ಕಾಗಿ ಏನು ಮಾಡುತ್ತೆ? ಬಾಯಿ ತೆರೆದು ಕುಡಿಯುತ್ತೆ! 'ಬಾಯಿ' ಅಂತ ಹೇಳು."
+    hint: "'ಬಾಯಿ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ. ಕಾಗಿ ತನ್ನ ಕೊಕ್ಕಿನಿಂದ ಕುಡಿಯುತ್ತೆ."
+    choices:
+      beak_drink: "ಬಾಯಿ"
+    acceptedPatterns:
+      - "ಬಾಯಿ"
+      - "ಕೊಕ್ಕು"
+      - "ಕೊಕ್ಕಿನಿಂದ"
+      - "ಕುಡಿಯಬಹುದು"
+    englishPatterns:
+      - "beak"
+      - "mouth"
+      - "with beak"
+      - "drink"
+    romanizedPatterns:
+      - "baayi"
+      - "kokku"
+      - "kokkininda"
+      - "kudiyabahudu"
+
+  drink_help:
+    narration: "ಸರಿ! ಕಾಗಿ ತನ್ನ ಕೊಕ್ಕನ್ನು ನೀರಿಗೆ ಹಾಕಿ ಕುಡಿಯಿತು. ತಣ್ಣನೆ ನೀರು!"
+
+  sip_water:
+    narration: "ಕಾಗಿ ಕುಡಿಯಿತು, ಕುಡಿಯಿತು. ತಣ್ಣನೆ ನೀರು! ಕೊನೆಗೆ ಕಾಗಿಗೆ ತುಂಬಾ ಖುಷಿ ಆಯಿತು."
+
+  share_or_alone:
+    prompt: "ಗುಬ್ಬಿ ಮರದಲ್ಲಿ ನೋಡುತ್ತಿದೆ. ಒಂಟಿಯಾಗಿ ಕುಡಿಯೋಣಾ? ಗುಬ್ಬಿಯನ್ನು ಕರೆಯೋಣಾ?"
+    hint: "'ಒಂಟಿಯಾಗಿ' ಅಥವಾ 'ಗುಬ್ಬಿ ಕರೆಯೋಣ' ಅಂತ ಹೇಳು."
+    options:
+      drink_alone: "ಒಂಟಿಯಾಗಿ ಕುಡಿಯೋಣ"
+      share_sparrow: "ಗುಬ್ಬಿ ಕರೆಯೋಣ"
+    acceptedPatterns:
+      drink_alone:
+        - "ಒಂಟಿಯಾಗಿ"
+        - "ಒಂಟಿ"
+        - "ನಾನೇ ಕುಡಿಯುತ್ತೇನೆ"
+        - "ಮೊದಲು ನಾನೇ"
+      share_sparrow:
+        - "ಗುಬ್ಬಿಯನ್ನು ಕರೆಯೋಣ"
+        - "ಗುಬ್ಬಿ ಕರೆಯೋಣ"
+        - "ಗುಬ್ಬಿ"
+        - "ಜೊತೆಗೆ ಕುಡಿಯೋಣ"
+    englishPatterns:
+      drink_alone:
+        - "alone"
+        - "drink alone"
+        - "just me"
+        - "by myself"
+      share_sparrow:
+        - "call sparrow"
+        - "sparrow"
+        - "share"
+        - "together"
+    romanizedPatterns:
+      drink_alone:
+        - "ontiyagi"
+        - "onti"
+        - "nane kudiyutene"
+        - "modalu nane"
+      share_sparrow:
+        - "gubbiya kareyona"
+        - "gubbi kareyona"
+        - "gubbi"
+        - "jotege kudiyona"
+
+  call_sparrow:
+    prompt: "ಗುಬ್ಬಿ ಬರಲಿ! ಜೋರಾಗಿ 'ಗುಬ್ಬಿ ಬಾ!' ಅಂತ ಕರೆ. ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    hint: "'ಗುಬ್ಬಿ ಬಾ!' ಅಂತ ಜೋರಾಗಿ ಹೇಳು ಪುಟ್ಟಾ!"
+    choices:
+      call_gubbi: "ಗುಬ್ಬಿ ಬಾ!"
+      clap_call: "ಚಪ್ಪಾಳೆ"
+    acceptedPatterns:
+      - "ಗುಬ್ಬಿ ಬಾ"
+      - "ಗುಬ್ಬಿ"
+      - "ಬಾ"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "come sparrow"
+      - "sparrow come"
+      - "come here"
+      - "clap"
+    romanizedPatterns:
+      - "gubbi baa"
+      - "gubbi"
+      - "baa"
+      - "chappale"
+
+  sparrow_comes:
+    narration: "ಗುಬ್ಬಿ ಬಂತು! ಪುಟ್ಟ ರೆಕ್ಕೆ ಬಡಿದು ಮಡಕೆಯ ಬಳಿ ಕೂತಿತು. ಇಬ್ಬರೂ ಜೊತೆಗೆ ನೀರು ಕುಡಿದರು."
+
+  alone_sip:
+    narration: "ಕಾಗಿ ಒಂಟಿಯಾಗಿ ಕುಡಿಯಿತು. ಆದರೆ ಗುಬ್ಬಿ ದೂರದಲ್ಲಿ ನೋಡುತ್ತಿತ್ತು. 'ಬಾ ಗುಬ್ಬಿ, ಜೊತೆಗೆ ಕುಡಿ!' ಅಂತ ಕಾಗಿ ಕರೆಯಿತು."
+
+  two_friends:
+    narration: "ಗುಬ್ಬಿ ಹಾರಿ ಬಂತು. ಇಬ್ಬರೂ ಜೊತೆಗೆ ತಣ್ಣನೆ ನೀರು ಕುಡಿದರು. ಕಾಗಿ ಖುಷಿಯಿಂದ ಕೂಗಿತು."
+
+  ending:
+    narration: "ಮಡಕೆಯಲ್ಲಿ ನೀರು ತುಂಬಿತು. ಮರದ ನೆರಳಲ್ಲಿ ಇಬ್ಬರು ಗೆಳೆಯರು ಕುಡಿದರು. ಕಾಗಿ ಸೋಲದೆ ಪ್ರಯತ್ನ ಮಾಡಿತು. ಜಾಣತನದಿಂದ ನೀರು ಸಿಕ್ಕಿತು! ಇಂದು ನೀನೂ ಜಾಣ ಗೆಳೆಯ!"

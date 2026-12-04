@@ -1,0 +1,383 @@
+storyId: lion_and_the_little_mouse
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 7
+estimatedDurationMinutes: 9
+characters:
+  - id: lion
+    nameKey: characters.lion
+  - id: mouse
+    nameKey: characters.mouse
+startBeatId: intro
+
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: twinkle
+    transitions:
+      next: mouse_on_paw
+
+  - id: mouse_on_paw
+    type: narration
+    illustration: illustrations/lion_den.svg
+    textKey: beats.mouse_on_paw.narration
+    audioKey: audio/kn-IN/mouse_on_paw.wav
+    transitions:
+      next: lion_wakes
+
+  - id: lion_wakes
+    type: sound_prompt
+    illustration: illustrations/lion_den.svg
+    textKey: beats.lion_wakes.prompt
+    hintKey: beats.lion_wakes.hint
+    audioKey: audio/kn-IN/lion_wakes.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: lion_rumble
+          labelKey: beats.lion_wakes.choices.lion_rumble
+        - id: clap_hands
+          labelKey: beats.lion_wakes.choices.clap_hands
+    transitions:
+      onSuccess: lion_looks
+      onMaxAttempts: lion_looks
+
+  - id: lion_looks
+    type: narration
+    illustration: illustrations/lion_den.svg
+    textKey: beats.lion_looks.narration
+    audioKey: audio/kn-IN/lion_looks.wav
+    transitions:
+      next: who_caught
+
+  - id: who_caught
+    type: speech_question
+    illustration: illustrations/lion_den.svg
+    textKey: beats.who_caught.prompt
+    hintKey: beats.who_caught.hint
+    audioKey: audio/kn-IN/who_caught.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: mouse_answer
+          labelKey: beats.who_caught.choices.mouse_answer
+    transitions:
+      onSuccess: lion_choice
+      onMaxAttempts: lion_choice
+
+  - id: lion_choice
+    type: choice
+    illustration: illustrations/lion_den.svg
+    textKey: beats.lion_choice.prompt
+    hintKey: beats.lion_choice.hint
+    audioKey: audio/kn-IN/lion_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: let_go
+          labelKey: beats.lion_choice.options.let_go
+          illustration: illustrations/mouse_help.svg
+          setVariable:
+            lionChoice: let_go
+        - id: keep_her
+          labelKey: beats.lion_choice.options.keep_her
+          illustration: illustrations/lion_den.svg
+          setVariable:
+            lionChoice: keep_her
+    transitions:
+      branches:
+        let_go: paw_opens
+        keep_her: mouse_promise
+      onMaxAttempts: paw_opens
+
+  - id: paw_opens
+    type: narration
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.paw_opens.narration
+    audioKey: audio/kn-IN/paw_opens.wav
+    sfx: sparkle
+    transitions:
+      next: mouse_steps
+
+  - id: mouse_promise
+    type: narration
+    illustration: illustrations/lion_den.svg
+    textKey: beats.mouse_promise.narration
+    audioKey: audio/kn-IN/mouse_promise.wav
+    transitions:
+      next: lion_laughs
+
+  - id: lion_laughs
+    type: narration
+    illustration: illustrations/lion_den.svg
+    textKey: beats.lion_laughs.narration
+    audioKey: audio/kn-IN/lion_laughs.wav
+    transitions:
+      next: paw_opens
+
+  - id: mouse_steps
+    type: counting
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.mouse_steps.prompt
+    hintKey: beats.mouse_steps.hint
+    audioKey: audio/kn-IN/mouse_steps.wav
+    interaction:
+      mode: speech
+      expectedNumber: 3
+      maxAttempts: 3
+      quickChoices:
+        - id: count_two
+          labelKey: beats.mouse_steps.choices.two
+          value: "ಎರಡು"
+        - id: count_three
+          labelKey: beats.mouse_steps.choices.three
+          value: "ಮೂರು"
+        - id: count_four
+          labelKey: beats.mouse_steps.choices.four
+          value: "ನಾಲ್ಕು"
+    transitions:
+      onSuccess: mouse_thanks
+      onMaxAttempts: steps_help
+
+  - id: steps_help
+    type: narration
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.steps_help.narration
+    audioKey: audio/kn-IN/steps_help.wav
+    transitions:
+      next: mouse_thanks
+
+  - id: mouse_thanks
+    type: narration
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.mouse_thanks.narration
+    audioKey: audio/kn-IN/mouse_thanks.wav
+    sfx: twinkle
+    transitions:
+      next: friendship
+
+  - id: friendship
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.friendship.narration
+    audioKey: audio/kn-IN/friendship.wav
+    transitions:
+      next: days_pass
+
+  - id: days_pass
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.days_pass.narration
+    audioKey: audio/kn-IN/days_pass.wav
+    transitions:
+      next: lion_trapped
+
+  - id: lion_trapped
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.lion_trapped.narration
+    audioKey: audio/kn-IN/lion_trapped.wav
+    transitions:
+      next: trapped_question
+
+  - id: trapped_question
+    type: speech_question
+    illustration: illustrations/net_scene.svg
+    textKey: beats.trapped_question.prompt
+    hintKey: beats.trapped_question.hint
+    audioKey: audio/kn-IN/trapped_question.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: in_net_answer
+          labelKey: beats.trapped_question.choices.in_net_answer
+    transitions:
+      onSuccess: mouse_hears
+      onMaxAttempts: mouse_hears_help
+
+  - id: mouse_hears
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.mouse_hears.narration
+    audioKey: audio/kn-IN/mouse_hears.wav
+    transitions:
+      next: mouse_runs
+
+  - id: mouse_hears_help
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.mouse_hears_help.narration
+    audioKey: audio/kn-IN/mouse_hears_help.wav
+    transitions:
+      next: mouse_runs
+
+  - id: mouse_runs
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.mouse_runs.narration
+    audioKey: audio/kn-IN/mouse_runs.wav
+    transitions:
+      next: mouse_arrives
+
+  - id: mouse_arrives
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.mouse_arrives.narration
+    audioKey: audio/kn-IN/mouse_arrives.wav
+    transitions:
+      next: fear_choice
+
+  - id: fear_choice
+    type: choice
+    illustration: illustrations/net_scene.svg
+    textKey: beats.fear_choice.prompt
+    hintKey: beats.fear_choice.hint
+    audioKey: audio/kn-IN/fear_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: run_away
+          labelKey: beats.fear_choice.options.run_away
+          illustration: illustrations/net_scene.svg
+          setVariable:
+            mouseChoice: run_away
+        - id: be_brave
+          labelKey: beats.fear_choice.options.be_brave
+          illustration: illustrations/mouse_help.svg
+          setVariable:
+            mouseChoice: be_brave
+    transitions:
+      branches:
+        run_away: scared_step
+        be_brave: brave_step
+      onMaxAttempts: brave_step
+
+  - id: scared_step
+    type: narration
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.scared_step.narration
+    audioKey: audio/kn-IN/scared_step.wav
+    transitions:
+      next: count_knots
+
+  - id: brave_step
+    type: narration
+    illustration: illustrations/mouse_help.svg
+    textKey: beats.brave_step.narration
+    audioKey: audio/kn-IN/brave_step.wav
+    transitions:
+      next: count_knots
+
+  - id: count_knots
+    type: counting
+    illustration: illustrations/net_scene.svg
+    textKey: beats.count_knots.prompt
+    hintKey: beats.count_knots.hint
+    audioKey: audio/kn-IN/count_knots.wav
+    interaction:
+      mode: speech
+      expectedNumber: 4
+      maxAttempts: 3
+      quickChoices:
+        - id: knot_three
+          labelKey: beats.count_knots.choices.three
+          value: "ಮೂರು"
+        - id: knot_four
+          labelKey: beats.count_knots.choices.four
+          value: "ನಾಲ್ಕು"
+        - id: knot_five
+          labelKey: beats.count_knots.choices.five
+          value: "ಐದು"
+    transitions:
+      onSuccess: knots_ok
+      onMaxAttempts: knots_help
+
+  - id: knots_ok
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.knots_ok.narration
+    audioKey: audio/kn-IN/knots_ok.wav
+    transitions:
+      next: chew_net
+
+  - id: knots_help
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.knots_help.narration
+    audioKey: audio/kn-IN/knots_help.wav
+    transitions:
+      next: chew_net
+
+  - id: chew_net
+    type: movement_prompt
+    illustration: illustrations/net_scene.svg
+    textKey: beats.chew_net.prompt
+    hintKey: beats.chew_net.hint
+    audioKey: audio/kn-IN/chew_net.wav
+    interaction:
+      mode: sound_or_speech
+      targetId: chew_net
+      requiredTaps: 3
+      maxAttempts: 3
+    transitions:
+      onSuccess: net_opens
+      onMaxAttempts: net_opens_help
+
+  - id: net_opens
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.net_opens.narration
+    audioKey: audio/kn-IN/net_opens.wav
+    sfx: sparkle
+    transitions:
+      next: lion_free
+
+  - id: net_opens_help
+    type: narration
+    illustration: illustrations/net_scene.svg
+    textKey: beats.net_opens_help.narration
+    audioKey: audio/kn-IN/net_opens_help.wav
+    sfx: sparkle
+    transitions:
+      next: lion_free
+
+  - id: lion_free
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.lion_free.narration
+    audioKey: audio/kn-IN/lion_free.wav
+    sfx: twinkle
+    transitions:
+      next: mouse_hero
+
+  - id: mouse_hero
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.mouse_hero.narration
+    audioKey: audio/kn-IN/mouse_hero.wav
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: tiny_hero_badge
+      titleKey: rewards.tiny_hero_badge.title
+      descriptionKey: rewards.tiny_hero_badge.description

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಬಿಸಿಲಿನ ಹೊಲದ ಮೇಲೆ ಹಾರುತ್ತಿರುವ ಬಾಯಾರಿದ ಕಾಗಿ">
+  <defs>
+    <linearGradient id="hotSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE7AE"/>
+      <stop offset="60%" stop-color="#FFD18A"/>
+      <stop offset="100%" stop-color="#F7BC74"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE29A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFE29A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#hotSky)"/>
+
+  <!-- Sun with a slow warm pulse -->
+  <circle cx="655" cy="96" r="96" fill="url(#sunGlow)">
+    <animate attributeName="r" values="88;102;88" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="655" cy="96" r="50" fill="#FFC145"/>
+  <circle cx="655" cy="96" r="38" fill="#FFD873"/>
+  <g stroke="#FFC145" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <path d="M655 24 L655 8"/>
+    <path d="M655 168 L655 184"/>
+    <path d="M583 96 L567 96"/>
+    <path d="M727 96 L743 96"/>
+    <path d="M604 45 L593 34"/>
+    <path d="M706 147 L717 158"/>
+    <path d="M706 45 L717 34"/>
+    <path d="M604 147 L593 158"/>
+  </g>
+
+  <!-- Dry hills -->
+  <path d="M0 300 Q160 262 320 292 T640 286 T800 300 L800 480 L0 480 Z" fill="#E9C88A"/>
+  <path d="M0 332 Q200 302 400 328 T800 332 L800 480 L0 480 Z" fill="#E0BC77"/>
+  <path d="M0 386 Q240 356 480 384 T800 380 L800 480 L0 480 Z" fill="#D4AC66"/>
+
+  <!-- Cracked earth -->
+  <g stroke="#B78F4C" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75">
+    <path d="M60 420 L120 438 L150 470"/>
+    <path d="M120 438 L172 430"/>
+    <path d="M300 412 L330 446 L392 458"/>
+    <path d="M330 446 L316 476"/>
+    <path d="M560 404 L604 432 L660 428"/>
+    <path d="M604 432 L610 468"/>
+    <path d="M700 452 L748 438"/>
+  </g>
+
+  <!-- Dry grass tufts -->
+  <g stroke="#C39A55" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M96 396 L88 374"/>
+    <path d="M104 396 L108 372"/>
+    <path d="M442 400 L434 378"/>
+    <path d="M452 400 L458 380"/>
+    <path d="M736 396 L728 374"/>
+  </g>
+
+  <!-- Distant thirsty tree -->
+  <rect x="104" y="292" width="18" height="70" rx="7" fill="#A9773F"/>
+  <circle cx="113" cy="272" r="34" fill="#C49A4E"/>
+  <circle cx="86" cy="284" r="24" fill="#B58A44"/>
+  <circle cx="140" cy="282" r="22" fill="#B58A44"/>
+
+  <!-- Thirsty crow in flight -->
+  <g transform="translate(392,150)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-5;0,7;0,-5" dur="4.4s" repeatCount="indefinite"/>
+      <!-- far wing, sweeping up -->
+      <ellipse cx="-30" cy="-40" rx="44" ry="15" fill="#20252E" transform="rotate(-38 -30 -40)"/>
+      <!-- forked tail -->
+      <path d="M-32 0 L-84 16 L-72 -2 L-84 -16 Z" fill="#262C36"/>
+      <!-- body -->
+      <ellipse cx="0" cy="0" rx="44" ry="24" fill="#2E3542"/>
+      <!-- near wing, sweeping down -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-7 -4 6;9 -4 6;-7 -4 6" dur="1.5s" repeatCount="indefinite"/>
+        <ellipse cx="-26" cy="34" rx="40" ry="14" fill="#3A4352" transform="rotate(38 -26 34)"/>
+      </g>
+      <!-- head -->
+      <circle cx="38" cy="-14" r="21" fill="#333B49"/>
+      <path d="M56 -16 L88 -8 L56 0 Z" fill="#5A6472"/>
+      <circle cx="44" cy="-20" r="5.4" fill="#F8FAFC"/>
+      <circle cx="46" cy="-20" r="2.8" fill="#111827"/>
+    </g>
+  </g>
+
+  <!-- Heat shimmer -->
+  <g stroke="#FFD9A0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M300 250 Q320 240 340 250 Q360 260 380 250">
+      <animate attributeName="opacity" values="0.2;0.7;0.2" dur="3.6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M520 236 Q540 226 560 236 Q580 246 600 236">
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

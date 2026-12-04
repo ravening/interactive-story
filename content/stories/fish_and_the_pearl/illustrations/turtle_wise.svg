@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಮೀನಾ ಜೊತೆ ಮಾತನಾಡುವ ಆಮೆ ತಾತ">
+  <defs>
+    <linearGradient id="turtleWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7CD2E8"/>
+      <stop offset="60%" stop-color="#429CBE"/>
+      <stop offset="100%" stop-color="#246782"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#turtleWater)"/>
+  <g fill="#EAFBFF" opacity="0.22">
+    <polygon points="260,0 330,0 400,480 300,480"/>
+    <polygon points="600,0 660,0 740,480 650,480"/>
+  </g>
+  <path d="M0 386 Q200 358 400 384 T800 374 L800 480 L0 480 Z" fill="#E7D6A7"/>
+  <path d="M0 438 Q220 416 440 440 T800 430 L800 480 L0 480 Z" fill="#D4C088"/>
+  <ellipse cx="120" cy="404" rx="62" ry="30" fill="#4E9E6E"/>
+  <ellipse cx="120" cy="396" rx="46" ry="19" fill="#6FBE8C"/>
+  <ellipse cx="712" cy="416" rx="58" ry="26" fill="#3B7A57"/>
+  <ellipse cx="712" cy="409" rx="43" ry="17" fill="#58A277"/>
+  <g fill="#2E7A58">
+    <animateTransform attributeName="transform" type="rotate" values="-2 758 480;2 758 480;-2 758 480" dur="6s" repeatCount="indefinite"/>
+    <path d="M758 480 Q744 412 758 344 Q772 412 758 480 Z"/>
+  </g>
+  <!-- Grandpa Turtle, sitting on the river bed and nodding slowly -->
+  <g transform="translate(452,396)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-1.2 10 -30;1.2 10 -30;-1.2 10 -30" dur="5s" repeatCount="indefinite"/>
+      <!-- legs and tail peek out from under the shell -->
+      <ellipse cx="-64" cy="-6" rx="24" ry="12" fill="#5F7C46"/>
+      <ellipse cx="48" cy="-4" rx="22" ry="12" fill="#5F7C46"/>
+      <path d="M-88 -34 L-122 -20 L-88 -6 Z" fill="#6F8E52"/>
+      <!-- neck and head -->
+      <path d="M58 -66 Q94 -74 114 -54 L104 -16 Q74 -10 58 -22 Z" fill="#8BAE63"/>
+      <ellipse cx="118" cy="-46" rx="36" ry="31" fill="#8BAE63"/>
+      <ellipse cx="136" cy="-32" rx="13" ry="10" fill="#A6C77C"/>
+      <circle cx="128" cy="-56" r="7" fill="#22303A"/>
+      <circle cx="130" cy="-58" r="2.4" fill="#FFFFFF"/>
+      <path d="M126 -30 Q138 -22 126 -16" stroke="#4C6B33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- shell -->
+      <path d="M-92 -2 Q-96 -96 0 -100 Q96 -96 92 -2 Z" fill="#8C6B3F"/>
+      <path d="M-74 -8 Q-78 -82 0 -86 Q78 -82 74 -8 Z" fill="#A9834E"/>
+      <path d="M-92 -2 Q0 16 92 -2 Q0 24 -92 -2 Z" fill="#7B5C33"/>
+      <path d="M0 -84 L0 -10" stroke="#7B5C33" stroke-width="4"/>
+      <path d="M-44 -74 Q-32 -38 -32 -10" stroke="#7B5C33" stroke-width="3.5" fill="none"/>
+      <path d="M44 -74 Q32 -38 32 -10" stroke="#7B5C33" stroke-width="3.5" fill="none"/>
+      <path d="M-76 -44 Q0 -22 76 -44" stroke="#7B5C33" stroke-width="3.5" fill="none"/>
+    </g>
+  </g>
+  <!-- Meena listening and smiling -->
+  <g transform="translate(246,322)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="4.2s" repeatCount="indefinite"/>
+      <path d="M-44 0 L-88 -22 L-82 0 L-88 22 Z" fill="#E06A2B"/>
+      <path d="M-2 -26 L12 -48 L26 -23 Z" fill="#E06A2B"/>
+      <ellipse cx="4" cy="0" rx="50" ry="31" fill="#F2833A"/>
+      <ellipse cx="10" cy="10" rx="32" ry="16" fill="#FFD9B0"/>
+      <circle cx="28" cy="-7" r="7" fill="#22303A"/>
+      <circle cx="30" cy="-9" r="2.4" fill="#FFFFFF"/>
+      <path d="M24 1 Q30 7 38 1" stroke="#C24E1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Soft bubbles -->
+  <g fill="#F4FDFF">
+    <circle cx="336" cy="150" r="6">
+      <animate attributeName="cy" values="158;70;158" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.15;0.7" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="380" cy="212" r="4.5">
+      <animate attributeName="cy" values="216;140;216" dur="5.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="5.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

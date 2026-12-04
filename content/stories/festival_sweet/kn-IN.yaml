@@ -1,0 +1,296 @@
+language: kn-IN
+title: "ಹಬ್ಬದ ಸಿಹಿ"
+subtitle: "ಅಣ್ಣ ತಂಗಿ ಸೇರಿ ಹಂಚಿದ ಹಬ್ಬದ ಸಿಹಿಯ ಪುಟ್ಟ ಕಥೆ"
+theme: "ಹಂಚಿಕೆ ಮತ್ತು ಕುಟುಂಬ"
+
+characters:
+  anna: "ಅಣ್ಣ"
+  thangi: "ತಂಗಿ"
+
+# How the single-speaker mms-tts-kan voice should read the two names.
+# The display spelling stays simple for a child; only the spoken clip uses these forms.
+pronunciation:
+  tts:
+    "ಅಣ್ಣ": "ಅಣ್ಣಾ"
+    "ತಂಗಿ": "ತಂಗೀ"
+
+rewards:
+  sharing_kid_badge:
+    title: "ಹಂಚುವ ಹುಡುಗ"
+    description: "ನೀನು ಅಣ್ಣ ತಂಗಿ ಜೊತೆ ಸೇರಿ ಸಿಹಿ ಹಂಚಿದಿ! ಎಲ್ಲರ ಮನೆಯಲ್ಲೂ ನಗು!"
+
+feedback:
+  retry:
+    - "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದಿ! ಇನ್ನೊಂದು ಸಲ ಹೇಳೋಣ್ವಾ?"
+    - "ಹತ್ತಿರ ಬಂದಿದಿ ಪುಟ್ಟಾ! ಮತ್ತೊಮ್ಮೆ ಗಟ್ಟಿಯಾಗಿ ಹೇಳು."
+  success:
+    - "ಭಲೇ! ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+    - "ಸೂಪರ್! ನೀನು ಮಾಡಿದಿ!"
+  praise:
+    - "ಭಲೇ! ಸರಿ ಹೇಳಿದಿ — {answer}!"
+    - "ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+    - "ಅದ್ಭುತ! ನೀನು ಹೇಳಿದ್ದು ಸರಿ — {answer}!"
+  praiseAfterRetry:
+    - "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಸೋಲಲಿಲ್ಲ! ಭಲೇ, {answer} ಸರಿ!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ನಮ್ಮಲ್ಲಿ {answer} ಅಂತ ಹೇಳ್ತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ಇವತ್ತು ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಹಬ್ಬ. ಬೆಳಗಿನಿಂದಲೇ ಮನೆ ತುಂಬಾ ಘಮ ಘಮ! ಅಮ್ಮ ಅಡುಗೆ ಮನೆಯಲ್ಲಿ ಸಿಹಿ ಮಾಡ್ತಿದ್ದಾರೆ."
+
+  pan_sound:
+    prompt: "ಬಾಣಲೆಯಲ್ಲಿ ಸಿಹಿ ಕರಿಯುತ್ತಿದೆ. ಯಾವ ಶಬ್ದ ಬರುತ್ತೆ? 'ಚಿಟ್ ಚಿಟ್' ಅಂತ ಹೇಳು, ಇಲ್ಲಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "'ಚಿಟ್ ಚಿಟ್' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      chit_chit: "ಚಿಟ್ ಚಿಟ್!"
+      clap_action: "ಚಪ್ಪಾಳೆ!"
+    acceptedPatterns:
+      - "ಚಿಟ್ ಚಿಟ್"
+      - "ಚಿಟ್"
+      - "ಚಿಟಪಿಟ"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "sizzle"
+      - "sizzle sizzle"
+      - "clap"
+      - "clap clap"
+    romanizedPatterns:
+      - "chit chit"
+      - "chit"
+      - "chitapita"
+      - "chappale"
+
+  pan_happy:
+    narration: "ಭಲೇ! ಚಿಟ್ ಚಿಟ್, ಚಿಟ್ ಚಿಟ್! ಅಮ್ಮ ಸಿಹಿ ಮಾಡಿ ಮುಗಿಸಿದರು. ಮನೆ ತುಂಬಾ ಸಿಹಿ ಘಮ!"
+
+  pan_help:
+    narration: "ಬಾಣಲೆಯಲ್ಲಿ ಚಿಟ್ ಚಿಟ್ ಶಬ್ದ ಬರುತ್ತೆ! ಅಮ್ಮ ಸಿಹಿ ಮಾಡಿ ಮುಗಿಸಿದರು."
+
+  plate_ready:
+    narration: "ಅಮ್ಮ ಒಂದು ಬಿಳಿ ತಟ್ಟೆಯಲ್ಲಿ ಲಡ್ಡು ಇಟ್ಟರು. ನೋಡು, ಎಷ್ಟು ಚೆನ್ನಾಗಿದೆ!"
+
+  count_sweets:
+    prompt: "ತಟ್ಟೆಯಲ್ಲಿ ಎಷ್ಟು ಲಡ್ಡು ಇವೆ? ನನ್ನ ಜೊತೆ ಎಣಿಸಿ, ಜೋರಾಗಿ ಹೇಳು!"
+    hint: "ಒಂದು... ಎರಡು... ಮೂರು... ನಾಲ್ಕು! ಎಷ್ಟು ಲಡ್ಡು?"
+    choices:
+      two: "ಎರಡು"
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+    acceptedPatterns:
+      - "ನಾಲ್ಕು"
+      - "ನಾಲ್ಕು ಲಡ್ಡು"
+      - "ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು"
+      - "ನಾಲ್ಕೂ"
+    englishPatterns:
+      - "four"
+      - "four laddus"
+      - "four sweets"
+    romanizedPatterns:
+      - "nalku"
+      - "naalku"
+      - "nalaku"
+
+  count_happy:
+    narration: "ಹೌದು! ನಾಲ್ಕು ಲಡ್ಡು. ಅಮ್ಮ ಜೋರಾಗಿ ನಕ್ಕರು."
+
+  count_help:
+    narration: "ಬಾ, ಒಟ್ಟಿಗೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! ನಾಲ್ಕು ಲಡ್ಡು."
+
+  sweet_name:
+    prompt: "ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಈ ಸಿಹಿಗೆ ಏನು ಹೆಸರು? ಹೇಳು ನೋಡೋಣ!"
+    hint: "ಇದು 'ಲಡ್ಡು' ಅಂತ ಕರೀತಾರೆ ಪುಟ್ಟಾ."
+    choices:
+      laddoo: "ಲಡ್ಡು"
+    acceptedPatterns:
+      - "ಲಡ್ಡು"
+      - "ಲಾಡು"
+      - "ಲಡ್ಡೂ"
+      - "ಸಿಹಿ"
+    englishPatterns:
+      - "laddoo"
+      - "laddu"
+      - "ladoo"
+      - "sweet"
+    romanizedPatterns:
+      - "laddu"
+      - "laddoo"
+      - "ladoo"
+      - "sihe"
+
+  name_happy:
+    narration: "ಅಮ್ಮ ನಗುತ್ತಾ 'ಇದು ಲಡ್ಡು' ಅಂದರು. ತಂಗಿ ಖುಷಿಯಿಂದ ಕೈ ತಟ್ಟಿದಳು!"
+
+  name_help:
+    narration: "ಇದು ಲಡ್ಡು! ಲಡ್ಡು ತುಂಬಾ ಸಿಹಿ."
+
+  thangi_wants:
+    narration: "ತಟ್ಟೆಯಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಲಡ್ಡು ಇದೆ. ತಂಗಿ ಅದನ್ನೇ ನೋಡ್ತಿದ್ದಾಳೆ. 'ಅಣ್ಣ, ನನಗೆ ದೊಡ್ಡದು ಬೇಕು!'"
+
+  big_piece_choice:
+    prompt: "ಅಣ್ಣ ಈಗ ಏನು ಮಾಡೋಣ? ದೊಡ್ಡ ಲಡ್ಡು ತಂಗಿಗೆ ಕೊಡೋಣ್ವಾ? ಇಲ್ಲಾ ನಾನೇ ತಿನ್ನೋಣ್ವಾ?"
+    hint: "'ದೊಡ್ಡದು ಕೊಡೋಣ' ಅಥವಾ 'ನನಗೇ ಬೇಕು' ಅಂತ ಹೇಳು."
+    options:
+      give_big: "ದೊಡ್ಡದು ಕೊಡೋಣ"
+      keep_big: "ನನಗೇ ಬೇಕು"
+    acceptedPatterns:
+      give_big:
+        - "ದೊಡ್ಡದು ಕೊಡೋಣ"
+        - "ದೊಡ್ಡದು"
+        - "ಕೊಡೋಣ"
+        - "ತಂಗಿಗೆ ಕೊಡು"
+      keep_big:
+        - "ನನಗೇ ಬೇಕು"
+        - "ನನಗೆ ಬೇಕು"
+        - "ನಾನೇ ತಿನ್ನುತ್ತೇನೆ"
+        - "ನಾನೇ ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇನೆ"
+    englishPatterns:
+      give_big:
+        - "give the big one"
+        - "big one"
+        - "give it to her"
+        - "share"
+      keep_big:
+        - "keep it"
+        - "keep"
+        - "it is mine"
+        - "i want it"
+    romanizedPatterns:
+      give_big:
+        - "doddadu kodona"
+        - "doddadu"
+        - "kodona"
+        - "thangige kodu"
+      keep_big:
+        - "nanage beku"
+        - "nanagee beku"
+        - "nane thinnuthene"
+        - "nane ittukolluthene"
+
+  give_big_scene:
+    narration: "ಅಣ್ಣ ದೊಡ್ಡ ಲಡ್ಡು ತಂಗಿಗೆ ಕೊಟ್ಟ. ತಂಗಿ 'ಅಣ್ಣಾ' ಅಂತ ನಕ್ಕಳು. ಅಣ್ಣನಿಗೂ ಖುಷಿ!"
+
+  keep_big_scene:
+    narration: "ಅಣ್ಣ ದೊಡ್ಡ ಲಡ್ಡು ತನಗೇ ಇಟ್ಟುಕೊಂಡ. ಆದರೆ ಮನಸ್ಸಿಗೆ ಸರಿ ಅನಿಸಲಿಲ್ಲ. ಅಮ್ಮ ನಗುತ್ತಾ ನೋಡಿದರು. ಅಣ್ಣ ತಕ್ಷಣ ತಂಗಿಗೆ ಕೊಟ್ಟುಬಿಟ್ಟ!"
+
+  amma_smile:
+    narration: "ಅಮ್ಮ ನಗುತ್ತಾ 'ಹಂಚಿ ತಿಂದರೆ ಇನ್ನೂ ಸಿಹಿ' ಅಂದರು. ಇಬ್ಬರೂ ನಕ್ಕರು."
+
+  wrap_sweets:
+    narration: "ಅಮ್ಮ ಇನ್ನೂ ಕೆಲವು ಲಡ್ಡು ಕೊಟ್ಟರು. ಪಕ್ಕದ ಮನೆ ಅಜ್ಜಿಗೆ ಕೊಡೋಣ ಅಂತ ಇಬ್ಬರೂ ಸೇರಿ ಎಲೆಯಲ್ಲಿ ಸುತ್ತಿದರು."
+
+  grandma_house:
+    narration: "ಅಜ್ಜಿ ಮನೆ ಪಕ್ಕದಲ್ಲೇ ಇದೆ. ಇಬ್ಬರೂ ಸಿಹಿ ಹಿಡಿದು ನಡೆದರು."
+
+  knock_steps:
+    prompt: "ಮೂರು ಹೆಜ್ಜೆ ಮುಂದೆ ಹೋಗಿ, ಬಾಗಿಲಿಗೆ ಮೂರು ಸಲ ತಟ್ಟು!"
+    hint: "'ಟಕ್ ಟಕ್ ಟಕ್' ಅಂತ ಮೂರು ಸಲ ತಟ್ಟು ಪುಟ್ಟಾ."
+    acceptedPatterns:
+      - "ಟಕ್ ಟಕ್"
+      - "ಟಕ್ ಟಕ್ ಟಕ್"
+      - "ಹೆಜ್ಜೆ"
+      - "ಬಾಗಿಲು"
+    englishPatterns:
+      - "knock"
+      - "knock knock"
+      - "step"
+      - "door"
+    romanizedPatterns:
+      - "tak tak"
+      - "tak tak tak"
+      - "hejje"
+      - "bagilu"
+
+  door_open:
+    narration: "ಟಕ್ ಟಕ್ ಟಕ್! ಅಜ್ಜಿ ಬಾಗಿಲು ತೆರೆದರು. 'ಓಹೋ, ಯಾರು ಬಂದಿದ್ದು!' ಅಂತ ನಕ್ಕರು."
+
+  door_help:
+    narration: "ಅಜ್ಜಿ ಬಾಗಿಲು ತೆರೆದರು. 'ಬನ್ನಿ ಬನ್ನಿ' ಅಂತ ಪ್ರೀತಿಯಿಂದ ಕರೆದರು."
+
+  who_brought:
+    prompt: "ಅಜ್ಜಿ ಕೇಳ್ತಿದ್ದಾರೆ, 'ಸಿಹಿ ತಂದದ್ದು ಯಾರು?' ಹೇಳು!"
+    hint: "'ಒಳ್ಳೆಯ ಮಕ್ಕಳು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      good_children: "ಒಳ್ಳೆಯ ಮಕ್ಕಳು"
+    acceptedPatterns:
+      - "ಒಳ್ಳೆಯ ಮಕ್ಕಳು"
+      - "ಮಕ್ಕಳು"
+      - "ನಾವು"
+      - "ಅಣ್ಣ ತಂಗಿ"
+    englishPatterns:
+      - "good children"
+      - "children"
+      - "kids"
+      - "we"
+    romanizedPatterns:
+      - "olleya makkalu"
+      - "makkalu"
+      - "naavu"
+      - "anna thangi"
+
+  grandma_happy:
+    narration: "'ಒಳ್ಳೆಯ ಮಕ್ಕಳು! ನನಗೆ ಸಿಹಿ ತಂದಿದ್ದೀರಾ!' ಅಂತ ಅಜ್ಜಿ ಖುಷಿಯಿಂದ ನಕ್ಕರು."
+
+  grandma_help:
+    narration: "'ಒಳ್ಳೆಯ ಮಕ್ಕಳು ಬಂದಿದ್ದಾರೆ!' ಅಂತ ಅಜ್ಜಿ ಖುಷಿಯಿಂದ ನಕ್ಕರು."
+
+  give_grandma_choice:
+    prompt: "ತಟ್ಟೆಯಲ್ಲಿ ಲಡ್ಡು ಇದೆ. ಅಜ್ಜಿಗೆ ಎಲ್ಲಾ ಕೊಡೋಣ್ವಾ? ಇಲ್ಲಾ ಅರ್ಧ ಕೊಡೋಣ್ವಾ?"
+    hint: "'ಎಲ್ಲಾ ಕೊಡೋಣ' ಅಥವಾ 'ಅರ್ಧ ಕೊಡೋಣ' ಅಂತ ಹೇಳು."
+    options:
+      give_all: "ಎಲ್ಲಾ ಕೊಡೋಣ"
+      give_half: "ಅರ್ಧ ಕೊಡೋಣ"
+    acceptedPatterns:
+      give_all:
+        - "ಎಲ್ಲಾ ಕೊಡೋಣ"
+        - "ಎಲ್ಲಾ"
+        - "ಎಲ್ಲವೂ"
+        - "ಎಲ್ಲಾ ಕೊಡು"
+      give_half:
+        - "ಅರ್ಧ ಕೊಡೋಣ"
+        - "ಅರ್ಧ"
+        - "ಸ್ವಲ್ಪ ಕೊಡೋಣ"
+        - "ಅರ್ಧ ಸಾಕು"
+    englishPatterns:
+      give_all:
+        - "give all"
+        - "all of them"
+        - "everything"
+        - "all"
+      give_half:
+        - "give half"
+        - "half"
+        - "some"
+        - "a few"
+    romanizedPatterns:
+      give_all:
+        - "ella kodona"
+        - "ella"
+        - "ellavu"
+        - "ella kodu"
+      give_half:
+        - "ardha kodona"
+        - "ardha"
+        - "swalpa kodona"
+        - "ardha saku"
+
+  give_all_scene:
+    narration: "ಇಬ್ಬರೂ ಎಲ್ಲಾ ಲಡ್ಡು ಅಜ್ಜಿಗೆ ಕೊಟ್ಟರು. ಅಜ್ಜಿಯ ಕಣ್ಣಲ್ಲಿ ನೀರು ಬಂತು. 'ನೀವು ನಿಜವಾದ ಒಳ್ಳೆಯ ಮಕ್ಕಳು!'"
+
+  give_half_scene:
+    narration: "ಅಜ್ಜಿಗೆ ಅರ್ಧ ಲಡ್ಡು ಕೊಟ್ಟರು. ಅಜ್ಜಿ ನಗುತ್ತಾ 'ಸಾಕು, ಉಳಿದದ್ದು ನೀವು ತಿನ್ನಿ' ಅಂದರು."
+
+  back_home:
+    narration: "ಮನೆಗೆ ಬಂದಾಗ ತಟ್ಟೆಯಲ್ಲಿ ಒಂದೇ ಲಡ್ಡು ಉಳಿದಿತ್ತು."
+
+  last_sweet:
+    narration: "ಅಣ್ಣ ಆ ಲಡ್ಡು ಎರಡು ತುಂಡು ಮಾಡಿದ. ದೊಡ್ಡ ತುಂಡು ತಂಗಿಗೆ ಕೊಟ್ಟ."
+
+  laughter:
+    narration: "ಇಬ್ಬರೂ ಜೊತೆಯಾಗಿ ತಿಂದರು. ಮನೆ ತುಂಬಾ ನಗು, ಮನೆ ತುಂಬಾ ಸಂತೋಷ!"
+
+  ending:
+    narration: "ಸಿಹಿ ಮುಗಿಯಿತು. ಆದರೆ ನಗು ಮುಗಿಯಲಿಲ್ಲ. ಅಮ್ಮ, ಅಜ್ಜಿ, ಅಣ್ಣ, ತಂಗಿ ಎಲ್ಲರೂ ಖುಷಿ! ನೀನೂ ನಮ್ಮ ಜೊತೆ ಇದ್ದಿ. ನೀನೇ ನಿಜವಾದ ಹಂಚುವ ಹುಡುಗ!"

@@ -1,0 +1,376 @@
+storyId: rainy_night
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 6
+estimatedDurationMinutes: 8
+characters:
+  - id: puppy
+    nameKey: characters.puppy
+  - id: mother
+    nameKey: characters.mother
+startBeatId: intro
+
+# A cosy rainy-night story: Dolly the puppy is outside when the rain starts,
+# a gentle rumble makes her hide, and her mother's warm kennel shows her that
+# thunder is only the sky talking. Two calm branches converge in the kennel.
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: sparkle
+    transitions:
+      next: rain_sound
+
+  - id: rain_sound
+    type: sound_prompt
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.rain_sound.prompt
+    hintKey: beats.rain_sound.hint
+    audioKey: audio/kn-IN/rain_sound.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: chit_chit
+          labelKey: beats.rain_sound.choices.chit_chit
+          value: "ಚಿಟ ಚಿಟ"
+        - id: soft_clap
+          labelKey: beats.rain_sound.choices.soft_clap
+          value: "ಮೆಲ್ಲನೆ ಚಪ್ಪಾಳೆ"
+    transitions:
+      onSuccess: rain_answers
+      onMaxAttempts: rain_help
+
+  - id: rain_answers
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.rain_answers.narration
+    audioKey: audio/kn-IN/rain_answers.wav
+    sfx: twinkle
+    transitions:
+      next: leaf_drops
+
+  - id: rain_help
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.rain_help.narration
+    audioKey: audio/kn-IN/rain_help.wav
+    sfx: twinkle
+    transitions:
+      next: leaf_drops
+
+  - id: leaf_drops
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.leaf_drops.narration
+    audioKey: audio/kn-IN/leaf_drops.wav
+    transitions:
+      next: count_drops
+
+  - id: count_drops
+    type: counting
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.count_drops.prompt
+    hintKey: beats.count_drops.hint
+    audioKey: audio/kn-IN/count_drops.wav
+    interaction:
+      mode: speech
+      expectedNumber: 4
+      maxAttempts: 3
+      quickChoices:
+        - id: count_four
+          labelKey: beats.count_drops.choices.four
+          value: "ನಾಲ್ಕು"
+        - id: count_three
+          labelKey: beats.count_drops.choices.three
+          value: "ಮೂರು"
+        - id: count_five
+          labelKey: beats.count_drops.choices.five
+          value: "ಐದು"
+    transitions:
+      onSuccess: count_happy
+      onMaxAttempts: count_help
+
+  - id: count_happy
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.count_happy.narration
+    audioKey: audio/kn-IN/count_happy.wav
+    sfx: sparkle
+    transitions:
+      next: thunder_rolls
+
+  - id: count_help
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.count_help.narration
+    audioKey: audio/kn-IN/count_help.wav
+    sfx: sparkle
+    transitions:
+      next: thunder_rolls
+
+  - id: thunder_rolls
+    type: narration
+    illustration: illustrations/thunder_sky.svg
+    textKey: beats.thunder_rolls.narration
+    audioKey: audio/kn-IN/thunder_rolls.wav
+    sfx: stomp
+    transitions:
+      next: puppy_hides
+
+  - id: puppy_hides
+    type: narration
+    illustration: illustrations/thunder_sky.svg
+    textKey: beats.puppy_hides.narration
+    audioKey: audio/kn-IN/puppy_hides.wav
+    transitions:
+      next: puppy_feels
+
+  - id: puppy_feels
+    type: speech_question
+    illustration: illustrations/thunder_sky.svg
+    textKey: beats.puppy_feels.prompt
+    hintKey: beats.puppy_feels.hint
+    audioKey: audio/kn-IN/puppy_feels.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: feels_scared
+          labelKey: beats.puppy_feels.choices.scared
+          value: "ಹೆದರು"
+    transitions:
+      onSuccess: feels_ok
+      onMaxAttempts: feels_help
+
+  - id: feels_ok
+    type: narration
+    illustration: illustrations/thunder_sky.svg
+    textKey: beats.feels_ok.narration
+    audioKey: audio/kn-IN/feels_ok.wav
+    sfx: twinkle
+    transitions:
+      next: where_to_go
+
+  - id: feels_help
+    type: narration
+    illustration: illustrations/thunder_sky.svg
+    textKey: beats.feels_help.narration
+    audioKey: audio/kn-IN/feels_help.wav
+    sfx: twinkle
+    transitions:
+      next: where_to_go
+
+  - id: where_to_go
+    type: choice
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.where_to_go.prompt
+    hintKey: beats.where_to_go.hint
+    audioKey: audio/kn-IN/where_to_go.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: run_to_amma
+          labelKey: beats.where_to_go.options.run_to_amma
+          illustration: illustrations/cover.svg
+          setVariable:
+            route: run_to_amma
+        - id: hide_under_bench
+          labelKey: beats.where_to_go.options.hide_under_bench
+          illustration: illustrations/rainy_street.svg
+          setVariable:
+            route: hide_under_bench
+    transitions:
+      branches:
+        run_to_amma: amma_path_scene
+        hide_under_bench: bench_path_scene
+      onMaxAttempts: amma_path_scene
+
+  - id: amma_path_scene
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.amma_path_scene.narration
+    audioKey: audio/kn-IN/amma_path_scene.wav
+    sfx: twinkle
+    transitions:
+      next: run_to_kennel
+
+  - id: bench_path_scene
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.bench_path_scene.narration
+    audioKey: audio/kn-IN/bench_path_scene.wav
+    transitions:
+      next: shh_comfort
+
+  - id: shh_comfort
+    type: sound_prompt
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.shh_comfort.prompt
+    hintKey: beats.shh_comfort.hint
+    audioKey: audio/kn-IN/shh_comfort.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: voice_energy
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: shh_soft
+          labelKey: beats.shh_comfort.choices.shh
+          value: "ಶ್ ಶ್"
+        - id: soft_pat
+          labelKey: beats.shh_comfort.choices.soft_pat
+          value: "ಮೆಲ್ಲನೆ ತಟ್ಟು"
+    transitions:
+      onSuccess: comfort_ok
+      onMaxAttempts: comfort_help
+
+  - id: comfort_ok
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.comfort_ok.narration
+    audioKey: audio/kn-IN/comfort_ok.wav
+    sfx: twinkle
+    transitions:
+      next: run_to_kennel
+
+  - id: comfort_help
+    type: narration
+    illustration: illustrations/rainy_street.svg
+    textKey: beats.comfort_help.narration
+    audioKey: audio/kn-IN/comfort_help.wav
+    sfx: twinkle
+    transitions:
+      next: run_to_kennel
+
+  - id: run_to_kennel
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.run_to_kennel.narration
+    audioKey: audio/kn-IN/run_to_kennel.wav
+    sfx: twinkle
+    transitions:
+      next: mother_licks
+
+  - id: mother_licks
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.mother_licks.narration
+    audioKey: audio/kn-IN/mother_licks.wav
+    transitions:
+      next: sky_talking
+
+  - id: sky_talking
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.sky_talking.narration
+    audioKey: audio/kn-IN/sky_talking.wav
+    sfx: twinkle
+    transitions:
+      next: curl_up
+
+  - id: curl_up
+    type: movement_prompt
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.curl_up.prompt
+    hintKey: beats.curl_up.hint
+    audioKey: audio/kn-IN/curl_up.wav
+    sfx: stomp
+    interaction:
+      mode: touch_or_speech
+      targetId: curl_up
+      requiredTaps: 2
+      maxAttempts: 3
+    transitions:
+      onSuccess: curl_done
+      onMaxAttempts: curl_help
+
+  - id: curl_done
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.curl_done.narration
+    audioKey: audio/kn-IN/curl_done.wav
+    sfx: sparkle
+    transitions:
+      next: safe_where
+
+  - id: curl_help
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.curl_help.narration
+    audioKey: audio/kn-IN/curl_help.wav
+    sfx: sparkle
+    transitions:
+      next: safe_where
+
+  - id: safe_where
+    type: speech_question
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.safe_where.prompt
+    hintKey: beats.safe_where.hint
+    audioKey: audio/kn-IN/safe_where.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: near_amma
+          labelKey: beats.safe_where.choices.near_amma
+          value: "ಅಮ್ಮನ ಬಳಿ"
+    transitions:
+      onSuccess: safe_ok
+      onMaxAttempts: safe_help
+
+  - id: safe_ok
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.safe_ok.narration
+    audioKey: audio/kn-IN/safe_ok.wav
+    sfx: twinkle
+    transitions:
+      next: rain_slows
+
+  - id: safe_help
+    type: narration
+    illustration: illustrations/warm_kennel.svg
+    textKey: beats.safe_help.narration
+    audioKey: audio/kn-IN/safe_help.wav
+    sfx: twinkle
+    transitions:
+      next: rain_slows
+
+  - id: rain_slows
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.rain_slows.narration
+    audioKey: audio/kn-IN/rain_slows.wav
+    sfx: twinkle
+    transitions:
+      next: morning_sun
+
+  - id: morning_sun
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.morning_sun.narration
+    audioKey: audio/kn-IN/morning_sun.wav
+    sfx: sparkle
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: brave_puppy_badge
+      titleKey: rewards.brave_puppy_badge.title
+      descriptionKey: rewards.brave_puppy_badge.description

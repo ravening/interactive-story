@@ -1,0 +1,274 @@
+language: kn-IN
+title: "ಮಳೆ ಬಂದ ರಾತ್ರಿ"
+subtitle: "ನಾಯಿಮರಿ ಡಾಲಿ ಮತ್ತು ಅಮ್ಮನ ಬೆಚ್ಚಗಿನ ಮನೆ"
+theme: "ಧೈರ್ಯ ಮತ್ತು ಆಪ್ಯಾಯತೆ"
+
+characters:
+  puppy: "ನಾಯಿಮರಿ ಡಾಲಿ"
+  mother: "ಅಮ್ಮ ನಾಯಿ"
+
+# The single-speaker mms-tts-kan model reads these two names more clearly.
+# Only the spoken clip changes; the display spelling stays as written.
+pronunciation:
+  tts:
+    "ಡಾಲಿ": "ಡಾಲೀ"
+    "ನಾಯಿಮರಿ": "ನಾಯಿ ಮರಿ"
+    "ಅಮ್ಮ ನಾಯಿ": "ಅಮ್ಮ ನಾಯೀ"
+
+rewards:
+  brave_puppy_badge:
+    title: "ಧೈರ್ಯದ ಮರಿ"
+    description: "ನೀನು ಡಾಲಿಗೆ ಜೊತೆಗಿದ್ದೆ! ಮಳೆ ಬಂದರೂ ಡಾಲಿ ಈಗ ಖುಷಿಯಾಗಿದ್ದಾಳೆ."
+
+feedback:
+  retry:
+    - "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಪ್ರಯತ್ನಿಸೋಣ್ವಾ?"
+    - "ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ಗಟ್ಟಿಯಾಗಿ ಹೇಳು."
+  success:
+    - "ಭಲೇ! ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+    - "ಸೂಪರ್! ನೀನು ಚೆನ್ನಾಗಿ ಹೇಳಿದಿ!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ನೀನು ಹೇಳಿದ್ದು ಸರಿ — {answer}!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಭಲೇ, {answer} ಸರಿ!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳುತ್ತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ಸಂಜೆ ಆಯ್ತು. ಆಕಾಶ ಕಪ್ಪಾಗ್ತಾ ಇತ್ತು. ಪುಟ್ಟ ನಾಯಿಮರಿ ಡಾಲಿ ಹೊರಗೆ ನಿಂತಿದ್ದಳು. ಮಳೆ ಶುರುವಾಯ್ತು. ಡಾಲಿಯ ಕಿವಿ ಒದ್ದೆ ಆಯ್ತು."
+
+  rain_sound:
+    prompt: "ಮಳೆ ಬೀಳ್ತಿದೆ. ಮಳೆ ಯಾವ ಸದ್ದು ಮಾಡುತ್ತೆ? ಚಿಟ ಚಿಟ ಅಂತ ಹೇಳು. ಇಲ್ಲಾ ಮೆಲ್ಲನೆ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    hint: "ಚಿಟ ಚಿಟ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ. ಅಥವಾ ಮೆಲ್ಲನೆ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    choices:
+      chit_chit: "ಚಿಟ ಚಿಟ!"
+      soft_clap: "ಮೆಲ್ಲನೆ ಚಪ್ಪಾಳೆ"
+    acceptedPatterns:
+      - "ಚಿಟ ಚಿಟ"
+      - "ಚಿಟ"
+      - "ಟಿಪ್ ಟಿಪ್"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "rain sound"
+      - "drip drip"
+      - "pitter patter"
+      - "clap"
+    romanizedPatterns:
+      - "chit chit"
+      - "chita chita"
+      - "tip tip"
+      - "chappale"
+
+  rain_answers:
+    narration: "ಚಿಟ ಚಿಟ! ಚಿಟ ಚಿಟ! ಮಳೆ ಹನಿಗಳು ಎಲೆ ಮೇಲೆ ಬೀಳ್ತಿವೆ. ಡಾಲಿ ಆ ಸದ್ದು ಕೇಳ್ತಾ ನಿಂತಿದ್ದಾಳೆ."
+
+  rain_help:
+    narration: "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ. ಮಳೆ ಹನಿಗಳು ಚಿಟ ಚಿಟ ಅಂತ ಹಾಡು ಹಾಡ್ತಿವೆ. ಡಾಲಿ ಅದನ್ನ ಕೇಳ್ತಿದ್ದಾಳೆ."
+
+  leaf_drops:
+    narration: "ನೋಡು! ದೊಡ್ಡ ಎಲೆ ಮೇಲೆ ಮಳೆ ಹನಿಗಳು ನಿಂತಿವೆ. ಬಾ, ನಾವು ಎಣಿಸೋಣ!"
+
+  count_drops:
+    prompt: "ಎಲೆ ಮೇಲೆ ಎಷ್ಟು ಹನಿಗಳಿವೆ? ನನ್ನ ಜೊತೆ ಎಣಿಸಿ ಹೇಳು!"
+    hint: "ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು. ಎಷ್ಟು ಹನಿ?"
+    choices:
+      four: "ನಾಲ್ಕು"
+      three: "ಮೂರು"
+      five: "ಐದು"
+    acceptedPatterns:
+      - "ನಾಲ್ಕು"
+      - "ನಾಲ್ಕು ಹನಿ"
+      - "ನಾಲ್ಕೇ ಹನಿ"
+      - "ನಾಲ್ಕು ನಾಲ್ಕು"
+    englishPatterns:
+      - "four"
+      - "four drops"
+      - "it is four"
+    romanizedPatterns:
+      - "naalku"
+      - "nalku"
+      - "nalaku"
+      - "nalakku"
+
+  count_happy:
+    narration: "ಸರಿ! ನಾಲ್ಕು ಹನಿಗಳು! ಡಾಲಿ ಬಾಲ ಅಲ್ಲಾಡಿಸಿ ನಕ್ಕಳು."
+
+  count_help:
+    narration: "ಬಾ, ಒಟ್ಟಿಗೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! ನಾಲ್ಕು ಹನಿಗಳು!"
+
+  thunder_rolls:
+    narration: "ಅಷ್ಟರಲ್ಲಿ ದೂರದಲ್ಲಿ ಗುಡುಗು ಬಂತು. ಗುಡುಂ... ಗುಡುಂ... ಮೆಲ್ಲನೆ ಸದ್ದು ಮಾಡಿತು."
+
+  puppy_hides:
+    narration: "ಡಾಲಿ ಸ್ವಲ್ಪ ಹೆದರಿದಳು. ಅವಳು ಮಡಕೆ ಹಿಂದೆ ಅಡಗಿಕೊಂಡಳು. ಕಣ್ಣು ದೊಡ್ಡದಾಗಿ ಮಾಡಿದಳು."
+
+  puppy_feels:
+    prompt: "ನೋಡು, ಡಾಲಿ ಮಡಕೆ ಹಿಂದೆ ಅಡಗಿದ್ದಾಳೆ. ಅವಳಿಗೆ ಹೇಗನಿಸುತ್ತೆ ಹೇಳು."
+    hint: "ಹೆದರು ಅಂತ ಹೇಳು ಪುಟ್ಟಾ. ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಹೆದರು."
+    choices:
+      scared: "ಹೆದರು"
+    acceptedPatterns:
+      - "ಹೆದರು"
+      - "ಹೆದರುತ್ತಿದ್ದಾಳೆ"
+      - "ಹೆದರಿಕೆ"
+      - "ಗಾಬರಿ"
+    englishPatterns:
+      - "frightened"
+      - "she is frightened"
+      - "fear"
+      - "worried"
+    romanizedPatterns:
+      - "hedaru"
+      - "hedaruttale"
+      - "hedarike"
+      - "gabari"
+
+  feels_ok:
+    narration: "ಹೌದು, ಸ್ವಲ್ಪ ಹೆದರು. ಆದರೆ ಡಾಲಿ ಒಬ್ಬಳೇ ಇಲ್ಲ. ಅಮ್ಮ ಹತ್ತಿರದಲ್ಲೇ ಇದ್ದಾಳೆ."
+
+  feels_help:
+    narration: "ಡಾಲಿಗೆ ಸ್ವಲ್ಪ ಹೆದರು. ಚಿಂತೆ ಬೇಡ! ಅಮ್ಮ ಹತ್ತಿರದಲ್ಲೇ ಇದ್ದಾಳೆ."
+
+  where_to_go:
+    prompt: "ಡಾಲಿ ಏನು ಮಾಡೋಣ? ಅಮ್ಮನ ಬಳಿ ಓಡೋಣ್ವಾ, ಅಥವಾ ಬೆಂಚಿನ ಕೆಳಗೆ ಅಡಗೋಣ್ವಾ?"
+    hint: "ಅಮ್ಮನ ಬಳಿ ಅಥವಾ ಬೆಂಚಿನ ಕೆಳಗೆ ಅಂತ ಹೇಳು."
+    options:
+      run_to_amma: "ಅಮ್ಮನ ಬಳಿ ಹೋಗೋಣ"
+      hide_under_bench: "ಬೆಂಚಿನ ಕೆಳಗೆ ಅಡಗೋಣ"
+    acceptedPatterns:
+      run_to_amma:
+        - "ಅಮ್ಮನ ಬಳಿ"
+        - "ಅಮ್ಮನ ಹತ್ತಿರ"
+        - "ಅಮ್ಮನ ಬಳಿ ಹೋಗೋಣ"
+      hide_under_bench:
+        - "ಬೆಂಚಿನ ಕೆಳಗೆ"
+        - "ಬೆಂಚಿನ ಕೆಳಗೆ ಅಡಗೋಣ"
+        - "ಬೆಂಚ್ ಕೆಳಗೆ"
+    englishPatterns:
+      run_to_amma:
+        - "to mother"
+        - "with mother"
+        - "go to mother"
+      hide_under_bench:
+        - "under the bench"
+        - "bench"
+        - "hide under the bench"
+    romanizedPatterns:
+      run_to_amma:
+        - "ammana bali"
+        - "amma hattira"
+        - "ammana bali hogona"
+      hide_under_bench:
+        - "benchina kelage"
+        - "bencina kelage"
+        - "kelage"
+
+  amma_path_scene:
+    narration: "ಡಾಲಿ ಓಡಿ ಅಮ್ಮನ ಬಳಿ ಹೋದಳು. ಅಮ್ಮ ಅವಳ ಕಿವಿ ನೆಕ್ಕಿದಳು. ಇಬ್ಬರೂ ಬೆಚ್ಚಗಿನ ಮನೆಗೆ ಹೋದರು."
+
+  bench_path_scene:
+    narration: "ಡಾಲಿ ಬೆಂಚಿನ ಕೆಳಗೆ ಅಡಗಿಕೊಂಡಳು. ಆದರೆ ಅಲ್ಲಿ ಗಾಳಿ ಬರುತ್ತಿತ್ತು. ಡಾಲಿ ಸಣ್ಣಗೆ ಹಂ ಅಂದಳು."
+
+  shh_comfort:
+    prompt: "ಡಾಲಿಗೆ ಸ್ವಲ್ಪ ಸಮಾಧಾನ ಬೇಕು. ಮೆಲ್ಲನೆ ಶ್... ಶ್... ಅಂತ ಹೇಳು."
+    hint: "ಶ್ ಶ್ ಅಂತ ಮೆಲ್ಲನೆ ಹೇಳು. ಅಥವಾ ಮೆಲ್ಲನೆ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    choices:
+      shh: "ಶ್... ಶ್..."
+      soft_pat: "ಮೆಲ್ಲನೆ ತಟ್ಟು"
+    acceptedPatterns:
+      - "ಶ್ ಶ್"
+      - "ಶ್"
+      - "ಶ್ ಶ್ ಶ್"
+      - "ಮೆಲ್ಲನೆ ತಟ್ಟು"
+    englishPatterns:
+      - "shh"
+      - "shh shh"
+      - "shush"
+      - "softly"
+    romanizedPatterns:
+      - "shh"
+      - "shh shh"
+      - "shu"
+      - "mellane"
+
+  comfort_ok:
+    narration: "ಶ್... ಶ್... ಡಾಲಿ ಕಣ್ಣು ಮುಚ್ಚಿದಳು. ಒಳಗಿನಿಂದ ಅಮ್ಮನ ಸದ್ದು ಕೇಳಿಸಿತು. ಡಾಲಿ ಓಡಿ ಅಮ್ಮನ ಬಳಿ ಹೋದಳು."
+
+  comfort_help:
+    narration: "ಪರವಾಗಿಲ್ಲ! ಅಮ್ಮ ಮೆಲ್ಲನೆ ಶ್ ಶ್ ಅಂದಳು. ಡಾಲಿ ಅಮ್ಮನ ಸದ್ದು ಕೇಳಿ ಓಡಿ ಹೋದಳು."
+
+  run_to_kennel:
+    narration: "ಅಮ್ಮನ ಮನೆ ಒಳಗೆ ಬೆಚ್ಚಗಿತ್ತು. ಡಾಲಿ ಒಳಗೆ ಹೋದಳು. ಅಲ್ಲಿ ಒಂದು ಮೃದುವಾದ ಹಾಸಿಗೆ ಇತ್ತು."
+
+  mother_licks:
+    narration: "ಅಮ್ಮ ನಾಯಿ ಡಾಲಿಯ ಒದ್ದೆ ಕಿವಿ ನೆಕ್ಕಿದಳು. ಡಾಲಿಗೆ ಬೆಚ್ಚಗನಿಸಿತು. ಕಣ್ಣು ಮುಚ್ಚಿದಳು."
+
+  sky_talking:
+    narration: "ಅಮ್ಮ ನಗ್ತಾ ಗುಡುಗು ಬರೀ ಆಕಾಶ ಮಾತು ಅಂದಳು. ಆಕಾಶ ನಗ್ತಾ ಇದೆ ಅಷ್ಟೇ."
+
+  curl_up:
+    prompt: "ಈಗ ನಾವೂ ಡಾಲಿ ತರಹ ಮುದುಡಿಕೊಳ್ಳೋಣ. ಸಣ್ಣಗೆ ಮುದುಡು. ಎರಡು ಸಲ ಮೆಲ್ಲನೆ ಉಸಿರು ಬಿಡು."
+    hint: "ಸಣ್ಣಗೆ ಮುದುಡಿಕೊಳ್ಳು. ಮೆಲ್ಲನೆ ಉಸಿರು ಬಿಡು. ಎರಡು ಸಲ ತಟ್ಟು."
+    acceptedPatterns:
+      - "ಮುದುಡು"
+      - "ಮುದುಡಿಕೊಳ್ಳು"
+      - "ಸಣ್ಣಗೆ"
+      - "ಉಸಿರು"
+    englishPatterns:
+      - "curl up"
+      - "small"
+      - "breathe"
+      - "sleep"
+    romanizedPatterns:
+      - "mududu"
+      - "mududukollu"
+      - "sannage"
+      - "usiru"
+
+  curl_done:
+    narration: "ಹಾಗೆ! ಡಾಲಿ ಚಿಕ್ಕ ಉಂಡೆ ತರಹ ಮುದುಡಿಕೊಂಡಳು. ಅಮ್ಮ ಅವಳ ಪಕ್ಕ ಕುಳಿತಳು."
+
+  curl_help:
+    narration: "ನೋಡು, ಡಾಲಿ ಹೀಗೆ ಮುದುಡಿಕೊಂಡಳು. ಸಣ್ಣಗೆ, ಬೆಚ್ಚಗೆ. ಅಮ್ಮ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದಾಳೆ."
+
+  safe_where:
+    prompt: "ಡಾಲಿ ಈಗ ಎಲ್ಲಿ ಇದ್ದಾಳೆ? ಅವಳಿಗೆ ಎಲ್ಲಿ ಚೆನ್ನಾಗಿದೆ?"
+    hint: "ಅಮ್ಮನ ಬಳಿ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      near_amma: "ಅಮ್ಮನ ಬಳಿ"
+    acceptedPatterns:
+      - "ಅಮ್ಮನ ಬಳಿ"
+      - "ಅಮ್ಮನ ಹತ್ತಿರ"
+      - "ಅಮ್ಮನ ಮನೆ"
+      - "ಅಮ್ಮನ ಜೊತೆ"
+    englishPatterns:
+      - "with mother"
+      - "near mother"
+      - "in the kennel"
+      - "kennel"
+    romanizedPatterns:
+      - "ammana bali"
+      - "amma hattira"
+      - "ammana mane"
+      - "ammana jote"
+
+  safe_ok:
+    narration: "ಸರಿ! ಡಾಲಿ ಈಗ ಅಮ್ಮನ ಬಳಿ ಇದ್ದಾಳೆ. ಮಳೆ ಹೊರಗೆ, ಡಾಲಿ ಒಳಗೆ."
+
+  safe_help:
+    narration: "ಡಾಲಿ ಈಗ ಅಮ್ಮನ ಬಳಿ ಇದ್ದಾಳೆ. ಅಮ್ಮ ಕಾವಲು ಕುಳಿತಿದ್ದಾಳೆ."
+
+  rain_slows:
+    narration: "ಹೊರಗೆ ಮಳೆ ಮೆಲ್ಲನೆ ಕಡಿಮೆ ಆಯ್ತು. ಚಿಟ ಚಿಟ... ಚಿಟ್... ಡಾಲಿ ಕಣ್ಣು ಮುಚ್ಚಿ ಮಲಗಿದಳು."
+
+  morning_sun:
+    narration: "ಬೆಳಗಾಯ್ತು. ಸೂರ್ಯನ ಬೆಳಕು ಒಳಗೆ ಬಂತು. ಡಾಲಿ ಎದ್ದು ಬಾಲ ಅಲ್ಲಾಡಿಸಿದಳು. ಮಳೆ ಹೋಯ್ತು!"
+
+  ending:
+    narration: "ಅದ್ಭುತ! ನೀನು ಡಾಲಿಗೆ ಜೊತೆ ಇದ್ದೆ. ಮಳೆ ಬಂತು, ಗುಡುಗು ಬಂತು, ಆದರೆ ಡಾಲಿ ಗೆದ್ದಳು! ಇಂದು ನೀನೇ ಧೈರ್ಯದ ಮರಿ!"

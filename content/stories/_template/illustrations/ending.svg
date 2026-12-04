@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="Evening village with a lit window, stars and a child waving goodbye">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B3A63"/>
+      <stop offset="58%" stop-color="#4B5C8A"/>
+      <stop offset="100%" stop-color="#8A7FA6"/>
+    </linearGradient>
+    <linearGradient id="nightGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4F7A5C"/>
+      <stop offset="100%" stop-color="#2F5544"/>
+    </linearGradient>
+    <radialGradient id="warmWindow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE9A8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#nightSky)"/>
+
+  <!-- Moon -->
+  <circle cx="646" cy="104" r="46" fill="#FFF6CE"/>
+  <circle cx="664" cy="96" r="42" fill="#2B3A63"/>
+
+  <!-- Stars -->
+  <g fill="#FFF8DC">
+    <circle cx="120" cy="70" r="3">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="236" cy="120" r="2.4">
+      <animate attributeName="opacity" values="0.9;0.25;0.9" dur="2.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="330" cy="62" r="2.8">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="4.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="470" cy="96" r="2.2">
+      <animate attributeName="opacity" values="0.85;0.3;0.85" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="548" cy="54" r="2.6">
+      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="712" cy="188" r="2.2">
+      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="4.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Hills -->
+  <path d="M0 320 q140 -76 280 -26 q130 46 260 -16 q120 -54 260 26 v86 H0 Z" fill="#3E5A72" opacity="0.75"/>
+  <path d="M0 350 q180 -60 360 -16 q180 44 440 -10 v156 H0 Z" fill="url(#nightGround)"/>
+
+  <!-- Home with a lit window -->
+  <g>
+    <circle cx="252" cy="330" r="52" fill="url(#warmWindow)">
+      <animate attributeName="opacity" values="0.55;0.95;0.55" dur="5.2s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="196" y="292" width="112" height="76" rx="7" fill="#F0DCBE"/>
+    <path d="M180 294 L252 240 L324 294 Z" fill="#C96F4A"/>
+    <rect x="236" y="322" width="32" height="46" rx="4" fill="#8B5E3C"/>
+    <rect x="206" y="306" width="24" height="20" rx="4" fill="#FFE9A8"/>
+    <rect x="274" y="306" width="24" height="20" rx="4" fill="#FFE9A8"/>
+  </g>
+
+  <!-- Small tree -->
+  <g>
+    <rect x="560" y="330" width="14" height="58" rx="6" fill="#5C3E2A"/>
+    <circle cx="567" cy="310" r="38" fill="#3F6E4C"/>
+    <circle cx="534" cy="326" r="26" fill="#4A7F57"/>
+    <circle cx="600" cy="328" r="24" fill="#366044"/>
+  </g>
+
+  <!-- Child waving goodbye -->
+  <g transform="translate(432 414) scale(1.2) translate(-432 -414)">
+    <circle cx="432" cy="346" r="23" fill="#F2C199"/>
+    <path d="M410 336 q22 -22 44 0 q-22 -10 -44 0" fill="#3A2B26"/>
+    <circle cx="424" cy="350" r="3" fill="#3A2B26"/>
+    <circle cx="440" cy="350" r="3" fill="#3A2B26"/>
+    <path d="M424 360 q8 7 16 0" fill="none" stroke="#3A2B26" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M432 369 q-24 6 -24 45 h48 q0 -39 -24 -45 Z" fill="#5B8FD6"/>
+    <rect x="402" y="380" width="10" height="26" rx="5" fill="#F2C199"/>
+    <g>
+      <rect x="454" y="368" width="11" height="22" rx="5" fill="#5B8FD6"/>
+      <circle cx="460" cy="364" r="9" fill="#F2C199"/>
+      <animateTransform attributeName="transform" type="rotate" values="2 456 384;26 456 384;2 456 384" dur="2.8s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Fireflies drifting over the grass -->
+  <g fill="#F7E58A">
+    <circle cx="140" cy="404" r="4">
+      <animate attributeName="cx" values="140;168;140" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="356" cy="418" r="3.4">
+      <animate attributeName="cx" values="356;330;356" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0.2;0.85" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="672" cy="410" r="3.6">
+      <animate attributeName="cx" values="672;700;672" dur="6.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="3.7s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

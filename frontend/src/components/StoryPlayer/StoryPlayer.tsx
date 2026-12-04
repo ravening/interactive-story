@@ -12,7 +12,8 @@ import {
   ShieldAlert,
   Square,
   Star,
-  Volume2
+  Volume2,
+  VolumeX
 } from "lucide-react";
 import { playKannadaNarration, playSfx, stopNarrationAudio } from "../../audio/soundEngine";
 import { useVoiceTurnRecorder } from "../../audio/useVoiceTurnRecorder";
@@ -28,6 +29,7 @@ interface StoryPlayerProps {
   onSubmitVoiceTurn: (audioBlob: Blob) => Promise<void>;
   onSubmitTouch: (targetId: string, value?: string | null) => Promise<void>;
   onRequestHint: () => Promise<void>;
+  onVoiceChange: (voice: "female" | "male") => Promise<void>;
   onPause: () => Promise<void>;
   onResume: () => Promise<void>;
   onSafetyEscalate: () => Promise<void>;
@@ -45,6 +47,7 @@ export function StoryPlayer({
   onSubmitVoiceTurn,
   onSubmitTouch,
   onRequestHint,
+  onVoiceChange,
   onPause,
   onResume,
   onSafetyEscalate,
@@ -53,6 +56,8 @@ export function StoryPlayer({
 }: StoryPlayerProps) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [waitBanner, setWaitBanner] = useState<string | null>(null);
+  const [praiseBanner, setPraiseBanner] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
 
   const { currentBeat, session, feedbackText, outcome } = turn;
   const isPaused = session.status === "paused";
@@ -70,9 +75,13 @@ export function StoryPlayer({
   } = useVoiceTurnRecorder();
 
   const isInteractiveBeat = currentBeat.type !== "narration" && currentBeat.type !== "ending";
+  const activeVoice = session.voiceGender ?? preferences.voiceGender;
+  // Muted means: silent, not listening, and every answer control is inert, so a child can
+  // think, talk to a parent, and come back without spending an attempt.
+  const canAnswer = !isMuted && !isBusy && !isPaused && !isSafetyPaused;
 
   const beginWaitingForVoice = useCallback(() => {
-    if (!canUseVoice || isPaused || isSafetyPaused || !isInteractiveBeat) return;
+    if (!canUseVoice || isMuted || isPaused || isSafetyPaused || !isInteractiveBeat) return;
     setWaitBanner(null);
     void startWaitingForAnswer({
       waitTimeoutSeconds: preferences.waitTimeoutSeconds,
@@ -88,6 +97,7 @@ export function StoryPlayer({
   }, [
     canUseVoice,
     isInteractiveBeat,
+    isMuted,
     isPaused,
     isSafetyPaused,
     onSubmitVoiceTurn,
@@ -107,9 +117,17 @@ export function StoryPlayer({
 
     cancelListening();
     setWaitBanner(null);
+    setPraiseBanner(turn.praiseText ?? null);
 
     if (isPaused || isSafetyPaused) {
       stopNarrationAudio();
+      return;
+    }
+
+    if (isMuted) {
+      stopNarrationAudio();
+      cancelListening();
+      setIsSpeaking(false);
       return;
     }
 
@@ -118,6 +136,19 @@ export function StoryPlayer({
     }
 
     const speakAndThenAct = async () => {
+      // Praise comes first, so the child hears the answer acknowledged before the next scene.
+      if (turn.praiseText) {
+        await playKannadaNarration(turn.praiseText, {
+          audioUrl: turn.praiseAudioUrl,
+          ttsEngine: preferences.ttsEngine,
+          ttsSpeed: preferences.ttsSpeed,
+          onSpeakingChange: (speaking) => {
+            if (active) setIsSpeaking(speaking);
+          }
+        });
+        if (!active) return;
+      }
+
       const isSecondaryFeedback =
         outcome === "retry" || outcome === "hint" || outcome === "progress" || outcome === "silence_wait";
       const spokenText = isSecondaryFeedback ? feedbackText : currentBeat.text;
@@ -157,7 +188,7 @@ export function StoryPlayer({
       stopNarrationAudio();
       cancelListening();
     };
-  }, [turnSequence]);
+  }, [turnSequence, isMuted]);
 
   const handleStop = () => {
     stopNarrationAudio();
@@ -201,7 +232,43 @@ export function StoryPlayer({
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-          <button type="button" className="btn btn-secondary" onClick={handleRepeat} aria-label="Repeat narration">
+          <button
+            type="button"
+            className={`btn ${isMuted ? "btn-gold" : "btn-secondary"}`}
+            style={{ minHeight: "44px" }}
+            aria-pressed={isMuted}
+            onClick={() => setIsMuted((muted) => !muted)}
+            aria-label={isMuted ? "Unmute the story" : "Mute the story so you can think"}
+          >
+            {isMuted ? <Volume2 size={18} /> : <VolumeX size={18} />} {isMuted ? "Unmute" : "Mute to think"}
+          </button>
+
+          <div role="group" aria-label="Narrator voice" style={{ display: "flex", gap: "0.35rem" }}>
+            {(["female", "male"] as const).map((voice) => (
+              <button
+                key={voice}
+                type="button"
+                className={`btn ${activeVoice === voice ? "btn-gold" : "btn-secondary"}`}
+                style={{ minHeight: "44px", padding: "0.4rem 0.8rem" }}
+                aria-pressed={activeVoice === voice}
+                lang="kn"
+                disabled={isBusy || isPaused || isSafetyPaused}
+                onClick={() => {
+                  if (activeVoice !== voice) void onVoiceChange(voice);
+                }}
+              >
+                {voice === "female" ? "ಹೆಣ್ಣು ಧ್ವನಿ" : "ಗಂಡು ಧ್ವನಿ"}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={handleRepeat}
+            aria-label="Repeat narration"
+            disabled={isMuted}
+          >
             <RotateCcw size={18} /> Repeat
           </button>
 
@@ -267,6 +334,17 @@ export function StoryPlayer({
         {currentBeat.text}
       </div>
 
+      {/* Mute / think panel: the child can talk to a grown-up without spending an attempt */}
+      {isMuted && (
+        <div className="feedback-banner" role="status" style={{ background: "var(--surface-warm)" }}>
+          <VolumeX size={18} />
+          <span>
+            Story is silent. Think about your answer, ask a grown-up, then press{" "}
+            <strong>Unmute</strong> to hear the question again.
+          </span>
+        </div>
+      )}
+
       {/* Processing / Heard Status */}
       {(voicePhase === "processing" || isBusy) && (
         <div className="feedback-banner success" role="status">
@@ -281,7 +359,7 @@ export function StoryPlayer({
       )}
 
       {/* Voice-Only Listening Panel (active for all question/sound/movement beats when voice is enabled) */}
-      {isInteractiveBeat && canUseVoice && !isPaused && !isSafetyPaused && (
+      {isInteractiveBeat && canUseVoice && !isMuted && !isPaused && !isSafetyPaused && (
         <div
           style={{
             marginTop: "0.75rem",
@@ -295,12 +373,12 @@ export function StoryPlayer({
         >
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", alignItems: "center" }}>
             {voicePhase === "idle" ? (
-              <button type="button" className="btn btn-gold" onClick={beginWaitingForVoice} disabled={isBusy || isSpeaking}>
+              <button type="button" className="btn btn-gold" onClick={beginWaitingForVoice} disabled={!canAnswer || isSpeaking}>
                 <Mic size={18} /> {isSpeaking ? "Listen first..." : "Speak Kannada Answer"}
               </button>
             ) : (
               <>
-                <button type="button" className="btn btn-primary" onClick={finishEarlyAndSubmit} disabled={voicePhase === "processing"}>
+                <button type="button" className="btn btn-primary" onClick={finishEarlyAndSubmit} disabled={voicePhase === "processing" || !canAnswer}>
                   Done Speaking
                 </button>
                 <button type="button" className="btn btn-stop" onClick={cancelListening} disabled={voicePhase === "processing"}>
@@ -327,6 +405,14 @@ export function StoryPlayer({
             </small>
           )}
           {voiceError && <small style={{ color: "var(--danger-soft)", fontWeight: 700 }}>{voiceError}</small>}
+        </div>
+      )}
+
+      {/* Praise Banner: a correct answer is celebrated before the next scene */}
+      {praiseBanner && (
+        <div className="feedback-banner success" role="status">
+          <Star size={18} fill="#F59E0B" color="#D97706" />
+          <span lang="kn">{praiseBanner}</span>
         </div>
       )}
 
@@ -365,7 +451,7 @@ export function StoryPlayer({
                 className="btn btn-secondary"
                 style={{ minHeight: "42px", padding: "0.4rem 0.9rem", fontSize: "0.92rem" }}
                 onClick={() => void onAdvance()}
-                disabled={isBusy || isPaused}
+                disabled={!canAnswer}
               >
                 Skip <ArrowRight size={16} />
               </button>
@@ -386,7 +472,7 @@ export function StoryPlayer({
                     key={opt.id}
                     type="button"
                     className="choice-card"
-                    disabled={isBusy || isPaused}
+                    disabled={!canAnswer}
                     onClick={() => void onChoice(opt.id)}
                   >
                     {opt.illustrationUrl && <img src={opt.illustrationUrl} alt={opt.label} />}
@@ -403,7 +489,7 @@ export function StoryPlayer({
               <button
                 type="button"
                 className="stomp-drum"
-                disabled={isBusy || isPaused}
+                disabled={!canAnswer}
                 onClick={() => {
                   playSfx("stomp");
                   void onSubmitTouch("stomp_drum");
@@ -423,7 +509,7 @@ export function StoryPlayer({
                     key={opt.id}
                     type="button"
                     className="btn btn-gold"
-                    disabled={isBusy || isPaused}
+                    disabled={!canAnswer}
                     onClick={() => void onSubmitTouch(opt.id, opt.value)}
                   >
                     <span lang="kn">{opt.label}</span>
@@ -436,7 +522,7 @@ export function StoryPlayer({
           {/* Bottom controls */}
           <div className="controls-row">
             {isInteractiveBeat ? (
-              <button type="button" className="btn btn-secondary" onClick={() => void onRequestHint()} disabled={isBusy || isPaused}>
+              <button type="button" className="btn btn-secondary" onClick={() => void onRequestHint()} disabled={!canAnswer}>
                 <HelpCircle size={18} /> Hint
               </button>
             ) : (

@@ -1,0 +1,56 @@
+language: kn-IN
+title: "ಹೊಸ ಕಥೆ"
+subtitle: "ಇದು ಹೊಸ ಕಥೆಯ ಟೆಂಪ್ಲೇಟ್"
+theme: "ಸ್ನೇಹ"
+
+characters:
+  child: "ಪುಟ್ಟ ಮಗು"
+
+# Spellings the single-speaker TTS model reads correctly. Add every character
+# name a child hears, once you have listened to it in both voices.
+pronunciation:
+  tts: {}
+
+rewards:
+  template_badge:
+    title: "ಕಥೆ ಗೆಳೆಯ"
+    description: "ನೀನು ಈ ಕಥೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದಿ!"
+
+feedback:
+  retry:
+    - "ಇನ್ನೊಂದು ಸಲ ಪ್ರಯತ್ನಿಸೋಣ್ವಾ?"
+  success:
+    - "ಭಲೇ! ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ದೊಡ್ಡವರನ್ನು ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ಒಂದಾನೊಂದು ಕಾಲದಲ್ಲಿ ಒಂದು ಪುಟ್ಟ ಹಳ್ಳಿ ಇತ್ತು. ಅಲ್ಲಿ ಒಬ್ಬ ಪುಟ್ಟ ಮಗು ಇತ್ತು. ಎತ್ತರದ ಮರದ ಮೇಲೆ ಒಂದು ಪುಟ್ಟ ಹಕ್ಕಿ ಕೂತಿತ್ತು."
+
+  ask_bird:
+    prompt: "ಮರದ ಮೇಲೆ ಯಾರು ಕೂತಿದ್ದಾರೆ? ಹಕ್ಕಿ ಅಂತ ಹೇಳು!"
+    hint: "'ಹಕ್ಕಿ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      bird: "ಹಕ್ಕಿ"
+    acceptedPatterns:
+      - "ಹಕ್ಕಿ"
+      - "ಪಕ್ಷಿ"
+      - "ಗಿಣಿ"
+    englishPatterns:
+      - "bird"
+      - "a bird"
+      - "the bird"
+    romanizedPatterns:
+      - "hakki"
+      - "pakshi"
+      - "gini"
+
+  ending:
+    narration: "ಕಥೆ ಮುಗಿಯಿತು! ನೀನು ತುಂಬಾ ಚೆನ್ನಾಗಿ ಕೇಳಿದಿ. ಇಂದು ನೀನೇ ಕಥೆಯ ಗೆಳೆಯ!"

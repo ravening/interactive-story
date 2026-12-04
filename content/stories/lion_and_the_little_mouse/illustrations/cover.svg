@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಮರದ ನೆರಳಲ್ಲಿ ಮಲಗಿರುವ ಸಿಂಹ ಮತ್ತು ಪುಟ್ಟ ಇಲಿ">
+  <defs>
+    <linearGradient id="morningSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4DD"/>
+      <stop offset="55%" stop-color="#FFDFAE"/>
+      <stop offset="100%" stop-color="#F9C88E"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FC884"/>
+      <stop offset="100%" stop-color="#5F9C63"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7CF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFE9A0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#morningSky)"/>
+
+  <!-- Morning sun -->
+  <circle cx="690" cy="88" r="74" fill="url(#sunGlow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="690" cy="88" r="42" fill="#FFEDB0"/>
+
+  <!-- Soft hills -->
+  <path d="M0 300 Q170 252 340 292 T800 266 L800 480 L0 480 Z" fill="#B9DBAC" opacity="0.75"/>
+  <path d="M0 342 Q220 300 440 334 T800 320 L800 480 L0 480 Z" fill="#9CCB92" opacity="0.85"/>
+
+  <!-- Big shade tree -->
+  <g>
+    <rect x="112" y="238" width="28" height="152" rx="12" fill="#8A5A3C"/>
+    <path d="M126 300 Q92 288 72 258" stroke="#8A5A3C" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="146" cy="206" r="76" fill="#4F8A5A"/>
+    <circle cx="82" cy="238" r="52" fill="#5CA262"/>
+    <circle cx="206" cy="240" r="56" fill="#437A4E"/>
+    <circle cx="146" cy="206" r="76" fill="#7BC47E" opacity="0.28">
+      <animate attributeName="opacity" values="0.12;0.34;0.12" dur="6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Meadow floor -->
+  <path d="M0 372 Q400 334 800 380 L800 480 L0 480 Z" fill="url(#meadow)"/>
+  <path d="M0 404 Q400 372 800 412 L800 480 L0 480 Z" fill="#568E5C" opacity="0.55"/>
+
+  <!-- Sleeping lion -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.6s" repeatCount="indefinite"/>
+    <path d="M662 344 Q722 332 728 296" stroke="#D99539" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="732" cy="288" r="14" fill="#C97A2C"/>
+    <ellipse cx="520" cy="354" rx="150" ry="62" fill="#E9A94A"/>
+    <ellipse cx="614" cy="346" rx="52" ry="44" fill="#D99539"/>
+    <ellipse cx="596" cy="392" rx="36" ry="15" fill="#D99539"/>
+    <circle cx="392" cy="332" r="88" fill="#C97A2C"/>
+    <circle cx="392" cy="332" r="72" fill="#D98C36"/>
+    <circle cx="392" cy="332" r="55" fill="#F0B255"/>
+    <circle cx="352" cy="286" r="17" fill="#E9A94A"/>
+    <circle cx="352" cy="286" r="10" fill="#F3C08B"/>
+    <circle cx="432" cy="286" r="17" fill="#E9A94A"/>
+    <circle cx="432" cy="286" r="10" fill="#F3C08B"/>
+    <ellipse cx="392" cy="358" rx="32" ry="22" fill="#FBE6C6"/>
+    <path d="M380 344 Q392 338 404 344 Q392 356 380 344 Z" fill="#8C4A32"/>
+    <path d="M366 330 q10 7 20 0" stroke="#6B4326" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M398 330 q10 7 20 0" stroke="#6B4326" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M378 362 q14 12 28 0" stroke="#A9714F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M486 366 Q408 392 356 402" stroke="#E9A94A" stroke-width="36" fill="none" stroke-linecap="round"/>
+    <ellipse cx="310" cy="404" rx="56" ry="22" fill="#E9A94A"/>
+    <path d="M290 394 v13 M310 390 v15 M330 394 v12" stroke="#C9822F" stroke-width="3" stroke-linecap="round"/>
+    <!-- gentle sleepy sparkles -->
+    <circle cx="446" cy="246" r="5" fill="#FFF3C4">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="470" cy="222" r="3.5" fill="#FFF3C4">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Little mouse Chinni -->
+  <g transform="translate(198,388) scale(1.2)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;4,-2;0,0" dur="1.8s" repeatCount="indefinite"/>
+      <path d="M-18 2 Q-46 8 -48 -14" stroke="#B98E72" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-8 10 v8 M6 10 v8" stroke="#9C745C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="19" ry="14" fill="#B98E72"/>
+      <circle cx="16" cy="-20" r="8" fill="#B98E72"/>
+      <circle cx="16" cy="-20" r="4.5" fill="#E7A9A2"/>
+      <circle cx="28" cy="-20" r="7" fill="#B98E72"/>
+      <circle cx="28" cy="-20" r="4" fill="#E7A9A2"/>
+      <circle cx="21" cy="-9" r="12" fill="#C99C80"/>
+      <ellipse cx="30" cy="-5" rx="8" ry="6" fill="#E8C9AE"/>
+      <circle cx="25" cy="-11" r="2.2" fill="#3B2A1F"/>
+      <circle cx="36" cy="-6" r="2.2" fill="#6E4B3F"/>
+      <path d="M36 -4 l10 -4 M36 0 l10 3" stroke="#8A6552" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Butterflies and grass -->
+  <g fill="#F2A6C0">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="3.2s" repeatCount="indefinite"/>
+      <ellipse cx="606" cy="196" rx="8" ry="12"/>
+      <ellipse cx="620" cy="196" rx="8" ry="12"/>
+    </g>
+    <g fill="#FFD166">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="4.1s" repeatCount="indefinite"/>
+      <ellipse cx="700" cy="238" rx="7" ry="10"/>
+      <ellipse cx="712" cy="238" rx="7" ry="10"/>
+    </g>
+  </g>
+  <g stroke="#4C8552" stroke-width="4" stroke-linecap="round">
+    <path d="M158 432 q4 -16 12 -22 M182 436 q0 -14 8 -20"/>
+    <path d="M356 440 q4 -16 12 -22 M380 444 q0 -14 8 -20"/>
+    <path d="M700 428 q4 -14 11 -19 M722 432 q0 -13 7 -18"/>
+  </g>
+  <g fill="#FFF2C8">
+    <circle cx="328" cy="418" r="5"/>
+    <circle cx="676" cy="410" r="4.5"/>
+    <circle cx="488" cy="444" r="4"/>
+  </g>
+</svg>

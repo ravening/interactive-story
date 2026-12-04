@@ -1,0 +1,319 @@
+language: kn-IN
+title: "ಸಿಂಹ ಮತ್ತು ಪುಟ್ಟ ಇಲಿ"
+subtitle: "ದೊಡ್ಡ ಸಿಂಹ ಮತ್ತು ಪುಟ್ಟ ಇಲಿಯ ಸ್ನೇಹದ ಕಥೆ"
+theme: "ದಯೆ ಮತ್ತು ಸ್ನೇಹ"
+
+characters:
+  lion: "ಸಿಂಹ"
+  mouse: "ಇಲಿ ಚಿಣ್ಣಿ"
+
+# The single-speaker Kannada TTS model reads these spellings more clearly.
+# Only the spoken clip changes; the title and the story keep the real spelling.
+pronunciation:
+  tts:
+    "ಇಲಿ ಚಿಣ್ಣಿ": "ಇಲಿ ಚಿನ್ನಿ"
+    "ಚಿಣ್ಣಿ": "ಚಿನ್ನಿ"
+
+rewards:
+  tiny_hero_badge:
+    title: "ಪುಟ್ಟ ವೀರ"
+    description: "ನೀನು ಚಿಣ್ಣಿಯ ಜೊತೆ ಸಿಂಹಕ್ಕೆ ಸಹಾಯ ಮಾಡಿದಿ! ಇಂದು ನೀನೇ ಪುಟ್ಟ ವೀರ!"
+
+feedback:
+  retry:
+    - "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ. ಇನ್ನೊಂದು ಸಲ ಹೇಳೋಣ್ವಾ?"
+    - "ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ಹೇಳು."
+  success:
+    - "ಭಲೇ! ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+    - "ಸೂಪರ್! ನೀನು ಮಾಡಿದ್ದು ಸರಿ!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಶಭಾಷ್! ನೀನು ಹೇಳಿದ್ದು ಸರಿ — {answer}!"
+    - "ಚೆನ್ನಾಗಿದೆ! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಭಲೇ! ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ ಸರಿ ಮಾಡಿದಿ — {answer}!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳುತ್ತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ದಯವಿಟ್ಟು ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ದೊಡ್ಡ ಕಾಡಿನಲ್ಲಿ ಒಂದು ಸಿಂಹ ಇತ್ತು. ಸಿಂಹ ಮರದ ಕೆಳಗೆ ಮಲಗಿತ್ತು. ಆಗ ಪುಟ್ಟ ಇಲಿ ಚಿಣ್ಣಿ ಓಡಿ ಬಂದಳು."
+
+  mouse_on_paw:
+    narration: "ಚಿಣ್ಣಿ ಬೇಗ ಬೇಗ ಓಡುತ್ತಿದ್ದಳು. ಅವಳು ಸಿಂಹದ ದೊಡ್ಡ ಪಾದದ ಮೇಲೆ ಹೋದಳು. ಪಾದ ತುಂಬಾ ದೊಡ್ಡದು! ಚಿಣ್ಣಿ ನಿಂತು ನೋಡಿದಳು."
+
+  lion_wakes:
+    prompt: "ಸಿಂಹಕ್ಕೆ ಎಚ್ಚರ ಆಯಿತು. ಅದು 'ಗುರು' ಅಂತ ಜೋರಾಗಿ ಶಬ್ದ ಮಾಡಿತು. ನೀನೂ 'ಗುರು' ಅಂತ ಹೇಳು. ಅಥವಾ ಒಂದು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "'ಗುರು' ಅಂತ ಜೋರಾಗಿ ಹೇಳು. ಇಲ್ಲಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು."
+    choices:
+      lion_rumble: "ಗುರು!"
+      clap_hands: "ಚಪ್ಪಾಳೆ!"
+    acceptedPatterns:
+      - "ಗುರು"
+      - "ಗುರು ಗುರು"
+      - "ಗೊರಕೆ"
+      - "ಚಪ್ಪಾಳೆ"
+      - "ಚಪ್ಪಾಳೆ ತಟ್ಟು"
+    englishPatterns:
+      - "roar"
+      - "rumble"
+      - "grr"
+      - "clap"
+      - "clap clap"
+    romanizedPatterns:
+      - "guru"
+      - "guru guru"
+      - "gorake"
+      - "chappale"
+      - "chappale tattu"
+
+  lion_looks:
+    narration: "ಸಿಂಹ ಕಣ್ಣು ತೆರೆಯಿತು. ಕಣ್ಣು ತುಂಬಾ ದೊಡ್ಡದು! ಆದರೆ ಸಿಂಹ ಒಳ್ಳೆಯದು. ಅದು ನಗುತ್ತಾ, 'ಯಾರು ನೀನು, ಪುಟ್ಟಾ?' ಅಂತ ಕೇಳಿತು."
+
+  who_caught:
+    prompt: "ಸಿಂಹದ ಕೈಯಲ್ಲಿ ಯಾರು ಸಿಕ್ಕಿದ್ದಾರೆ? 'ಇಲಿ' ಅಂತ ಹೇಳು!"
+    hint: "'ಇಲಿ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ. ಚಿಣ್ಣಿ ಇಲಿ!"
+    choices:
+      mouse_answer: "ಇಲಿ"
+    acceptedPatterns:
+      - "ಇಲಿ"
+      - "ಇಲಿ ಚಿಣ್ಣಿ"
+      - "ಚಿಣ್ಣಿ"
+      - "ಪುಟ್ಟ ಇಲಿ"
+    englishPatterns:
+      - "mouse"
+      - "a mouse"
+      - "the mouse"
+      - "little mouse"
+    romanizedPatterns:
+      - "ili"
+      - "ili chinni"
+      - "chinni"
+      - "putta ili"
+
+  lion_choice:
+    prompt: "ಈಗ ಸಿಂಹ ಏನು ಮಾಡಬೇಕು? ಚಿಣ್ಣಿಯನ್ನು ಬಿಟ್ಟುಬಿಡಬೇಕಾ? ಅಥವಾ ಅವಳನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊ? ಹೇಳು!"
+    hint: "'ಬಿಟ್ಟುಬಿಡು' ಅಥವಾ 'ಹಿಡಿದಿಟ್ಟುಕೊ' ಅಂತ ಹೇಳು."
+    options:
+      let_go: "ಬಿಟ್ಟುಬಿಡು"
+      keep_her: "ಹಿಡಿದಿಟ್ಟುಕೊ"
+    acceptedPatterns:
+      let_go:
+        - "ಬಿಟ್ಟುಬಿಡು"
+        - "ಬಿಟ್ಟು ಬಿಡು"
+        - "ಬಿಡು"
+        - "ಹೋಗಲಿ"
+      keep_her:
+        - "ಹಿಡಿದಿಟ್ಟುಕೊ"
+        - "ಹಿಡಿದಿಟ್ಟುಕೊಳ್ಳು"
+        - "ಹಿಡಿ"
+        - "ಇಟ್ಟುಕೊ"
+    englishPatterns:
+      let_go:
+        - "let go"
+        - "let her go"
+        - "free her"
+        - "release her"
+      keep_her:
+        - "keep her"
+        - "hold her"
+        - "keep"
+        - "catch her"
+    romanizedPatterns:
+      let_go:
+        - "bittu bidu"
+        - "bittu"
+        - "bidu"
+        - "hogali"
+      keep_her:
+        - "hididittuko"
+        - "hididittukollu"
+        - "hidi"
+        - "ittuko"
+
+  paw_opens:
+    narration: "ಸಿಂಹ ತನ್ನ ದೊಡ್ಡ ಕೈ ತೆರೆಯಿತು. 'ಹೋಗು ಪುಟ್ಟಾ, ಓಡಾಡು' ಅಂತ ಪ್ರೀತಿಯಿಂದ ಹೇಳಿತು. ಚಿಣ್ಣಿಗೆ ತುಂಬಾ ಸಂತೋಷ ಆಯಿತು!"
+
+  mouse_promise:
+    narration: "ಚಿಣ್ಣಿ ಮೆಲ್ಲನೆ ಹೇಳಿದಳು, 'ನನ್ನ ಬಿಡು. ಒಂದು ದಿನ ನಾನು ನಿನಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ.'"
+
+  lion_laughs:
+    narration: "ಸಿಂಹ ನಗುತ್ತಾ ಹೇಳಿತು, 'ನೀನು ಪುಟ್ಟ ಇಲಿ! ನನಗೆ ಸಹಾಯ ಮಾಡುತ್ತೀಯಾ?' ಆದರೂ ಅದು ಕೈ ತೆರೆಯಿತು."
+
+  mouse_steps:
+    prompt: "ಚಿಣ್ಣಿ ಖುಷಿಯಿಂದ ಓಡಿದಳು. ಅವಳ ಪುಟ್ಟ ಹೆಜ್ಜೆಗಳನ್ನು ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು... ಎಷ್ಟು ಹೆಜ್ಜೆ? ಹೇಳು!"
+    hint: "ಒಂದು, ಎರಡು, ಮೂರು! 'ಮೂರು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      two: "ಎರಡು"
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+    acceptedPatterns:
+      - "ಮೂರು"
+      - "ಮೂರು ಹೆಜ್ಜೆ"
+      - "ಒಂದು ಎರಡು ಮೂರು"
+    englishPatterns:
+      - "three"
+      - "three steps"
+      - "one two three"
+    romanizedPatterns:
+      - "mooru"
+      - "mooru hejje"
+      - "ondu eradu mooru"
+
+  steps_help:
+    narration: "ಒಟ್ಟಿಗೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು! ಚಿಣ್ಣಿ ಮೂರು ಪುಟ್ಟ ಹೆಜ್ಜೆ ಹಾಕಿದಳು."
+
+  mouse_thanks:
+    narration: "ಚಿಣ್ಣಿ ಹೋಗುವ ಮೊದಲು ನಿಂತಳು. 'ನಾನು ಪುಟ್ಟ. ಆದರೆ ಒಂದು ದಿನ ನಿನಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ!' ಸಿಂಹ ನಕ್ಕು ತಲೆ ಆಡಿಸಿತು."
+
+  friendship:
+    narration: "ಅಂದಿನಿಂದ ಸಿಂಹ ಮತ್ತು ಚಿಣ್ಣಿ ಗೆಳೆಯರು. ಚಿಣ್ಣಿ ಸಿಂಹದ ಬಳಿ ಬಂದು ಕೂರುತ್ತಿದ್ದಳು. ಸಿಂಹ ಅವಳಿಗೆ ನೆರಳಲ್ಲಿ ಜಾಗ ಕೊಡುತ್ತಿತ್ತು."
+
+  days_pass:
+    narration: "ಕೆಲವು ದಿನಗಳ ನಂತರ ಸಿಂಹ ನೀರು ಕುಡಿಯಲು ಹೋಯಿತು. ದಾರಿಯಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಬಲೆ ಇತ್ತು. ಅದು ಬೇಟೆಗಾರನ ಬಲೆ! ಸಿಂಹ ಬಲೆಗೆ ಸಿಕ್ಕಿತು!"
+
+  lion_trapped:
+    narration: "ಸಿಂಹ ಎಷ್ಟು ಎಳೆದರೂ ಬಲೆ ಬಿಟ್ಟಿಲ್ಲ. ಅದು ಜೋರಾಗಿ ಕೂಗಲಿಲ್ಲ. ಮೆಲ್ಲನೆ 'ಅಯ್ಯೋ' ಅಂತ ಹೇಳಿತು. ದೊಡ್ಡ ಸಿಂಹಕ್ಕೆ ಕಣ್ಣೀರು ಬಂತು."
+
+  trapped_question:
+    prompt: "ನೋಡು, ಸಿಂಹ ಏನಾಗಿದೆ? 'ಬಲೆಯಲ್ಲಿ' ಅಂತ ಹೇಳು!"
+    hint: "'ಬಲೆಯಲ್ಲಿ ಸಿಕ್ಕಿದೆ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      in_net_answer: "ಬಲೆಯಲ್ಲಿ"
+    acceptedPatterns:
+      - "ಬಲೆಯಲ್ಲಿ"
+      - "ಬಲೆಯಲ್ಲಿ ಸಿಕ್ಕಿದೆ"
+      - "ಬಲೆ"
+      - "ಸಿಕ್ಕಿದೆ"
+    englishPatterns:
+      - "in the net"
+      - "net"
+      - "caught in the net"
+      - "stuck"
+    romanizedPatterns:
+      - "baleyalli"
+      - "baleyalli sikkide"
+      - "bale"
+      - "sikkide"
+
+  mouse_hears:
+    narration: "ಆಗ ಚಿಣ್ಣಿ ದೂರದಲ್ಲಿ ಇದ್ದಳು. ಅವಳಿಗೆ ಆ ಧ್ವನಿ ಕೇಳಿಸಿತು. 'ಅದು ನನ್ನ ಗೆಳೆಯ ಸಿಂಹ!' ಅಂತ ಅವಳು ಓಡಲು ಶುರು ಮಾಡಿದಳು."
+
+  mouse_hears_help:
+    narration: "ಸಿಂಹ ಬಲೆಯಲ್ಲಿ ಸಿಕ್ಕಿದೆ. ಚಿಣ್ಣಿಗೆ ದೂರದಲ್ಲಿ ಆ ಧ್ವನಿ ಕೇಳಿಸಿತು. 'ನನ್ನ ಗೆಳೆಯ!' ಅಂತ ಅವಳು ಓಡಲು ಶುರು ಮಾಡಿದಳು."
+
+  mouse_runs:
+    narration: "ಚಿಣ್ಣಿ ಬೇಗ ಬೇಗ ಓಡಿದಳು. ಕಲ್ಲು, ಮುಳ್ಳು, ಎಲ್ಲಾ ದಾಟಿದಳು. 'ಸಿಂಹಾ, ನಾನು ಬರುತ್ತಿದ್ದೇನೆ!' ಅಂತ ಕೂಗಿದಳು."
+
+  mouse_arrives:
+    narration: "ಚಿಣ್ಣಿ ಬಲೆಯ ಬಳಿ ನಿಂತಳು. ಬಲೆ ತುಂಬಾ ದೊಡ್ಡದು! ಸಿಂಹ ದುಃಖದಿಂದ ನೋಡುತ್ತಿತ್ತು. ಚಿಣ್ಣಿಗೂ ಸ್ವಲ್ಪ ಭಯ ಆಯಿತು."
+
+  fear_choice:
+    prompt: "ಚಿಣ್ಣಿಗೆ ಭಯ ಆಯಿತು. ಅವಳು ಹೆದರಿ ಓಡಿಹೋಗಬೇಕಾ? ಅಥವಾ ಸಿಂಹದ ಬಳಿ ಹೋಗಬೇಕಾ? ಹೇಳು!"
+    hint: "'ಸಿಂಹದ ಬಳಿ ಹೋಗು' ಅಥವಾ 'ಹೆದರಿ ಓಡಿಹೋಗು' ಅಂತ ಹೇಳು."
+    options:
+      run_away: "ಹೆದರಿ ಓಡಿಹೋಗು"
+      be_brave: "ಸಿಂಹದ ಬಳಿ ಹೋಗು"
+    acceptedPatterns:
+      run_away:
+        - "ಹೆದರಿ ಓಡಿಹೋಗು"
+        - "ಓಡಿಹೋಗು"
+        - "ಹೆದರು"
+        - "ದೂರ ಹೋಗು"
+      be_brave:
+        - "ಸಿಂಹದ ಬಳಿ ಹೋಗು"
+        - "ಮುಂದೆ ಹೋಗು"
+        - "ಧೈರ್ಯ"
+        - "ಗೆಳೆಯ ಬಳಿ ಹೋಗು"
+    englishPatterns:
+      run_away:
+        - "run away"
+        - "run"
+        - "go away"
+        - "hide"
+      be_brave:
+        - "go to the lion"
+        - "be brave"
+        - "brave"
+        - "go near him"
+    romanizedPatterns:
+      run_away:
+        - "hedari odihogu"
+        - "odihogu"
+        - "hedaru"
+        - "doora hogu"
+      be_brave:
+        - "simhada bali hogu"
+        - "munde hogu"
+        - "dhairya"
+        - "geleya bali hogu"
+
+  scared_step:
+    narration: "ಚಿಣ್ಣಿ ಒಂದು ಹೆಜ್ಜೆ ಹಿಂದೆ ಹೋದಳು. ಆದರೆ ಅವಳಿಗೆ ಗೆಳೆಯ ನೆನಪಾದ. 'ಅವನಿಗೆ ನಾನೇ ಸಹಾಯ ಮಾಡಬೇಕು!' ಅಂತ ಮತ್ತೆ ಬಂದಳು."
+
+  brave_step:
+    narration: "ಚಿಣ್ಣಿ ಧೈರ್ಯ ಮಾಡಿ ಮುಂದೆ ಹೋದಳು. 'ಹೆದರಬೇಡ ಸಿಂಹಾ, ನಾನಿದ್ದೀನಿ!' ಅಂತ ಮೆಲ್ಲನೆ ಹೇಳಿದಳು."
+
+  count_knots:
+    prompt: "ಬಲೆಯಲ್ಲಿ ದೊಡ್ಡ ಗಂಟುಗಳಿವೆ. ಚಿಣ್ಣಿ ಜೊತೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು... ಎಷ್ಟು ಗಂಟು?"
+    hint: "ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! 'ನಾಲ್ಕು' ಅಂತ ಹೇಳು."
+    choices:
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+      five: "ಐದು"
+    acceptedPatterns:
+      - "ನಾಲ್ಕು"
+      - "ನಾಲ್ಕು ಗಂಟು"
+      - "ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು"
+    englishPatterns:
+      - "four"
+      - "four knots"
+      - "one two three four"
+    romanizedPatterns:
+      - "nalku"
+      - "naalku"
+      - "nalku gantu"
+      - "ondu eradu mooru nalku"
+
+  knots_ok:
+    narration: "ಸರಿ! ನಾಲ್ಕು ಗಂಟು. ಚಿಣ್ಣಿ ಒಂದು ಗಂಟನ್ನು ನೋಡಿದಳು. ಅದು ತುಂಬಾ ಗಟ್ಟಿ!"
+
+  knots_help:
+    narration: "ಒಟ್ಟಿಗೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು! ನಾಲ್ಕು ದೊಡ್ಡ ಗಂಟು. ಈಗ ಚಿಣ್ಣಿ ಏನು ಮಾಡುತ್ತಾಳೆ?"
+
+  chew_net:
+    prompt: "ಚಿಣ್ಣಿ ಬಲೆ ಕಡಿಯಲು ಶುರು ಮಾಡಿದಳು. 'ಕರ್ ಕರ್' ಅಂತ ಹೇಳುತ್ತಾ ಬಲೆಯ ಮೇಲೆ ಮೂರು ಸಲ ತಟ್ಟು!"
+    hint: "ಬಲೆಯ ಮೇಲೆ ಮೂರು ಸಲ ತಟ್ಟು. ಜೊತೆಗೆ 'ಕರ್ ಕರ್' ಅಂತ ಹೇಳು!"
+    acceptedPatterns:
+      - "ಕರ್ ಕರ್"
+      - "ಕರ್"
+      - "ಕಚ್ಚು"
+      - "ಕಡಿ"
+    englishPatterns:
+      - "chomp"
+      - "bite"
+      - "chew"
+      - "munch"
+    romanizedPatterns:
+      - "kar kar"
+      - "kar"
+      - "kachchu"
+      - "kadi"
+
+  net_opens:
+    narration: "ಕರ್, ಕರ್! ಬಲೆಯ ದಾರ ಕಳಚಿ ಬಂತು. ಸಿಂಹ ಮೆಲ್ಲನೆ ಎದ್ದು ನಿಂತಿತು. 'ನನ್ನ ಪುಟ್ಟ ಗೆಳತಿ, ನೀನು ನನ್ನನ್ನು ಕಾಪಾಡಿದೆ!' ಅಂತ ಹೇಳಿತು."
+
+  net_opens_help:
+    narration: "ಚಿಣ್ಣಿ ಸಣ್ಣದಾಗಿ ಕಚ್ಚಿದಳು. ಸಿಂಹ ಕೂಡ ಮೆಲ್ಲನೆ ಎಳೆಯಿತು. ಕರ್! ಬಲೆ ಕಳಚಿ ಬಂತು. ಸಿಂಹ ಹೊರಗೆ ಬಂತು!"
+
+  lion_free:
+    narration: "ಸಿಂಹ ಮತ್ತು ಚಿಣ್ಣಿ ಒಟ್ಟಿಗೆ ಕೂತರು. 'ನಾನು ದೊಡ್ಡ ಸಿಂಹ. ಆದರೆ ನನ್ನನ್ನು ಕಾಪಾಡಿದ್ದು ಪುಟ್ಟ ಇಲಿ!' ಅಂತ ಸಿಂಹ ನಗುತ್ತಾ ಹೇಳಿತು."
+
+  mouse_hero:
+    narration: "ಚಿಣ್ಣಿ ಖುಷಿಯಿಂದ ಕುಣಿದಳು. ಕಾಡಿನ ಎಲ್ಲಾ ಪ್ರಾಣಿಗಳು ಬಂದು ಚಪ್ಪಾಳೆ ತಟ್ಟಿದವು. 'ಚಿಣ್ಣಿ ನಮ್ಮ ಪುಟ್ಟ ವೀರ!'"
+
+  ending:
+    narration: "ಕಥೆ ಮುಗಿಯಿತು! ಪುಟ್ಟ ಇಲಿ ಚಿಣ್ಣಿ ದೊಡ್ಡ ಸಹಾಯ ಮಾಡಿದಳು. ದಯೆ ಇದ್ದರೆ ಎಲ್ಲರೂ ಗೆಳೆಯರು! ನೀನು ಈಗ ಪುಟ್ಟ ವೀರ!"

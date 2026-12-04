@@ -89,9 +89,17 @@ class LocaleBundle(BaseModel):
     subtitle: str
     theme: str
     characters: dict[str, str] = Field(default_factory=dict)
+    pronunciation: dict[str, Any] = Field(default_factory=dict)
     rewards: dict[str, dict[str, str]] = Field(default_factory=dict)
     feedback: dict[str, Any] = Field(default_factory=dict)
     beats: dict[str, dict[str, Any]] = Field(default_factory=dict)
+
+    def tts_lexicon(self) -> dict[str, str]:
+        """Story-level spellings the TTS model reads correctly, keyed by display text."""
+        tts = self.pronunciation.get("tts")
+        if not isinstance(tts, dict):
+            return {}
+        return {str(k): str(v) for k, v in tts.items() if k and v}
 
     def resolve_key(self, dotted_key: str) -> str:
         """Resolve a dotted translation key such as 'beats.intro.narration'."""

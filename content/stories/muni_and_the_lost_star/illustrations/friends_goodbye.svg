@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಮುನಿ, ಟ್ವಿ ಮತ್ತು ಗೂಬೆ ಕೈ ಬೀಸುತ್ತಿದ್ದಾರೆ">
+  <defs>
+    <radialGradient id="byeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="#1D2B4A"/>
+  <!-- Home star twinkling high above -->
+  <circle cx="410" cy="86" r="42" fill="url(#byeGlow)">
+    <animate attributeName="r" values="34;48;34" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <polygon points="410,52 420,76 446,79 427,96 433,120 410,107 387,120 393,96 374,79 400,76" fill="#FBBF24" stroke="#FFFBEB" stroke-width="3">
+    <animateTransform attributeName="transform" type="rotate" values="-5 410 86;5 410 86;-5 410 86" dur="4s" repeatCount="indefinite"/>
+  </polygon>
+  <circle cx="140" cy="68" r="2.5" fill="#FFFBEB">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="700" cy="96" r="2.5" fill="#FFFBEB">
+    <animate attributeName="opacity" values="1;0.35;1" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M0 340 Q400 302 800 345 L800 480 L0 480 Z" fill="#3B634E"/>
+  <!-- Owl on a low branch at the right -->
+  <rect x="700" y="150" width="26" height="230" rx="12" fill="#5C4033"/>
+  <path d="M712 228 Q630 214 584 244" stroke="#5C4033" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <g transform="translate(560,196)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-2 40 60;2 40 60;-2 40 60" dur="3.8s" repeatCount="indefinite"/>
+      <ellipse cx="40" cy="52" rx="30" ry="38" fill="#A17C5B"/>
+      <ellipse cx="40" cy="62" rx="20" ry="24" fill="#E6D5B8"/>
+      <circle cx="29" cy="34" r="12" fill="#FFFBEB"/>
+      <circle cx="53" cy="34" r="12" fill="#FFFBEB"/>
+      <circle cx="29" cy="34" r="4.5" fill="#1E293B"/>
+      <circle cx="53" cy="34" r="4.5" fill="#1E293B"/>
+      <polygon points="41,40 35,49 47,49" fill="#F59E0B"/>
+      <circle cx="29" cy="34" r="14" fill="none" stroke="#D97706" stroke-width="2.5"/>
+      <circle cx="53" cy="34" r="14" fill="none" stroke="#D97706" stroke-width="2.5"/>
+      <path d="M14 46 Q2 40 -4 30" stroke="#A17C5B" stroke-width="10" fill="none" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" values="-8 14 46;6 14 46;-8 14 46" dur="1.9s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  <!-- Twi the firefly flying close to Muni -->
+  <g transform="translate(430,240)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;10,-14;0,0" dur="3.4s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="34" fill="#FDE047" opacity="0.32">
+        <animate attributeName="r" values="28;40;28" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <ellipse cx="-11" cy="-12" rx="13" ry="7" transform="rotate(-25 -11 -12)" fill="#E0F2FE" opacity="0.85">
+        <animate attributeName="ry" values="7;3.5;7" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="11" cy="-12" rx="13" ry="7" transform="rotate(25 11 -12)" fill="#E0F2FE" opacity="0.85">
+        <animate attributeName="ry" values="7;3.5;7" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="4" rx="16" ry="11" fill="#FACC15"/>
+      <circle cx="-5" cy="1" r="2.5" fill="#1E293B"/>
+      <circle cx="5" cy="1" r="2.5" fill="#1E293B"/>
+      <path d="M-5 8 Q0 12 5 8" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Muni saying goodbye, trunk waving -->
+  <g transform="translate(170,238)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3.2s" repeatCount="indefinite"/>
+      <ellipse cx="88" cy="115" rx="68" ry="50" fill="#8EA6C2"/>
+      <ellipse cx="32" cy="80" rx="32" ry="42" fill="#7892B0"/>
+      <circle cx="88" cy="70" r="42" fill="#9BB3CE"/>
+      <path d="M126 70 Q168 58 166 28 Q162 18 151 24 Q152 48 122 58 Z" fill="#9BB3CE">
+        <animateTransform attributeName="transform" type="rotate" values="-6 126 65;7 126 65;-6 126 65" dur="1.8s" repeatCount="indefinite"/>
+      </path>
+      <rect x="46" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <rect x="104" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <circle cx="102" cy="60" r="5" fill="#1E293B"/>
+      <circle cx="72" cy="60" r="5" fill="#1E293B"/>
+      <path d="M78 82 Q88 92 100 82" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Little floating hearts -->
+  <g fill="#F9A8D4">
+    <g transform="translate(300,180)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-16;0,0" dur="3.6s" repeatCount="indefinite"/>
+      <circle cx="-5" cy="0" r="6"/>
+      <circle cx="5" cy="0" r="6"/>
+      <path d="M-11 1 L0 12 L11 1 Z"/>
+    </g>
+    <g transform="translate(520,150)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-12;0,0" dur="4.2s" repeatCount="indefinite"/>
+      <circle cx="-4" cy="0" r="5"/>
+      <circle cx="4" cy="0" r="5"/>
+      <path d="M-9 1 L0 10 L9 1 Z"/>
+    </g>
+  </g>
+</svg>

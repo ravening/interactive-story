@@ -44,6 +44,12 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
   const [newWord, setNewWord] = useState("");
   const [newPronunciation, setNewPronunciation] = useState("");
 
+  const [selectedStoryId, setSelectedStoryId] = useState("muni_and_the_lost_star");
+  const [labWord, setLabWord] = useState("");
+  const [labCandidates, setLabCandidates] = useState<string[]>([]);
+  const [labBusy, setLabBusy] = useState(false);
+  const [voicePreview, setVoicePreview] = useState<"female" | "male" | null>(null);
+
   const [currentPinInput, setCurrentPinInput] = useState(pin);
   const [newPinInput, setNewPinInput] = useState("");
 
@@ -70,18 +76,20 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
       storyApi.listStories(true),
       storyApi.getParentLogs(pin),
       storyApi.getChildProgress("local_child"),
-      storyApi.getStoryDetail("muni_and_the_lost_star")
+      storyApi.getStoryDetail(selectedStoryId)
     ]);
     setSettings(s);
     setAllStories(stories);
     setLogs(logEntries);
     setProgress(childProg);
-    setStoryBeats(detail.beats.filter((b) => b.type !== "narration" && b.type !== "ending"));
+    const interactive = detail.beats.filter((b) => b.type !== "narration" && b.type !== "ending");
+    setStoryBeats(interactive);
+    setSelectedBeatId(interactive[0]?.id ?? "");
   };
 
   useEffect(() => {
     void loadDashboardData();
-  }, [pin]);
+  }, [pin, selectedStoryId]);
 
   const handleSaveSettings = async (next: ParentSettings) => {
     setSaving(true);
@@ -104,6 +112,62 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
       ? settings.enabledStories.filter((id) => id !== storyId)
       : [...settings.enabledStories, storyId];
     setSettings({ ...settings, enabledStories: updated });
+  };
+
+  const previewVoice = async (voice: "female" | "male") => {
+    setVoicePreview(voice);
+    setStatusMessage(null);
+    try {
+      const res = await storyApi.synthesizeTts(
+        "ನಮಸ್ಕಾರ ಪುಟ್ಟಾ! ನಾನು ಕಥೆ ಹೇಳುತ್ತೇನೆ. ಕೇಳೋಣ್ವಾ?",
+        settings?.ttsSpeed,
+        voice
+      );
+      await new Audio(res.audioUrl).play();
+    } catch {
+      setStatusMessage("Kannada voice preview failed.");
+    } finally {
+      setVoicePreview(null);
+    }
+  };
+
+  const findPronunciationCandidates = async () => {
+    if (!labWord.trim()) return;
+    setLabBusy(true);
+    setStatusMessage(null);
+    try {
+      const res = await storyApi.pronunciationCandidates(labWord.trim());
+      setLabCandidates(res.candidates);
+      if (res.candidates.length === 0) {
+        setStatusMessage("No simpler spelling found for that word.");
+      }
+    } catch {
+      setStatusMessage("Could not build pronunciation candidates.");
+    } finally {
+      setLabBusy(false);
+    }
+  };
+
+  const previewPronunciation = async (text: string) => {
+    setStatusMessage(null);
+    try {
+      const res = await storyApi.synthesizeTts(text, settings?.ttsSpeed, settings?.voiceGender);
+      await new Audio(res.audioUrl).play();
+    } catch {
+      setStatusMessage("Kannada TTS preview failed (text must be in Kannada script).");
+    }
+  };
+
+  const usePronunciationCandidate = (candidate: string) => {
+    if (!settings || !labWord.trim()) return;
+    setSettings({
+      ...settings,
+      pronunciationOverrides: {
+        ...settings.pronunciationOverrides,
+        [labWord.trim()]: candidate
+      }
+    });
+    setStatusMessage("Added to overrides. Press Save Voice Settings to keep it.");
   };
 
   const addOverride = () => {
@@ -342,6 +406,147 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
       {/* TAB 2: Voice, Pronunciation & Listening */}
       {activeTab === "voice" && (
         <div style={{ display: "grid", gap: "1rem" }}>
+          <div className="subtitle-box" style={{ fontSize: "1rem" }}>
+            <h3 style={{ marginTop: 0 }}>Narrator Voice</h3>
+            <p style={{ margin: "0 0 0.6rem 0", color: "var(--text-muted)" }}>
+              Female is the default. This is the family baseline; a child can switch voice inside the
+              player for that one story, and switching there never changes this setting.
+            </p>
+            <div role="radiogroup" aria-label="Default narrator voice" style={{ display: "grid", gap: "0.5rem" }}>
+              {(["female", "male"] as const).map((voice) => (
+                <div key={voice} style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", minHeight: "44px" }}>
+                    <input
+                      type="radio"
+                      name="voiceGender"
+                      checked={settings.voiceGender === voice}
+                      onChange={() => setSettings({ ...settings, voiceGender: voice })}
+                    />
+                    <span>{voice === "female" ? "Female (default)" : "Male"}</span>
+                  </label>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ minHeight: "44px" }}
+                    disabled={voicePreview !== null}
+                    onClick={() => void previewVoice(voice)}
+                  >
+                    <Volume2 size={16} /> {voicePreview === voice ? "Playing..." : "Listen"}
+                  </button>
+                </div>
+              ))}
+            </div>
+            <small style={{ color: "var(--text-muted)" }}>
+              Female is the model's neutral voice; male is the same model pitched down, so it sounds
+              different but stays equally clear.
+            </small>
+          </div>
+
+          <div className="subtitle-box" style={{ fontSize: "1rem" }}>
+            <h3 style={{ marginTop: 0 }}>Answer Recognition</h3>
+            <p style={{ margin: "0 0 0.6rem 0", color: "var(--text-muted)" }}>
+              Vaani is a Kannada fine-tune that measured about half the recognition errors of stock
+              Whisper on this project's own clips. It needs the external drive holding the model;
+              without it the app falls back to Whisper on its own, so a story never gets stuck.
+            </p>
+            <div role="radiogroup" aria-label="Answer recognition model" style={{ display: "grid", gap: "0.5rem" }}>
+              {([
+                ["vaani-whisper", "Vaani Kannada (recommended)"],
+                ["mlx-whisper", "Whisper large-v3 (built in)"]
+              ] as const).map(([engine, label]) => (
+                <label
+                  key={engine}
+                  style={{ display: "flex", alignItems: "center", gap: "0.5rem", minHeight: "44px" }}
+                >
+                  <input
+                    type="radio"
+                    name="sttEngine"
+                    checked={settings.sttEngine === engine}
+                    onChange={() => setSettings({ ...settings, sttEngine: engine })}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="subtitle-box" style={{ fontSize: "1rem" }}>
+            <h3 style={{ marginTop: 0 }}>Pronunciation Lab</h3>
+            <p style={{ margin: "0 0 0.6rem 0", color: "var(--text-muted)" }}>
+              Type a Kannada word the voice says badly. Listen to a few clearer spellings and pick the
+              one that sounds right. Your choice always beats the spelling a story ships with.
+            </p>
+            <div className="kannada-input-row">
+              <input
+                type="text"
+                className="kannada-input"
+                lang="kn"
+                placeholder="Kannada word, e.g. ಟ್ವಿ"
+                value={labWord}
+                onChange={(e) => {
+                  setLabWord(e.target.value);
+                  setLabCandidates([]);
+                }}
+              />
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={!labWord.trim() || labBusy}
+                onClick={() => void findPronunciationCandidates()}
+              >
+                <FlaskConical size={16} /> {labBusy ? "Thinking..." : "Find clearer spellings"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={!labWord.trim()}
+                onClick={() => void previewPronunciation(labWord)}
+              >
+                <Volume2 size={16} /> Listen to the word
+              </button>
+            </div>
+
+            {labCandidates.length > 0 && (
+              <div style={{ display: "grid", gap: "0.4rem", marginTop: "0.75rem" }}>
+                {labCandidates.map((candidate) => (
+                  <div
+                    key={candidate}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "0.6rem",
+                      padding: "0.45rem 0.75rem",
+                      background: "var(--surface-warm)",
+                      borderRadius: "10px",
+                      flexWrap: "wrap"
+                    }}
+                  >
+                    <span lang="kn" style={{ fontSize: "1.1rem" }}>{candidate}</span>
+                    <div style={{ display: "flex", gap: "0.4rem" }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ minHeight: "38px", padding: "0.25rem 0.7rem" }}
+                        onClick={() => void previewPronunciation(candidate)}
+                      >
+                        <Volume2 size={15} /> Listen
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-gold"
+                        style={{ minHeight: "38px", padding: "0.25rem 0.7rem" }}
+                        onClick={() => usePronunciationCandidate(candidate)}
+                      >
+                        Use this
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="subtitle-box" style={{ fontSize: "1rem", display: "grid", gap: "0.9rem" }}>
             <h3 style={{ margin: 0 }}>Kannada TTS & Waiting Behavior</h3>
 
@@ -477,13 +682,29 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
               Save Voice Settings
             </button>
 
+            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+              <span style={{ fontWeight: 700 }}>Story</span>
+              <select
+                className="kannada-input"
+                value={selectedStoryId}
+                onChange={(e) => setSelectedStoryId(e.target.value)}
+                aria-label="Story for audio tools"
+              >
+                {allStories.map((story) => (
+                  <option key={story.storyId} value={story.storyId}>
+                    {story.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             <button
               type="button"
               className="btn btn-gold"
               disabled={prerenderBusy}
-              onClick={() => void handlePrerenderAudio("muni_and_the_lost_star")}
+              onClick={() => void handlePrerenderAudio(selectedStoryId)}
             >
-              <RefreshCw size={18} /> {prerenderBusy ? "Generating Audio..." : "Re-generate All Story Kannada Audio"}
+              <RefreshCw size={18} /> {prerenderBusy ? "Generating Audio..." : "Re-generate Story Kannada Audio"}
             </button>
           </div>
         </div>
@@ -493,7 +714,7 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
       {activeTab === "lab" && (
         <div style={{ display: "grid", gap: "1rem" }}>
           <div className="subtitle-box" style={{ fontSize: "1rem" }}>
-            <h3 style={{ marginTop: 0 }}>1. Test Local Kannada TTS (mms-tts-kan)</h3>
+            <h3 style={{ marginTop: 0 }}>1. Test Local Kannada TTS</h3>
             <textarea
               className="kannada-input"
               lang="kn"

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ತುಂಬಿದ ನೀರಿನ ಮಡಕೆಯಲ್ಲಿ ಕಾಗಿ ಮತ್ತು ಗುಬ್ಬಿ ಜೊತೆಗೆ ನೀರು ಕುಡಿಯುತ್ತಿರುವುದು">
+  <rect width="800" height="480" fill="#FAE2B6"/>
+
+  <!-- Cool shade under the big tree -->
+  <path d="M0 236 Q200 214 400 232 T800 228 L800 480 L0 480 Z" fill="#9CC08C"/>
+  <ellipse cx="420" cy="404" rx="330" ry="62" fill="#7FA96A" opacity="0.6"/>
+  <path d="M0 404 Q240 384 480 402 T800 398 L800 480 L0 480 Z" fill="#8FB57C"/>
+
+  <!-- Tree -->
+  <path d="M52 440 Q64 258 78 110 L144 110 Q154 258 168 440 Z" fill="#7A4E32"/>
+  <path d="M76 210 Q80 330 78 440 L92 440 Q94 320 90 210 Z" fill="#6B4429" opacity="0.7"/>
+  <circle cx="104" cy="92" r="96" fill="#356B43"/>
+  <circle cx="214" cy="104" r="78" fill="#2F5F3B"/>
+  <circle cx="34" cy="146" r="58" fill="#2F5F3B"/>
+  <circle cx="176" cy="46" r="58" fill="#427F50"/>
+
+  <!-- Full water pot -->
+  <path d="M400 250 Q366 340 400 414 Q420 428 470 428 Q520 428 540 414 Q574 340 540 250 Z" fill="#C2704B"/>
+  <path d="M410 296 Q470 314 530 296" stroke="#A85C3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M404 364 Q470 382 536 364" stroke="#A85C3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#E9B48C" opacity="0.85">
+    <circle cx="442" cy="330" r="5"/>
+    <circle cx="470" cy="334" r="5"/>
+    <circle cx="498" cy="330" r="5"/>
+  </g>
+  <!-- rim, dark mouth, water near the top -->
+  <ellipse cx="470" cy="248" rx="78" ry="18" fill="#D98C63"/>
+  <ellipse cx="470" cy="250" rx="64" ry="13" fill="#3A2118"/>
+  <ellipse cx="470" cy="254" rx="56" ry="9" fill="#6FC6E0">
+    <animate attributeName="ry" values="9;7.4;9" dur="3.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="456" cy="252" rx="16" ry="3" fill="#BFEAF6">
+    <animate attributeName="opacity" values="0.35;0.95;0.35" dur="2.8s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Crow drinking from the rim -->
+  <g transform="translate(394,206)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="3.6s" repeatCount="indefinite"/>
+      <path d="M6 24 L6 48 M24 24 L24 48" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-28 4 L-68 18 L-58 2 L-66 -10 Z" fill="#262C36"/>
+      <ellipse cx="0" cy="4" rx="36" ry="25" fill="#2E3542"/>
+      <ellipse cx="-8" cy="8" rx="21" ry="14" fill="#3A4352"/>
+      <circle cx="26" cy="-12" r="20" fill="#333B49"/>
+      <path d="M42 -4 L60 20 L36 10 Z" fill="#5A6472"/>
+      <circle cx="32" cy="-18" r="5" fill="#F8FAFC"/>
+      <circle cx="34" cy="-18" r="2.6" fill="#111827"/>
+    </g>
+  </g>
+
+  <!-- Sparrow on the other side of the rim -->
+  <g transform="translate(518,196)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.1s" repeatCount="indefinite"/>
+      <path d="M-6 26 L-6 36 M8 26 L8 36" stroke="#8A5F36" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 8 L58 20 L46 4 Z" fill="#8A5F36"/>
+      <ellipse cx="0" cy="6" rx="29" ry="22" fill="#B07C4A"/>
+      <ellipse cx="-3" cy="12" rx="18" ry="14" fill="#E8D5B5"/>
+      <ellipse cx="7" cy="6" rx="14" ry="10" fill="#8A5F36"/>
+      <circle cx="-18" cy="-13" r="17" fill="#B07C4A"/>
+      <circle cx="-23" cy="-7" r="7" fill="#E8D5B5"/>
+      <path d="M-34 -15 L-52 -11 L-34 -7 Z" fill="#E0A030"/>
+      <circle cx="-22" cy="-17" r="4.2" fill="#1F2937"/>
+    </g>
+  </g>
+
+  <!-- Happy sparkles -->
+  <g fill="#FFE7A8">
+    <circle cx="330" cy="140" r="6">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="596" cy="128" r="5">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="660" cy="196" r="4">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="252" cy="212" r="4">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Grass blades -->
+  <g stroke="#6E9A5C" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M640 420 L630 396"/>
+    <path d="M652 420 L658 398"/>
+    <path d="M700 412 L692 390"/>
+    <path d="M320 424 L312 402"/>
+  </g>
+</svg>

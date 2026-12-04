@@ -5,7 +5,7 @@ supportedLanguages:
 ageRange:
   - 4
   - 7
-estimatedDurationMinutes: 8
+estimatedDurationMinutes: 14
 characters:
   - id: muni
     nameKey: characters.muni
@@ -15,7 +15,11 @@ characters:
     nameKey: characters.owl
 startBeatId: intro
 
+# Forty-six beats carried by fifteen illustrations (four of them new), so a child
+# always knows where they are: the night sky, the path, the rock, the gate, the owl's
+# tree, the garden, the fruit bush, the pond and the goodbye. Art is reused on purpose.
 beats:
+  # --- Act 1: the star falls ------------------------------------------------
   - id: intro
     type: narration
     illustration: illustrations/intro_night_sky.svg
@@ -32,8 +36,18 @@ beats:
     audioKey: audio/kn-IN/meet_twi.wav
     sfx: twinkle
     transitions:
+      next: twi_light
+
+  - id: twi_light
+    type: narration
+    illustration: illustrations/sparkling_path.svg
+    textKey: beats.twi_light.narration
+    audioKey: audio/kn-IN/twi_light.wav
+    sfx: twinkle
+    transitions:
       next: find_star_choice
 
+  # --- Act 2: two ways to go ------------------------------------------------
   - id: find_star_choice
     type: choice
     illustration: illustrations/choice_path_rock.svg
@@ -60,6 +74,7 @@ beats:
         big_rock: rock_scene
       onMaxAttempts: path_scene
 
+  # The glowing path: butterflies lead the way, and the child flutters too.
   - id: path_scene
     type: narration
     illustration: illustrations/sparkling_path.svg
@@ -67,8 +82,33 @@ beats:
     audioKey: audio/kn-IN/path_scene.wav
     sfx: twinkle
     transitions:
-      next: gate_sound
+      next: butterfly_meadow
 
+  - id: butterfly_meadow
+    type: narration
+    illustration: illustrations/butterfly_meadow.svg
+    textKey: beats.butterfly_meadow.narration
+    audioKey: audio/kn-IN/butterfly_meadow.wav
+    sfx: twinkle
+    transitions:
+      next: butterfly_flutter
+
+  - id: butterfly_flutter
+    type: movement_prompt
+    illustration: illustrations/butterfly_meadow.svg
+    textKey: beats.butterfly_flutter.prompt
+    hintKey: beats.butterfly_flutter.hint
+    audioKey: audio/kn-IN/butterfly_flutter.wav
+    interaction:
+      mode: sound_or_speech
+      targetId: flutter_wings
+      requiredTaps: 3
+      maxAttempts: 3
+    transitions:
+      onSuccess: path_gate
+      onMaxAttempts: path_gate
+
+  # The big rock: a little rabbit plays with pebbles and asks for a carrot.
   - id: rock_scene
     type: narration
     illustration: illustrations/big_rock.svg
@@ -76,8 +116,52 @@ beats:
     audioKey: audio/kn-IN/rock_scene.wav
     sfx: twinkle
     transitions:
+      next: rabbit_pebbles
+
+  - id: rabbit_pebbles
+    type: narration
+    illustration: illustrations/rabbit_pebbles.svg
+    textKey: beats.rabbit_pebbles.narration
+    audioKey: audio/kn-IN/rabbit_pebbles.wav
+    sfx: twinkle
+    transitions:
+      next: rabbit_question
+
+  - id: rabbit_question
+    type: speech_question
+    illustration: illustrations/rabbit_pebbles.svg
+    textKey: beats.rabbit_question.prompt
+    hintKey: beats.rabbit_question.hint
+    audioKey: audio/kn-IN/rabbit_question.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: say_carrot
+          labelKey: beats.rabbit_question.choices.say_carrot
+    transitions:
+      onSuccess: path_gate
+      onMaxAttempts: rabbit_help
+
+  - id: rabbit_help
+    type: narration
+    illustration: illustrations/rabbit_pebbles.svg
+    textKey: beats.rabbit_help.narration
+    audioKey: audio/kn-IN/rabbit_help.wav
+    sfx: sparkle
+    transitions:
+      next: path_gate
+
+  # Both ways meet again in front of the closed gate.
+  - id: path_gate
+    type: narration
+    illustration: illustrations/wooden_gate.svg
+    textKey: beats.path_gate.narration
+    audioKey: audio/kn-IN/path_gate.wav
+    transitions:
       next: gate_sound
 
+  # --- Act 3: the gate ------------------------------------------------------
   - id: gate_sound
     type: sound_prompt
     illustration: illustrations/wooden_gate.svg
@@ -116,6 +200,7 @@ beats:
     transitions:
       next: owl_greeting
 
+  # --- Act 4: Grandma Owl and her riddle -----------------------------------
   - id: owl_greeting
     type: narration
     illustration: illustrations/owl_branch.svg
@@ -148,7 +233,7 @@ beats:
     audioKey: audio/kn-IN/owl_happy.wav
     sfx: sparkle
     transitions:
-      next: stomp_movement
+      next: owl_riddle
 
   - id: owl_help
     type: narration
@@ -156,6 +241,49 @@ beats:
     textKey: beats.owl_help.narration
     audioKey: audio/kn-IN/owl_help.wav
     sfx: sparkle
+    transitions:
+      next: owl_riddle
+
+  - id: owl_riddle
+    type: speech_question
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_riddle.prompt
+    hintKey: beats.owl_riddle.hint
+    audioKey: audio/kn-IN/owl_riddle.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: say_star
+          labelKey: beats.owl_riddle.choices.say_star
+    transitions:
+      onSuccess: owl_riddle_yes
+      onMaxAttempts: owl_riddle_help
+
+  - id: owl_riddle_yes
+    type: narration
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_riddle_yes.narration
+    audioKey: audio/kn-IN/owl_riddle_yes.wav
+    sfx: sparkle
+    transitions:
+      next: stream_bank
+
+  - id: owl_riddle_help
+    type: narration
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_riddle_help.narration
+    audioKey: audio/kn-IN/owl_riddle_help.wav
+    sfx: twinkle
+    transitions:
+      next: stream_bank
+
+  # --- Act 5: the stream and the glowing fruit ----------------------------
+  - id: stream_bank
+    type: narration
+    illustration: illustrations/garden_stomp.svg
+    textKey: beats.stream_bank.narration
+    audioKey: audio/kn-IN/stream_bank.wav
     transitions:
       next: stomp_movement
 
@@ -180,6 +308,15 @@ beats:
     illustration: illustrations/glowing_fruits.svg
     textKey: beats.cross_stream_narration.narration
     audioKey: audio/kn-IN/cross_stream_narration.wav
+    sfx: stomp
+    transitions:
+      next: river_cool
+
+  - id: river_cool
+    type: narration
+    illustration: illustrations/glowing_fruits.svg
+    textKey: beats.river_cool.narration
+    audioKey: audio/kn-IN/river_cool.wav
     sfx: twinkle
     transitions:
       next: count_fruits
@@ -213,7 +350,7 @@ beats:
     illustration: illustrations/glowing_fruits.svg
     textKey: beats.star_help.narration
     audioKey: audio/kn-IN/star_help.wav
-    sfx: sparkle
+    sfx: twinkle
     transitions:
       next: share_fruit_choice
 
@@ -243,6 +380,7 @@ beats:
         owl_grandma: share_owl_scene
       onMaxAttempts: share_twi_scene
 
+  # One extra interaction on each sharing branch, then both meet at the pond.
   - id: share_twi_scene
     type: narration
     illustration: illustrations/lotus_star.svg
@@ -250,7 +388,27 @@ beats:
     audioKey: audio/kn-IN/share_twi_scene.wav
     sfx: sparkle
     transitions:
-      next: find_star_color_question
+      next: twi_song
+
+  - id: twi_song
+    type: sound_prompt
+    illustration: illustrations/sparkling_path.svg
+    textKey: beats.twi_song.prompt
+    hintKey: beats.twi_song.hint
+    audioKey: audio/kn-IN/twi_song.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: voice_energy
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: sing_twinkle
+          labelKey: beats.twi_song.choices.sing_twinkle
+        - id: sing_together
+          labelKey: beats.twi_song.choices.sing_together
+    transitions:
+      onSuccess: pond_find
+      onMaxAttempts: pond_find
 
   - id: share_owl_scene
     type: narration
@@ -258,6 +416,31 @@ beats:
     textKey: beats.share_owl_scene.narration
     audioKey: audio/kn-IN/share_owl_scene.wav
     sfx: sparkle
+    transitions:
+      next: owl_hug
+
+  - id: owl_hug
+    type: movement_prompt
+    illustration: illustrations/owl_branch.svg
+    textKey: beats.owl_hug.prompt
+    hintKey: beats.owl_hug.hint
+    audioKey: audio/kn-IN/owl_hug.wav
+    interaction:
+      mode: sound_or_speech
+      targetId: hug_owl
+      requiredTaps: 3
+      maxAttempts: 3
+    transitions:
+      onSuccess: pond_find
+      onMaxAttempts: pond_find
+
+  # --- Act 6: the star in the lotus pond ----------------------------------
+  - id: pond_find
+    type: narration
+    illustration: illustrations/lotus_star.svg
+    textKey: beats.pond_find.narration
+    audioKey: audio/kn-IN/pond_find.wav
+    sfx: twinkle
     transitions:
       next: find_star_color_question
 
@@ -284,7 +467,7 @@ beats:
     audioKey: audio/kn-IN/star_warm_narration.wav
     sfx: twinkle
     transitions:
-      next: star_whisper
+      next: pond_moonlight
 
   - id: star_color_help
     type: narration
@@ -293,8 +476,18 @@ beats:
     audioKey: audio/kn-IN/star_color_help.wav
     sfx: twinkle
     transitions:
+      next: pond_moonlight
+
+  - id: pond_moonlight
+    type: narration
+    illustration: illustrations/moonlit_pond.svg
+    textKey: beats.pond_moonlight.narration
+    audioKey: audio/kn-IN/pond_moonlight.wav
+    sfx: twinkle
+    transitions:
       next: star_whisper
 
+  # --- Act 7: the star goes home ------------------------------------------
   - id: star_whisper
     type: speech_question
     illustration: illustrations/star_sky_flight.svg
@@ -319,6 +512,74 @@ beats:
     textKey: beats.star_flies_scene.narration
     audioKey: audio/kn-IN/star_flies_scene.wav
     sfx: sparkle
+    transitions:
+      next: goodbye_meet
+
+  # --- Act 8: goodbye ------------------------------------------------------
+  - id: goodbye_meet
+    type: narration
+    illustration: illustrations/friends_goodbye.svg
+    textKey: beats.goodbye_meet.narration
+    audioKey: audio/kn-IN/goodbye_meet.wav
+    sfx: twinkle
+    transitions:
+      next: goodbye_message_choice
+
+  - id: goodbye_message_choice
+    type: choice
+    illustration: illustrations/friends_goodbye.svg
+    textKey: beats.goodbye_message_choice.prompt
+    hintKey: beats.goodbye_message_choice.hint
+    audioKey: audio/kn-IN/goodbye_message_choice.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: thank_you
+          labelKey: beats.goodbye_message_choice.options.thank_you
+          illustration: illustrations/friends_goodbye.svg
+          setVariable:
+            farewell: thank_you
+        - id: goodnight
+          labelKey: beats.goodbye_message_choice.options.goodnight
+          illustration: illustrations/star_home.svg
+          setVariable:
+            farewell: goodnight
+    transitions:
+      branches:
+        thank_you: goodbye_thanks
+        goodnight: goodbye_goodnight
+      onMaxAttempts: goodbye_thanks
+
+  - id: goodbye_thanks
+    type: narration
+    illustration: illustrations/friends_goodbye.svg
+    textKey: beats.goodbye_thanks.narration
+    audioKey: audio/kn-IN/goodbye_thanks.wav
+    sfx: sparkle
+    transitions:
+      next: goodbye_hearts
+
+  - id: goodbye_goodnight
+    type: narration
+    illustration: illustrations/friends_goodbye.svg
+    textKey: beats.goodbye_goodnight.narration
+    audioKey: audio/kn-IN/goodbye_goodnight.wav
+    sfx: twinkle
+    transitions:
+      next: goodbye_hearts
+
+  # The second badge is earned here, with the good words said out loud.
+  - id: goodbye_hearts
+    type: narration
+    illustration: illustrations/friends_goodbye.svg
+    textKey: beats.goodbye_hearts.narration
+    audioKey: audio/kn-IN/goodbye_hearts.wav
+    sfx: celebration
+    reward:
+      id: kind_heart_badge
+      titleKey: rewards.kind_heart_badge.title
+      descriptionKey: rewards.kind_heart_badge.description
     transitions:
       next: ending
 

@@ -1,7 +1,9 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 import hashlib
 import logging
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import threading
@@ -13,8 +15,14 @@ from scipy.io import wavfile
 from app.engine.kannada_guard import ensure_kannada_only
 from app.engine.kannada_pronunciation import prepare_kannada_for_tts
 from app.models.story import LocaleBundle, StoryDefinition
+from app.services.audio_paths import beat_audio_path
+from app.services.svara_tts import SvaraTtsEngine, SvaraUnavailable, svara_available
+from app.services.vaani_stt import VaaniUnavailable, VaaniWhisperEngine, vaani_available
 
 logger = logging.getLogger(__name__)
+
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
+_KANNADA_LETTER_RE = re.compile(r"[\u0C80-\u0CFF]")
 
 
 @dataclass(frozen=True)
@@ -24,12 +32,56 @@ class SttResult:
     language_probability: float
     duration_sec: float
     rms_energy: float
+    detected_language: str = "kn"
+    has_latin: bool = False
+    has_kannada: bool = False
+
+
+@dataclass(frozen=True)
+class VoiceProfile:
+    """Pitch treatment applied to the single-speaker Kannada TTS model."""
+
+    name: str
+    pitch_ratio: float = 1.0
+
+    @property
+    def is_neutral(self) -> bool:
+        return abs(self.pitch_ratio - 1.0) < 0.001
+
+    def pitch_filters(self, sample_rate: int) -> list[str]:
+        """ffmpeg filters that lower pitch without changing clip duration."""
+        if self.is_neutral:
+            return []
+        shifted_rate = int(round(sample_rate * self.pitch_ratio))
+        return [
+            f"asetrate={shifted_rate}",
+            f"aresample={sample_rate}",
+            f"atempo={1.0 / self.pitch_ratio:.4f}",
+        ]
+
+
+# mms measured clearer than svara on real story lines and runs ~15x faster, so it stays the
+# default; svara is available when a parent picks it.
+DEFAULT_TTS_ENGINE = "mms-tts-kan"
+# turbo and large-v3 tie on Kannada accuracy; turbo is faster, so it is the MLX default.
+DEFAULT_STT_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Vaani Kannada Whisper measured about half the errors of turbo on this project's audio.
+DEFAULT_STT_ENGINE = "vaani-whisper"
+
+VOICE_PROFILES: dict[str, VoiceProfile] = {
+    "female": VoiceProfile(name="female", pitch_ratio=1.0),
+    "male": VoiceProfile(name="male", pitch_ratio=0.86),
+}
+
+
+def get_voice_profile(voice: str) -> VoiceProfile:
+    return VOICE_PROFILES.get(voice, VOICE_PROFILES["female"])
 
 
 class LocalKannadaSpeechService:
     """
-    100% local Kannada TTS (facebook/mms-tts-kan) and Apple Silicon Metal STT (mlx-whisper)
-    with ffmpeg pitch-preserving pacing, active-speech trimming, and disk audio caching.
+    100% local Kannada speech: Svara TTS (with mms-tts-kan as fallback) and MLX Whisper
+    large-v3, plus ffmpeg pacing, active-speech trimming, and disk audio caching.
     """
 
     def __init__(self, cache_dir: Path, content_dir: Path) -> None:
@@ -40,18 +92,34 @@ class LocalKannadaSpeechService:
         self._stt_lock = threading.Lock()
         self._tts_model = None
         self._tts_tokenizer = None
+        self._svara = SvaraTtsEngine()
+        self._vaani = VaaniWhisperEngine()
+        self._vaani_warned = False
         self._stt_warmed = False
 
-    def warmup_models(self, stt_model: str = "mlx-community/whisper-large-v3-turbo") -> None:
-        """Warm up local TTS and MLX Whisper in background so first voice turn is fast."""
+    def warmup_models(
+        self,
+        stt_model: str = DEFAULT_STT_MODEL,
+        stt_engine: str = DEFAULT_STT_ENGINE,
+        stt_model_path: str | None = None,
+    ) -> None:
+        """Warm up local TTS and the configured recognizer so the first voice turn is fast."""
         try:
             self._ensure_tts_loaded()
         except Exception as exc:
             logger.warning("TTS warmup skipped: %s", exc)
+        if stt_engine == "vaani-whisper":
+            try:
+                dummy = np.zeros(16000, dtype=np.float32)
+                self._vaani.transcribe(dummy, language="kn")
+                self._stt_warmed = True
+                return
+            except Exception as exc:
+                logger.warning("Vaani warmup skipped, MLX Whisper will answer: %s", exc)
         try:
             import mlx_whisper
 
-            repo_id = stt_model if "/" in stt_model else "mlx-community/whisper-large-v3-turbo"
+            repo_id = stt_model if "/" in stt_model else DEFAULT_STT_MODEL
             with self._stt_lock:
                 if not self._stt_warmed:
                     dummy = np.zeros(4000, dtype=np.float32)
@@ -76,19 +144,56 @@ class LocalKannadaSpeechService:
         self,
         text: str,
         speed: float = 0.90,
+        voice: str = "female",
         pronunciation_overrides: dict[str, str] | None = None,
+        story_lexicon: dict[str, str] | None = None,
         output_path: Path | None = None,
+        engine: str | None = None,
     ) -> Path:
-        """Synthesize Kannada text to a local WAV file, caching by text + speed + overrides."""
+        """Synthesize Kannada text to a local WAV file, caching by text, speed, voice and engine."""
         safe_text = ensure_kannada_only(text)
-        prepared = prepare_kannada_for_tts(safe_text, pronunciation_overrides)
-        cache_key = hashlib.sha256(f"{prepared}|{speed:.2f}".encode("utf-8")).hexdigest()[:24]
+        prepared = prepare_kannada_for_tts(safe_text, pronunciation_overrides, story_lexicon)
+        profile = get_voice_profile(voice)
+        chosen_engine = (engine or DEFAULT_TTS_ENGINE).lower()
+        cache_key = hashlib.sha256(
+            f"{prepared}|{speed:.2f}|{profile.name}|{chosen_engine}".encode("utf-8")
+        ).hexdigest()[:24]
         target_path = output_path or (self.cache_dir / f"{cache_key}.wav")
 
         if target_path.exists() and target_path.stat().st_size > 1024:
             return target_path
 
         target_path.parent.mkdir(parents=True, exist_ok=True)
+
+        if chosen_engine == "svara" and svara_available():
+            try:
+                self._render_svara(prepared, voice, speed, target_path)
+                return target_path
+            except SvaraUnavailable as exc:
+                # A story turn must never fail because a large model did not load.
+                logger.warning("Svara TTS unavailable, using mms instead: %s", exc)
+
+        self._render_mms(prepared, speed, profile, target_path)
+        return target_path
+
+    def _render_svara(self, prepared: str, voice: str, speed: float, target_path: Path) -> None:
+        """Render one line with Svara; the voice is a real Kannada speaker, no pitch shifting."""
+        audio, sample_rate = self._svara.synthesize(prepared, voice)
+        peak = float(np.max(np.abs(audio))) if audio.size else 1.0
+        audio = audio / max(peak, 1e-5) * 0.88
+        pcm16 = (audio * 32767.0).astype(np.int16)
+
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_raw:
+            raw_path = Path(tmp_raw.name)
+        try:
+            wavfile.write(str(raw_path), sample_rate, pcm16)
+            # Neutral profile: Svara already has a female and a male speaker, so only speed is applied.
+            self.render_voice_clip(raw_path, target_path, VoiceProfile(name=f"svara-{voice}"), speed, sample_rate)
+        finally:
+            raw_path.unlink(missing_ok=True)
+
+    def _render_mms(self, prepared: str, speed: float, profile: VoiceProfile, target_path: Path) -> None:
+        """Small offline fallback: single-speaker VITS, male voice is the same speaker pitched down."""
         self._ensure_tts_loaded()
         import torch
 
@@ -108,57 +213,86 @@ class LocalKannadaSpeechService:
         wavfile.write(str(raw_path), sample_rate, pcm16)
 
         try:
-            if abs(speed - 1.0) >= 0.03:
-                clamped = max(0.70, min(1.30, speed))
-                subprocess.run(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-i",
-                        str(raw_path),
-                        "-filter:a",
-                        f"atempo={clamped:.2f}",
-                        "-ar",
-                        "24000",
-                        str(target_path),
-                    ],
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-            else:
-                raw_path.replace(target_path)
+            self.render_voice_clip(raw_path, target_path, profile, speed, sample_rate)
         finally:
             if raw_path.exists():
                 raw_path.unlink(missing_ok=True)
 
-        return target_path
+    def render_voice_clip(
+        self,
+        raw_path: Path,
+        target_path: Path,
+        profile: VoiceProfile,
+        speed: float,
+        sample_rate: int,
+    ) -> None:
+        """
+        Apply voice profile and speaking speed to a raw TTS clip.
+
+        ffmpeg failures degrade to the unprocessed clip so a story turn never fails
+        because of an audio filter problem.
+        """
+        filters = profile.pitch_filters(sample_rate)
+        if abs(speed - 1.0) >= 0.03:
+            clamped = max(0.70, min(1.30, speed))
+            filters.append(f"atempo={clamped:.2f}")
+
+        if not filters:
+            raw_path.replace(target_path)
+            return
+
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-i",
+                    str(raw_path),
+                    "-filter:a",
+                    ",".join(filters),
+                    "-ar",
+                    "24000",
+                    str(target_path),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+            logger.warning("Voice rendering failed for profile '%s': %s", profile.name, exc)
+            raw_path.replace(target_path)
 
     def pre_render_story_audio(
         self,
         story: StoryDefinition,
         locale: LocaleBundle,
         speed: float = 0.90,
+        voice: str = "female",
         pronunciation_overrides: dict[str, str] | None = None,
         force: bool = False,
+        engine: str | None = None,
     ) -> list[str]:
-        """Pre-render all Kannada story beat audio clips onto local disk."""
+        """Pre-render all Kannada story beat audio clips for one voice onto local disk."""
         generated: list[str] = []
         story_root = self.content_dir / "stories" / story.storyId
         for beat in story.beats:
-            if not beat.audioKey:
+            audio_rel = beat_audio_path(beat, voice)
+            if not audio_rel:
                 continue
-            out_path = story_root / beat.audioKey
+            out_path = story_root / audio_rel
             if force and out_path.exists():
                 out_path.unlink()
             text = locale.resolve_key(beat.textKey)
             self.synthesize_kannada_wav(
                 text=text,
                 speed=speed,
+                voice=voice,
                 pronunciation_overrides=pronunciation_overrides,
+                story_lexicon=locale.tts_lexicon(),
                 output_path=out_path,
+                engine=engine,
             )
-            generated.append(beat.audioKey)
+            generated.append(audio_rel)
         return generated
 
     def _trim_active_speech(self, samples: np.ndarray, sample_rate: int = 16000) -> tuple[np.ndarray, float]:
@@ -185,14 +319,8 @@ class LocalKannadaSpeechService:
         sliced = samples[start_win * win : end_win * win]
         return sliced, peak_rms
 
-    def transcribe_kannada_audio(
-        self,
-        audio_bytes: bytes,
-        filename_hint: str = "utterance.webm",
-        model_name: str = "mlx-community/whisper-large-v3-turbo",
-        initial_prompt: str | None = None,
-    ) -> SttResult:
-        """Convert browser audio bytes to 16kHz mono WAV and transcribe strictly in Kannada via MLX Whisper."""
+    def _decode_audio(self, audio_bytes: bytes, filename_hint: str) -> tuple[np.ndarray, int, float, float]:
+        """Convert browser audio to 16kHz mono and return active samples plus timing/energy."""
         suffix = Path(filename_hint).suffix or ".webm"
         with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as src_file:
             src_file.write(audio_bytes)
@@ -226,38 +354,158 @@ class LocalKannadaSpeechService:
 
             samples = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
             active_samples, peak_rms = self._trim_active_speech(samples, sr)
-
-            if duration_sec < 0.18 or peak_rms < 0.010:
-                return SttResult(
-                    transcript="",
-                    is_silence=True,
-                    language_probability=0.0,
-                    duration_sec=round(duration_sec, 2),
-                    rms_energy=round(peak_rms, 4),
-                )
-
-            import mlx_whisper
-
-            prompt = initial_prompt or "ಕನ್ನಡ ಮಕ್ಕಳ ಕಥೆ: ಹೌದು, ಇಲ್ಲ, ಒಂದು, ಎರಡು, ಮೂರು, ಕ್ಲಿಕ್, ನಕ್ಷತ್ರ, ಹೊಳೆಯುವ ದಾರಿ, ದೊಡ್ಡ ಬಂಡೆ, ಹಾರು."
-            repo_id = model_name if "/" in model_name else "mlx-community/whisper-large-v3-turbo"
-            with self._stt_lock:
-                res = mlx_whisper.transcribe(
-                    active_samples,
-                    path_or_hf_repo=repo_id,
-                    language="kn",
-                    condition_on_previous_text=False,
-                    initial_prompt=prompt,
-                )
-                self._stt_warmed = True
-
-            transcript = str(res.get("text", "")).strip()
-            return SttResult(
-                transcript=transcript,
-                is_silence=not bool(transcript),
-                language_probability=1.0,
-                duration_sec=round(duration_sec, 2),
-                rms_energy=round(peak_rms, 4),
-            )
+            return active_samples, sr, duration_sec, peak_rms
         finally:
             src_path.unlink(missing_ok=True)
             wav_path.unlink(missing_ok=True)
+
+    def _run_whisper(
+        self,
+        samples: np.ndarray,
+        model_name: str,
+        language: str | None,
+        initial_prompt: str | None,
+    ) -> tuple[str, str]:
+        import mlx_whisper
+
+        repo_id = model_name if "/" in model_name else DEFAULT_STT_MODEL
+        with self._stt_lock:
+            res = mlx_whisper.transcribe(
+                samples,
+                path_or_hf_repo=repo_id,
+                language=language,
+                condition_on_previous_text=False,
+                initial_prompt=initial_prompt,
+            )
+            self._stt_warmed = True
+        transcript = str(res.get("text", "")).strip()
+        detected = str(res.get("language") or language or "kn")
+        return transcript, detected
+
+    def _run_vaani(
+        self,
+        samples: np.ndarray,
+        language: str | None,
+        initial_prompt: str | None,
+        model_path: str | None,
+    ) -> tuple[str, str]:
+        self._vaani.model_path = model_path or self._vaani.model_path
+        try:
+            transcript, detected = self._vaani.transcribe(samples, language, initial_prompt)
+            self._stt_warmed = True
+            return transcript, detected
+        except VaaniUnavailable as exc:
+            if not self._vaani_warned:
+                logger.warning("Vaani Whisper unavailable, using MLX Whisper instead: %s", exc)
+                self._vaani_warned = True
+            raise
+
+    def _run_recognizer(
+        self,
+        samples: np.ndarray,
+        engine: str,
+        model_name: str,
+        model_path: str | None,
+        language: str | None,
+        initial_prompt: str | None,
+    ) -> tuple[str, str]:
+        """One recognition pass through the configured engine, falling back to MLX."""
+        if engine == "vaani-whisper" and vaani_available(model_path):
+            try:
+                return self._run_vaani(samples, language, initial_prompt, model_path)
+            except VaaniUnavailable:
+                pass
+        return self._run_whisper(samples, model_name, language, initial_prompt)
+
+    def _build_stt_result(
+        self,
+        transcript: str,
+        detected_language: str,
+        duration_sec: float,
+        rms_energy: float,
+        language_probability: float = 1.0,
+    ) -> SttResult:
+        return SttResult(
+            transcript=transcript,
+            is_silence=not bool(transcript),
+            language_probability=language_probability,
+            duration_sec=round(duration_sec, 2),
+            rms_energy=round(rms_energy, 4),
+            detected_language=detected_language,
+            has_latin=bool(_LATIN_LETTER_RE.search(transcript)),
+            has_kannada=bool(_KANNADA_LETTER_RE.search(transcript)),
+        )
+
+    def transcribe_kannada_audio(
+        self,
+        audio_bytes: bytes,
+        filename_hint: str = "utterance.webm",
+        model_name: str = DEFAULT_STT_MODEL,
+        initial_prompt: str | None = None,
+        language_mode: str = "auto",
+        engine: str = DEFAULT_STT_ENGINE,
+        model_path: str | None = None,
+    ) -> SttResult:
+        """Single-pass transcription of a child's answer in Kannada or English."""
+        return self.transcribe_bilingual(
+            audio_bytes=audio_bytes,
+            filename_hint=filename_hint,
+            model_name=model_name,
+            initial_prompt=initial_prompt,
+            language_mode=language_mode,
+            evaluate=None,
+            engine=engine,
+            model_path=model_path,
+        )
+
+    def transcribe_bilingual(
+        self,
+        audio_bytes: bytes,
+        filename_hint: str = "utterance.webm",
+        model_name: str = DEFAULT_STT_MODEL,
+        initial_prompt: str | None = None,
+        language_mode: str = "auto",
+        evaluate: Callable[[str], tuple[bool, float]] | None = None,
+        engine: str = DEFAULT_STT_ENGINE,
+        model_path: str | None = None,
+    ) -> SttResult:
+        """
+        Transcribe with language auto-detect, then retry once forced-Kannada and once
+        forced-English when the answer did not match, keeping the best-scoring pass.
+
+        Children answer in whichever language they think in; Whisper's forced-Kannada
+        mode turns "yellow" into Kannada script, so a miss gets a second reading.
+        """
+        active_samples, _sr, duration_sec, peak_rms = self._decode_audio(audio_bytes, filename_hint)
+
+        if duration_sec < 0.18 or peak_rms < 0.010:
+            return self._build_stt_result("", "unknown", duration_sec, peak_rms, language_probability=0.0)
+
+        primary_language = None if language_mode == "auto" else "kn"
+        transcript, detected = self._run_recognizer(
+            active_samples, engine, model_name, model_path, primary_language, initial_prompt
+        )
+        best = self._build_stt_result(transcript, detected, duration_sec, peak_rms)
+
+        if evaluate is None or not best.transcript:
+            return best
+
+        matched, confidence = evaluate(best.transcript)
+        if matched:
+            return best
+
+        best_score = confidence
+        for forced_language in ("kn", "en"):
+            candidate_text, candidate_detected = self._run_recognizer(
+                active_samples, engine, model_name, model_path, forced_language, initial_prompt
+            )
+            candidate = self._build_stt_result(candidate_text, candidate_detected, duration_sec, peak_rms)
+            if not candidate.transcript:
+                continue
+            candidate_matched, candidate_confidence = evaluate(candidate.transcript)
+            score = (1.0 if candidate_matched else 0.0) + candidate_confidence
+            if score > best_score:
+                best_score = score
+                best = candidate
+
+        return best

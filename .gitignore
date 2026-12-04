@@ -35,8 +35,10 @@ data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
-# Generated TTS cache; story audio under content/ is tracked on purpose
+# Generated TTS cache; female story audio under content/ is tracked on purpose
 data/tts_cache/
+# Male voice clips are generated locally with the pre-render CLI, not committed
+content/stories/*/audio/*/male/
 
 # ---- Local configuration ----
 .env

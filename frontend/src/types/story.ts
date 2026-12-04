@@ -60,6 +60,7 @@ export interface SessionState {
   language: string;
   status: SessionStatus;
   currentBeatId: string;
+  voiceGender?: "female" | "male";
   attempts: number;
   hintsUsed: number;
   tapProgress: number;
@@ -83,6 +84,8 @@ export interface TurnResult {
   outcome: string;
   feedbackText: string;
   feedbackAudioUrl?: string | null;
+  praiseText?: string | null;
+  praiseAudioUrl?: string | null;
   sfx?: string | null;
   session: SessionState;
   currentBeat: ResolvedBeat;
@@ -98,13 +101,16 @@ export interface KidPreferences {
   waitTimeoutSeconds: number;
   trailingSilenceMs: number;
   ttsSpeed: number;
-  ttsEngine: string;
+  ttsEngine: "svara" | "mms-tts-kan" | "browser";
+  voiceGender: "female" | "male";
   micSensitivity: number;
   calmMode: boolean;
 }
 
 export interface ParentSettings extends KidPreferences {
   sttModel: string;
+  sttEngine: "vaani-whisper" | "mlx-whisper";
+  sttModelPath: string;
   maxAttemptsPerBeat: number;
   saveTranscripts: boolean;
   retainRawAudio: boolean;

@@ -5,7 +5,9 @@
 - **Language:** 100% Kannada (`kn-IN`) for every spoken and child-facing string, in warm everyday
   spoken Kannada (ಆಡುಭಾಷೆ), written the way a parent talks at home. English and romanized Kannada
   exist only inside answer patterns, so a child answering `bird` or `hakki` is still understood.
-- **Execution:** 100% local on Apple Silicon (MacBook Pro M1, 16 GB RAM). No cloud calls.
+- **Execution:** 100% local, no cloud calls. First shipped on Apple Silicon (MacBook Pro M1,
+  16 GB RAM); the runtime profile now decides the speech stack at boot, so Windows and Linux run the
+  same code (see the README's speech runtime section).
 - **Backend:** Python 3.12–3.13 + FastAPI + Pydantic v2 + PyYAML + RapidFuzz + SQLite.
 - **Frontend:** React + TypeScript + Vite + Web Audio API (SFX, clap/stomp detection).
 - **Audio & speech:**
@@ -17,12 +19,14 @@
     female (≈212 Hz) and male (≈110 Hz) speaker and needs no pitch shifting. It costs ~30-45 s per
     line instead of ~2 s, so the CLI can still pre-render it.
   - STT: `vaani-whisper` (ARTPARK-IISc `whisper-medium-vaani-kannada`, MIT) is the default. It is
-    PyTorch on MPS, loaded from a local folder (`KATHE_VAANI_DIR`, default
-    `/Volumes/T7 1/story-sprout/models/vaani-whisper-kannada`), and falls back to MLX Whisper
-    whenever those weights are absent or fail to load.
-  - STT fallback: `mlx-whisper` (`mlx-community/whisper-large-v3-turbo`) with language auto-detect,
-    then a forced-Kannada / forced-English second pass only after a miss.
-    `mlx-community/whisper-large-v3-mlx` is interchangeable and selectable.
+    PyTorch, on whatever device torch reports, loaded from a local folder named by
+    `KATHE_VAANI_DIR` in `.env` (default `data/models/vaani-whisper-kannada`), and falls back to the
+    machine's stock Whisper whenever those weights are absent or fail to load.
+  - STT fallback: whatever the runtime profile offers first — `mlx-whisper`
+    (`mlx-community/whisper-large-v3-turbo`) on Apple Silicon, `faster-whisper` (CTranslate2)
+    elsewhere, and stock transformers Whisper as the net. Language auto-detect, then a
+    forced-Kannada / forced-English second pass only after a miss. The parent setting is named
+    `stock-whisper`, so the same choice keeps working on a laptop without MLX.
   - Clips live at `content/stories/<id>/audio/kn-IN/<voice>/`. Female clips are committed and male
     clips are generated locally and gitignored.
 

@@ -21,6 +21,7 @@ import {
   ActivityLogEntry,
   ParentSettings,
   SessionState,
+  SpeechRuntime,
   StorySummary,
   SttTestResult
 } from "../../types/story";
@@ -32,12 +33,20 @@ interface ParentDashboardProps {
 
 type ParentTab = "permissions" | "voice" | "lab" | "activity";
 
+// The backend names the model, not the runtime: "stock-whisper" is MLX on one laptop and
+// CTranslate2 on the next, and only the label has to stay stable.
+const STT_ENGINE_LABELS: Record<ParentSettings["sttEngine"], string> = {
+  "vaani-whisper": "Vaani Kannada (recommended)",
+  "stock-whisper": "Whisper large-v3 (built in)"
+};
+
 export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) {
   const [activeTab, setActiveTab] = useState<ParentTab>("permissions");
   const [settings, setSettings] = useState<ParentSettings | null>(null);
   const [allStories, setAllStories] = useState<StorySummary[]>([]);
   const [logs, setLogs] = useState<ActivityLogEntry[]>([]);
   const [progress, setProgress] = useState<SessionState[]>([]);
+  const [runtime, setRuntime] = useState<SpeechRuntime | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -71,17 +80,19 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
   } = useVoiceTurnRecorder();
 
   const loadDashboardData = async () => {
-    const [s, stories, logEntries, childProg, detail] = await Promise.all([
+    const [s, stories, logEntries, childProg, detail, speechRuntime] = await Promise.all([
       storyApi.getParentSettings(pin),
       storyApi.listStories(true),
       storyApi.getParentLogs(pin),
       storyApi.getChildProgress("local_child"),
-      storyApi.getStoryDetail(selectedStoryId)
+      storyApi.getStoryDetail(selectedStoryId),
+      storyApi.getSpeechRuntime()
     ]);
     setSettings(s);
     setAllStories(stories);
     setLogs(logEntries);
     setProgress(childProg);
+    setRuntime(speechRuntime);
     const interactive = detail.beats.filter((b) => b.type !== "narration" && b.type !== "ending");
     setStoryBeats(interactive);
     setSelectedBeatId(interactive[0]?.id ?? "");
@@ -446,14 +457,16 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
             <h3 style={{ marginTop: 0 }}>Answer Recognition</h3>
             <p style={{ margin: "0 0 0.6rem 0", color: "var(--text-muted)" }}>
               Vaani is a Kannada fine-tune that measured about half the recognition errors of stock
-              Whisper on this project's own clips. It needs the external drive holding the model;
-              without it the app falls back to Whisper on its own, so a story never gets stuck.
+              Whisper on this project's own clips. It needs its checkpoint on disk; without it the
+              app falls back to the Whisper this machine can run, so a story never gets stuck.
             </p>
+            {runtime && (
+              <p style={{ margin: "0 0 0.6rem 0", color: "var(--text-muted)" }}>
+                This machine ({runtime.profile}) hears answers with {runtime.sttBackend ?? "no recognizer"} on {runtime.device}.
+              </p>
+            )}
             <div role="radiogroup" aria-label="Answer recognition model" style={{ display: "grid", gap: "0.5rem" }}>
-              {([
-                ["vaani-whisper", "Vaani Kannada (recommended)"],
-                ["mlx-whisper", "Whisper large-v3 (built in)"]
-              ] as const).map(([engine, label]) => (
+              {(runtime?.sttEngines ?? (Object.keys(STT_ENGINE_LABELS) as Array<ParentSettings["sttEngine"]>)).map((engine) => (
                 <label
                   key={engine}
                   style={{ display: "flex", alignItems: "center", gap: "0.5rem", minHeight: "44px" }}
@@ -464,7 +477,7 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
                     checked={settings.sttEngine === engine}
                     onChange={() => setSettings({ ...settings, sttEngine: engine })}
                   />
-                  <span>{label}</span>
+                  <span>{STT_ENGINE_LABELS[engine]}</span>
                 </label>
               ))}
             </div>

@@ -1,18 +1,22 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
+import logging
 import threading
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import ConnectionHub, router
-from app.config import CONTENT_DIR, DB_PATH, REPO_ROOT
+from app.config import CONTENT_DIR, DB_PATH, REPO_ROOT, load_env_files
 from app.engine.story_engine import StoryEngine
+from app.runtime import active_profile, host
 from app.services.session_store import SqliteSessionStore
 from app.services.settings_store import SettingsStore
 from app.services.story_enablement import reconcile_known_stories
 from app.services.speech_service import LocalKannadaSpeechService
 from app.services.story_repository import StoryRepository
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(
@@ -26,6 +30,15 @@ def create_app(
 
     settings_store = SettingsStore(resolved_db)
     speech_service = LocalKannadaSpeechService(cache_dir=tts_cache_dir, content_dir=resolved_content)
+
+    profile = active_profile()
+    logger.info(
+        "Speech runtime %s on %s; content %s; env files %s",
+        profile.describe(),
+        host.describe(),
+        resolved_content,
+        [str(path) for path in load_env_files()] or "none",
+    )
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):

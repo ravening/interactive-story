@@ -3,6 +3,7 @@ import {
   KidPreferences,
   ParentSettings,
   SessionState,
+  SpeechRuntime,
   StorySummary,
   SttTestResult,
   TurnResult
@@ -33,6 +34,7 @@ export const storyApi = {
       beats: Array<{ id: string; type: string; text: string }>;
     }>(`/api/v1/stories/${storyId}`),
   getKidPreferences: () => requestJson<KidPreferences>("/api/v1/kid/preferences"),
+  getSpeechRuntime: () => requestJson<SpeechRuntime>("/api/v1/runtime/speech"),
   getChildProgress: (childId = "local_child") =>
     requestJson<SessionState[]>(`/api/v1/children/${childId}/progress`),
 

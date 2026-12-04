@@ -5,20 +5,23 @@ Measured on this project's own audio (24 narration clips, 15 answer clips):
     whisper-large-v3-turbo   narration CER 0.119   correct branch 9/15
     this model               narration CER 0.059   correct branch 12/15
 
-It is PyTorch, not MLX, so it needs its own small backend. The weights live outside the repo
-(they are 2.9 GB) and are usually on an external drive, so every failure raises `VaaniUnavailable`
-and the caller falls back to MLX Whisper rather than breaking a story turn.
+It is PyTorch, not MLX, so it runs wherever torch runs. The weights live outside the repo (2.9 GB)
+and their location is a setting, not a constant: ``KATHE_VAANI_DIR`` in ``.env``. Every failure
+raises ``VaaniUnavailable`` so the caller falls back to the platform's stock Whisper instead of
+breaking a story turn.
 """
 
 from __future__ import annotations
 
 import logging
-import os
 import threading
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+
+from app.config import settings
+from app.services.torch_whisper import TorchWhisperError, TorchWhisperRunner
 
 logger = logging.getLogger(__name__)
 
@@ -49,10 +52,8 @@ def quiet_upstream_generation_warning() -> None:
 
 SAMPLE_RATE = 16000
 
-# Override with KATHE_VAANI_DIR when the weights live somewhere else.
-DEFAULT_VAANI_DIR = Path(
-    os.environ.get("KATHE_VAANI_DIR", "/Volumes/T7 1/story-sprout/models/vaani-whisper-kannada")
-)
+# Read from .env at import; empty means "look under KATHE_MODEL_DIR".
+DEFAULT_VAANI_DIR = Path(settings.vaani_dir)
 
 REQUIRED_FILES = ("config.json",)
 
@@ -93,39 +94,16 @@ class VaaniWhisperEngine:
 
     def __init__(self, model_path: str | None = None) -> None:
         self.model_path = model_path
-        self._processor: Any | None = None
-        self._model: Any | None = None
-        self._device = "cpu"
+        self._runner = TorchWhisperRunner()
+        self._loaded_path: str | None = None
         self._lock = threading.Lock()
 
-    def _load(self) -> tuple[Any, Any, str]:
-        if self._model is not None and self._processor is not None:
-            return self._processor, self._model, self._device
-        with self._lock:
-            if self._model is not None and self._processor is not None:
-                return self._processor, self._model, self._device
-            directory = resolve_model_dir(self.model_path)
-            if not vaani_available(str(directory)):
-                raise VaaniUnavailable(f"no checkpoint at {directory}")
-            quiet_upstream_generation_warning()
-            try:
-                import torch
-                from transformers import WhisperForConditionalGeneration, WhisperProcessor
-
-                processor = WhisperProcessor.from_pretrained(str(directory))
-                model = WhisperForConditionalGeneration.from_pretrained(
-                    str(directory), torch_dtype=torch.float16
-                )
-                device = "mps" if torch.backends.mps.is_available() else "cpu"
-                self._model = model.to(device).eval()
-                self._processor = processor
-                self._device = device
-                logger.info("Vaani Whisper loaded on %s from %s", device, directory)
-            except VaaniUnavailable:
-                raise
-            except Exception as exc:  # missing torch, bad weights, out of memory
-                raise VaaniUnavailable(f"could not load {directory}: {exc}") from exc
-        return self._processor, self._model, self._device
+    def _checkpoint(self) -> str:
+        directory = resolve_model_dir(self.model_path)
+        if not vaani_available(str(directory)):
+            raise VaaniUnavailable(f"no checkpoint at {directory}")
+        quiet_upstream_generation_warning()
+        return str(directory)
 
     def transcribe(
         self,
@@ -134,35 +112,24 @@ class VaaniWhisperEngine:
         initial_prompt: str | None = None,
     ) -> tuple[str, str]:
         """Return (text, detected language) for 16 kHz mono float samples."""
-        processor, model, device = self._load()
-        import torch
-
-        features = processor(
-            samples.astype(np.float32), sampling_rate=SAMPLE_RATE, return_tensors="pt"
-        ).input_features
-        # transformers 5 takes the language directly. Two traps, both measured:
-        #   - passing forced_decoder_ids mixes with the model's generation_config and deprecates;
-        #   - passing language *and* task together makes Whisper inject suppress tokens and log the
-        #     same deprecation on every single turn. task defaults to "transcribe", so pass neither.
-        # max_new_tokens is left alone too: it fights the configured max_length.
-        generate_args: dict[str, Any] = {}
-        if language:
-            generate_args["language"] = language
-        hint = kannada_only_prompt(initial_prompt)
-        if hint:
-            # Whisper conditions on a previous-token prompt; the beat vocabulary goes here.
-            # Prompt ids must live on the same device as the features (MPS here).
-            prompt_ids = processor.get_prompt_ids(hint, return_tensors="pt")
-            generate_args["prompt_ids"] = prompt_ids.reshape(-1).to(device)
+        directory = self._checkpoint()
+        if self._loaded_path != directory:
+            with self._lock:
+                self._loaded_path = directory
+                logger.info("Vaani Whisper will load from %s", directory)
         try:
-            with torch.no_grad():
-                output = model.generate(
-                    features.to(device, dtype=torch.float16), **generate_args
-                )
-        except Exception as exc:
-            raise VaaniUnavailable(f"generation failed: {exc}") from exc
-        # Whisper's tokenizer is BPE; the cleanup step is meant for WordPiece and strips spaces.
-        text = processor.batch_decode(
-            output, skip_special_tokens=True, clean_up_tokenization_spaces=False
-        )[0].strip()
-        return text, (language or "kn")
+            return self._runner.transcribe(
+                samples,
+                directory,
+                language=language,
+                initial_prompt=kannada_only_prompt(initial_prompt),
+                local_only=True,
+            )
+        except TorchWhisperError as exc:
+            raise VaaniUnavailable(str(exc)) from exc
+
+
+def warmup_target(model_path: str | None = None) -> dict[str, Any]:
+    """What the runtime endpoint reports about this recognizer, without loading it."""
+    directory = resolve_model_dir(model_path)
+    return {"checkpoint": str(directory), "present": vaani_available(str(directory))}

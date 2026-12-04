@@ -36,13 +36,17 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
+from app.config import settings
 from app.engine.kannada_pronunciation import prepare_kannada_for_tts, pronunciation_candidates
+from app.runtime import active_profile
 from app.services.speech_service import LocalKannadaSpeechService
+from app.services.stt import resolve as resolve_stt_backend
 from app.services.story_repository import StoryRepository
 
 WORD = re.compile("[\u0C80-\u0CFF]+")
 CONSONANT = re.compile("[\u0C95-\u0CB9]")
-STT_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Empty means "this machine's backend default"; KATHE_STT_MODEL overrides it.
+STT_MODEL = settings.stt_model
 
 # Compared on consonants only: a long/short vowel slip is still the same word to a child,
 # while ಡ heard as ಟ or an extra ಮ is a different word.
@@ -183,12 +187,17 @@ def render_line(
 
 
 def transcribe(audio: np.ndarray, model: str = STT_MODEL) -> str:
-    import mlx_whisper
-
-    result = mlx_whisper.transcribe(
-        audio, path_or_hf_repo=model, language="kn", condition_on_previous_text=False
+    """Hear the clip back with whatever stock Whisper this machine runs."""
+    backend = resolve_stt_backend(active_profile().stt_backends)
+    if backend is None:
+        raise SystemExit("no stock Whisper backend is installed; see GET /api/v1/runtime/speech")
+    text, _detected = backend.transcribe(
+        audio,
+        model=backend.resolve_model(model),
+        language="kn",
+        initial_prompt=None,
     )
-    return str(result.get("text", "")).strip()
+    return text.strip()
 
 
 def check_line(

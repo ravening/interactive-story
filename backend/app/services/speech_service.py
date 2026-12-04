@@ -12,10 +12,16 @@ import wave
 import numpy as np
 from scipy.io import wavfile
 
+from app.config import settings
 from app.engine.kannada_guard import ensure_kannada_only
 from app.engine.kannada_pronunciation import prepare_kannada_for_tts
 from app.models.story import LocaleBundle, StoryDefinition
+from app.runtime import active_profile
+from app.runtime.devices import torch_placement
 from app.services.audio_paths import beat_audio_path
+from app.services.stt import SttUnavailable
+from app.services.stt import describe as describe_stt_backends
+from app.services.stt import resolve as resolve_stt_backend
 from app.services.svara_tts import SvaraTtsEngine, SvaraUnavailable, svara_available
 from app.services.vaani_stt import VaaniUnavailable, VaaniWhisperEngine, vaani_available
 
@@ -63,10 +69,26 @@ class VoiceProfile:
 # mms measured clearer than svara on real story lines and runs ~15x faster, so it stays the
 # default; svara is available when a parent picks it.
 DEFAULT_TTS_ENGINE = "mms-tts-kan"
-# turbo and large-v3 tie on Kannada accuracy; turbo is faster, so it is the MLX default.
-DEFAULT_STT_MODEL = "mlx-community/whisper-large-v3-turbo"
+# Empty means "whatever this machine's backend ships by default"; KATHE_STT_MODEL overrides it.
+DEFAULT_STT_MODEL = settings.stt_model
 # Vaani Kannada Whisper measured about half the errors of turbo on this project's audio.
 DEFAULT_STT_ENGINE = "vaani-whisper"
+
+# The parent chooses which *model* hears the child, never which runtime does it. "stock-whisper"
+# is served by mlx-whisper, faster-whisper or transformers depending on the machine, which is how
+# one settings row keeps working on a laptop that has no MLX.
+STOCK_STT_ENGINE = "stock-whisper"
+# Older databases and the previous dashboard stored the implementation name.
+LEGACY_STT_ENGINES = {"mlx-whisper": STOCK_STT_ENGINE}
+# The choices a parent is offered. Named for the model, never for the runtime that serves it.
+STT_ENGINES = (DEFAULT_STT_ENGINE, STOCK_STT_ENGINE)
+
+
+def normalize_stt_engine(engine: str | None) -> str:
+    """Map a stored or requested engine onto the current contract."""
+    name = (engine or "").strip().lower()
+    return LEGACY_STT_ENGINES.get(name, name)
+
 
 VOICE_PROFILES: dict[str, VoiceProfile] = {
     "female": VoiceProfile(name="female", pitch_ratio=1.0),
@@ -80,8 +102,12 @@ def get_voice_profile(voice: str) -> VoiceProfile:
 
 class LocalKannadaSpeechService:
     """
-    100% local Kannada speech: Svara TTS (with mms-tts-kan as fallback) and MLX Whisper
-    large-v3, plus ffmpeg pacing, active-speech trimming, and disk audio caching.
+    100% local Kannada speech, using whatever this machine can actually run.
+
+    The recognizer is chosen at boot from the active runtime profile (see ``app/runtime``), so the
+    same code path serves MLX Whisper on Apple Silicon, CTranslate2 elsewhere, and stock
+    transformers as the net. TTS is mms-tts-kan everywhere, with svara where MLX is installed.
+    Applied on top: ffmpeg pacing, active-speech trimming, and disk audio caching.
     """
 
     def __init__(self, cache_dir: Path, content_dir: Path) -> None:
@@ -96,6 +122,42 @@ class LocalKannadaSpeechService:
         self._vaani = VaaniWhisperEngine()
         self._vaani_warned = False
         self._stt_warmed = False
+        self._stock_backend = None
+
+    def _stock_whisper(self):
+        """The first backend in the active profile's order whose wheels are importable."""
+        if self._stock_backend is None:
+            profile = active_profile()
+            backend = resolve_stt_backend(profile.stt_backends)
+            if backend is None:
+                raise SttUnavailable(
+                    f"no stock Whisper backend is installed; profile '{profile.name}' wanted "
+                    f"{', '.join(profile.stt_backends) or 'nothing'}"
+                )
+            logger.info(
+                "Stock Whisper backend: %s (profile %s on %s)",
+                backend.name,
+                profile.name,
+                torch_placement().device,
+            )
+            self._stock_backend = backend
+        return self._stock_backend
+
+    def runtime_summary(self) -> dict[str, object]:
+        """What this machine resolved, for the parent dashboard and the logs."""
+        profile = active_profile()
+        backend = None
+        try:
+            backend = self._stock_whisper()
+        except SttUnavailable:
+            pass
+        return {
+            "profile": profile.name,
+            "sttBackends": describe_stt_backends(profile.stt_backends),
+            "sttBackend": backend.name if backend else None,
+            "ttsEngines": list(profile.tts_backends),
+            "device": torch_placement().describe(),
+        }
 
     def warmup_models(
         self,
@@ -108,22 +170,25 @@ class LocalKannadaSpeechService:
             self._ensure_tts_loaded()
         except Exception as exc:
             logger.warning("TTS warmup skipped: %s", exc)
-        if stt_engine == "vaani-whisper":
+        if normalize_stt_engine(stt_engine) == DEFAULT_STT_ENGINE:
             try:
                 dummy = np.zeros(16000, dtype=np.float32)
                 self._vaani.transcribe(dummy, language="kn")
                 self._stt_warmed = True
                 return
             except Exception as exc:
-                logger.warning("Vaani warmup skipped, MLX Whisper will answer: %s", exc)
+                logger.warning("Vaani warmup skipped, stock Whisper will answer: %s", exc)
         try:
-            import mlx_whisper
-
-            repo_id = stt_model if "/" in stt_model else DEFAULT_STT_MODEL
+            backend = self._stock_whisper()
+            model = backend.resolve_model(stt_model)
             with self._stt_lock:
                 if not self._stt_warmed:
-                    dummy = np.zeros(4000, dtype=np.float32)
-                    mlx_whisper.transcribe(dummy, path_or_hf_repo=repo_id, language="kn")
+                    backend.transcribe(
+                        np.zeros(4000, dtype=np.float32),
+                        model=model,
+                        language="kn",
+                        initial_prompt=None,
+                    )
                     self._stt_warmed = True
         except Exception as exc:
             logger.warning("STT warmup skipped: %s", exc)
@@ -136,8 +201,10 @@ class LocalKannadaSpeechService:
                 return
             from transformers import AutoTokenizer, VitsModel
 
-            self._tts_tokenizer = AutoTokenizer.from_pretrained("facebook/mms-tts-kan", local_files_only=True)
-            self._tts_model = VitsModel.from_pretrained("facebook/mms-tts-kan", local_files_only=True)
+            model_id = settings.mms_model_id
+            local_only = settings.offline_only
+            self._tts_tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=local_only)
+            self._tts_model = VitsModel.from_pretrained(model_id, local_files_only=local_only)
             self._tts_model.eval()
 
     def synthesize_kannada_wav(
@@ -244,7 +311,7 @@ class LocalKannadaSpeechService:
         try:
             subprocess.run(
                 [
-                    "ffmpeg",
+                    settings.ffmpeg,
                     "-y",
                     "-i",
                     str(raw_path),
@@ -330,7 +397,7 @@ class LocalKannadaSpeechService:
         try:
             subprocess.run(
                 [
-                    "ffmpeg",
+                    settings.ffmpeg,
                     "-y",
                     "-i",
                     str(src_path),
@@ -366,20 +433,17 @@ class LocalKannadaSpeechService:
         language: str | None,
         initial_prompt: str | None,
     ) -> tuple[str, str]:
-        import mlx_whisper
-
-        repo_id = model_name if "/" in model_name else DEFAULT_STT_MODEL
+        """Stock Whisper through whichever backend this machine can run."""
+        backend = self._stock_whisper()
+        model = backend.resolve_model(model_name or DEFAULT_STT_MODEL)
         with self._stt_lock:
-            res = mlx_whisper.transcribe(
+            transcript, detected = backend.transcribe(
                 samples,
-                path_or_hf_repo=repo_id,
+                model=model,
                 language=language,
-                condition_on_previous_text=False,
                 initial_prompt=initial_prompt,
             )
             self._stt_warmed = True
-        transcript = str(res.get("text", "")).strip()
-        detected = str(res.get("language") or language or "kn")
         return transcript, detected
 
     def _run_vaani(
@@ -396,7 +460,7 @@ class LocalKannadaSpeechService:
             return transcript, detected
         except VaaniUnavailable as exc:
             if not self._vaani_warned:
-                logger.warning("Vaani Whisper unavailable, using MLX Whisper instead: %s", exc)
+                logger.warning("Vaani Whisper unavailable, stock Whisper will answer: %s", exc)
                 self._vaani_warned = True
             raise
 
@@ -409,8 +473,8 @@ class LocalKannadaSpeechService:
         language: str | None,
         initial_prompt: str | None,
     ) -> tuple[str, str]:
-        """One recognition pass through the configured engine, falling back to MLX."""
-        if engine == "vaani-whisper" and vaani_available(model_path):
+        """One recognition pass through the configured engine, falling back to stock Whisper."""
+        if normalize_stt_engine(engine) == DEFAULT_STT_ENGINE and vaani_available(model_path):
             try:
                 return self._run_vaani(samples, language, initial_prompt, model_path)
             except VaaniUnavailable:

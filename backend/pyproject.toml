@@ -7,15 +7,20 @@ dependencies = [
   "fastapi>=0.115.0",
   "uvicorn[standard]>=0.32.0",
   "pydantic>=2.9.0",
+  "python-dotenv>=1.0.1",
   "pyyaml>=6.0.2",
   "rapidfuzz>=3.10.0",
   "python-multipart>=0.0.12",
   "numpy>=1.26.4,<2.3",
   "scipy>=1.13.0",
-  "mlx-whisper>=0.4.2",
+  # MLX is Apple's Metal-only framework: it has no wheel for other systems, so it is installed
+  # only where the apple-silicon runtime profile can actually use it.
+  "mlx-whisper>=0.4.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx-audio[tts]>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  # CTranslate2 Whisper: the portable stock recognizer the windows and generic profiles lead with.
+  "faster-whisper>=1.1.0; sys_platform != 'darwin' or platform_machine != 'arm64'",
   "transformers>=4.46.0",
   "torch>=2.5.0",
-  "mlx-audio[tts]>=0.6.9",
 ]
 
 [dependency-groups]

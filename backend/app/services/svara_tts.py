@@ -14,16 +14,18 @@ Everything here is lazy: the model is only loaded on first use, and every failur
 
 from __future__ import annotations
 
-import importlib.util
 import logging
 import threading
 from typing import Any
 
 import numpy as np
 
+from app.config import settings
+from app.services.availability import module_importable
+
 logger = logging.getLogger(__name__)
 
-SVARA_MODEL_ID = "mlx-community/svara-tts-v1-4bit"
+SVARA_MODEL_ID = settings.svara_model_id
 
 # Svara takes a speaker identity as "Language (Gender)".
 SVARA_VOICES: dict[str, str] = {
@@ -49,7 +51,7 @@ class SvaraUnavailable(RuntimeError):
 
 def svara_available() -> bool:
     """True when the MLX TTS stack is installed. The weights are checked on load."""
-    return importlib.util.find_spec("mlx_audio") is not None
+    return module_importable("mlx_audio")
 
 
 class SvaraTtsEngine:

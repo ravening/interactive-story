@@ -34,7 +34,7 @@ from app.models.settings import ActivityLogEntry, ParentSettings, UpdatePinReque
 from app.models.story import BeatType, LocaleBundle, StorySummary
 from app.services.session_store import SessionStore
 from app.services.settings_store import SettingsStore
-from app.services.speech_service import LocalKannadaSpeechService
+from app.services.speech_service import STT_ENGINES, LocalKannadaSpeechService
 from app.services.story_repository import StoryRepository
 
 router = APIRouter()
@@ -177,6 +177,20 @@ def _attach_turn_audio(
 @router.get("/api/v1/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "language": "kn-IN", "mode": "local"}
+
+
+@router.get("/api/v1/runtime/speech")
+def get_speech_runtime(
+    speech_service: LocalKannadaSpeechService = Depends(get_speech_service),
+) -> dict[str, object]:
+    """What this machine resolved: profile, backends in preference order, and the device.
+
+    The parent dashboard reads this instead of shipping its own platform assumptions, so a new
+    profile shows up in the UI without a frontend release.
+    """
+    summary = speech_service.runtime_summary()
+    summary["sttEngines"] = list(STT_ENGINES)
+    return summary
 
 
 @router.get("/api/v1/stories", response_model=list[StorySummary])

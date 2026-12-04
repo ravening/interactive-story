@@ -1,7 +1,10 @@
 # ಕಥೆ ಚಿಗುರು (Story Sprout) — Local Kannada Interactive Story App
 
-100% local, zero-cloud interactive storytelling app for children (ages 4–8) in **Kannada (`kn-IN`)**,
-built for Apple Silicon (MacBook Pro M1).
+100% local, zero-cloud interactive storytelling app for children (ages 4–8) in **Kannada (`kn-IN`)**.
+
+It runs on Apple Silicon, Windows and Linux. The machine is probed at boot and the speech stack is
+picked from a small per-platform profile, so the code has no `if mac` / `if windows` branches — see
+[Speech runtime](#speech-runtime-why-the-same-code-runs-everywhere).
 
 ## Key Features
 
@@ -10,10 +13,11 @@ built for Apple Silicon (MacBook Pro M1).
 - **Bilingual answers:** the child can answer in Kannada script, romanized Kannada (`hakki`) or
   English (`bird`). Every interactive beat carries all three pattern sets.
 - **Kannada-tuned recognition:** answers are read by Vaani Kannada Whisper (a Whisper-medium
-  fine-tune, MIT) by default, with stock MLX Whisper as a built-in fallback. On this project's own
+  fine-tune, MIT) by default, with stock Whisper as the built-in fallback. On this project's own
   clips it made about half the errors (0.059 vs 0.105 consonant CER) and picked the right branch
   12/15 times against 9/15. The weights are 2.9 GB and live outside the repo; set
-  `KATHE_VAANI_DIR` to move them, and unplug the drive and the app quietly falls back.
+  `KATHE_VAANI_DIR` in `.env` to point at them, and unplug the drive and the app quietly falls back
+  to the stock recognizer this machine can run.
 - **Two voices:** `facebook/mms-tts-kan` is the single speaker; the male voice is the same model
   pitched down with `ffmpeg` (`asetrate` + `aresample` + inverse `atempo`) so clip length is
   preserved. Default is **female**. Parents pick the baseline in the dashboard; a child can switch
@@ -56,9 +60,41 @@ built for Apple Silicon (MacBook Pro M1).
 New stories appear for an existing family automatically: startup reconciliation enables any story
 id the family has never seen and leaves a story the parent disabled switched off.
 
-## Run locally on Apple Silicon (MacBook Pro M1)
+## Run locally
 
-### 1. Start the Python FastAPI backend
+You need Python 3.12, [uv](https://docs.astral.sh/uv/), Node 18+, and **`ffmpeg` on your PATH**
+(microphone decoding and the male voice both shell out to it). Install ffmpeg with your platform's
+package manager: `brew install ffmpeg`, `winget install Gyan.FFmpeg` or `apt install ffmpeg`.
+
+On Windows, run `set PYTHONUTF8=1` before the backend: the validator and the tests print Kannada,
+and a legacy console code page cannot encode it.
+
+### 1. Copy the environment file
+
+```bash
+cp .env.example .env
+```
+
+`.env` is gitignored and is the only place machine-specific values belong. Every value is optional:
+`KATHE_VAANI_DIR` points at the Kannada checkpoint wherever it lives, `KATHE_CONTENT_DIR` and
+`KATHE_DB_PATH` move the stories and the database, `KATHE_STT_MODEL` forces a model, `KATHE_DEVICE`
+forces an inference device, `KATHE_FFMPEG` points at an ffmpeg that is not on PATH. A real
+environment variable always beats the file, so `KATHE_OFFLINE_ONLY=false uv run ...` still wins.
+
+`KATHE_OFFLINE_ONLY` defaults to `true`, so a fresh machine needs its weights seeded once, with the
+network allowed:
+
+```bash
+cd backend
+KATHE_OFFLINE_ONLY=false uv run python -c "from transformers import VitsModel; VitsModel.from_pretrained('facebook/mms-tts-kan')"
+KATHE_OFFLINE_ONLY=false uv run python -c "from faster_whisper import WhisperModel; WhisperModel('large-v3', device='cpu', compute_type='int8')"
+```
+
+The second line is the stock recognizer on Windows and Linux; on Apple Silicon the equivalent is
+`mlx-whisper`'s `mlx-community/whisper-large-v3-turbo`. `GET /api/v1/runtime/speech` says which
+backend this machine resolved and whether it is available.
+
+### 2. Start the Python FastAPI backend
 
 ```bash
 cd backend
@@ -66,7 +102,7 @@ uv sync --python 3.12
 uv run uvicorn app.main:app --reload --port 8080
 ```
 
-### 2. Start the React + Vite frontend
+### 3. Start the React + Vite frontend
 
 ```bash
 cd frontend
@@ -76,7 +112,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-### 3. Render story audio
+### 4. Render story audio
 
 Female clips are committed. Male clips are generated locally and gitignored, because 24 kHz WAVs
 are large:
@@ -88,7 +124,7 @@ uv run python scripts/prerender_audio.py --voice male          # local only, nev
 uv run python scripts/prerender_audio.py --story rainy_night --voice both --force
 ```
 
-### 4. Validate content and run the tests
+### 5. Validate content and run the tests
 
 ```bash
 cd backend
@@ -102,12 +138,43 @@ The validator fails on a missing pattern set, an unreachable beat, a dead end, a
 transition, a missing illustration or clip, and an out-of-range duration. It warns when a beat is
 too long or uses written-register Kannada, because that is what makes the narrator hard to follow.
 
+## Speech runtime: why the same code runs everywhere
+
+`sys.platform` and `platform.machine()` are read in exactly one place,
+`backend/app/runtime/host.py`. Every profile under `backend/app/runtime/profiles/` declares which
+hosts it claims and which backends it prefers, and the narrowest match wins:
+
+| Profile | Claims | Recognizer order |
+|---|---|---|
+| `apple-silicon` | `darwin` + `arm64` | `mlx-whisper` → `faster-whisper` → `transformers-whisper` |
+| `windows` | `win32`, `cygwin`, `msys` | `faster-whisper` → `transformers-whisper` |
+| `generic` | anything unclaimed (Linux today) | `faster-whisper` → `transformers-whisper` |
+
+The order is a preference, not a promise: each backend reports whether its wheels are importable
+and `backend/app/services/stt/resolve()` takes the first one that runs. So a machine that matches a
+profile but is missing a wheel still answers, and an Apple laptop running Python under Rosetta
+(`x86_64`, no Metal) correctly falls through to the generic profile.
+
+**Adding a platform is additive.** Support for a new system is one new file under
+`profiles/` exposing a `PROFILE` object; nothing else changes, and `tests/test_runtime_profiles.py`
+fails if a platform string appears anywhere else. A new recognizer is likewise one new file under
+`services/stt/` exposing `BACKEND`.
+
+Inference device and precision are capability probes, not platform checks
+(`backend/app/runtime/devices.py`): CUDA if torch reports it, Metal if torch reports it, CPU
+otherwise, with `KATHE_DEVICE` to override. `GET /api/v1/runtime/speech` reports what a machine
+resolved — profile, backend order with availability, device — and the parent dashboard reads it, so
+the UI never has to guess.
+
 ## Layout
 
 ```
 backend/          FastAPI app, engine, TTS/STT services, scripts, tests
+  app/runtime/    host probe, per-platform profiles, device selection
+  app/services/stt/  pluggable recognizers (mlx, faster-whisper, transformers)
 frontend/         React + Vite kid player and parent dashboard
 content/stories/  one folder per story: story.yaml, kn-IN.yaml, illustrations/, audio/
 docs/             authoring guide and plans
 data/             local SQLite, settings and TTS cache (gitignored)
+.env.example      every machine-specific value, with defaults
 ```

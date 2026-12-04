@@ -109,13 +109,28 @@ export interface KidPreferences {
 
 export interface ParentSettings extends KidPreferences {
   sttModel: string;
-  sttEngine: "vaani-whisper" | "mlx-whisper";
+  sttEngine: "vaani-whisper" | "stock-whisper";
   sttModelPath: string;
   maxAttemptsPerBeat: number;
   saveTranscripts: boolean;
   retainRawAudio: boolean;
   enabledStories: string[];
   pronunciationOverrides: Record<string, string>;
+}
+
+export interface SpeechBackendInfo {
+  name: string;
+  available: boolean;
+  detail: string;
+}
+
+export interface SpeechRuntime {
+  profile: string;
+  sttBackends: SpeechBackendInfo[];
+  sttBackend: string | null;
+  ttsEngines: string[];
+  device: string;
+  sttEngines: Array<"vaani-whisper" | "stock-whisper">;
 }
 
 export interface ActivityLogEntry {

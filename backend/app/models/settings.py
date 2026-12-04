@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
+from datetime import datetime, timezone
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ParentSettings(BaseModel):
@@ -14,13 +15,14 @@ class ParentSettings(BaseModel):
     ttsEngine: Literal["mms-tts-kan", "svara", "browser"] = "mms-tts-kan"
     voiceGender: Literal["female", "male"] = "female"
     ttsSpeed: float = Field(default=0.90, ge=0.70, le=1.20)
-    # Stock Whisper models, used when the Vaani checkpoint is not on disk.
-    sttModel: str = "mlx-community/whisper-large-v3-turbo"
+    # Empty means "whatever this machine's stock Whisper backend ships by default"; set
+    # KATHE_STT_MODEL, or a value here, to force one.
+    sttModel: str = ""
     # vaani-whisper is a Kannada fine-tune: on this project's clips it measured 0.059 consonant
-    # CER against turbo's 0.105, and picked the right branch 12/15 times against 9/15.
-    # mlx-whisper is the built-in fallback, so an unplugged drive never breaks a turn.
-    sttEngine: Literal["vaani-whisper", "mlx-whisper"] = "vaani-whisper"
-    # Empty means KATHE_VAANI_DIR, or /Volumes/T7 1/story-sprout/models/vaani-whisper-kannada.
+    # CER against stock Whisper's 0.105, and picked the right branch 12/15 times against 9/15.
+    # stock-whisper is whatever this machine can run, so the name never implies a runtime.
+    sttEngine: Literal["vaani-whisper", "stock-whisper"] = "vaani-whisper"
+    # Empty means the KATHE_VAANI_DIR value from .env.
     sttModelPath: str = ""
     sttLanguageMode: Literal["auto", "kn"] = "auto"
     micSensitivity: float = Field(default=0.18, ge=0.05, le=0.60)
@@ -37,6 +39,12 @@ class ParentSettings(BaseModel):
             "ಸೂಪರ್": "ತುಂಬಾ ಚೆನ್ನಾಗಿ",
         }
     )
+
+    @field_validator("sttEngine", mode="before")
+    @classmethod
+    def _accept_legacy_engine_name(cls, value: str) -> str:
+        """Databases written before the rename stored the runtime, not the model."""
+        return "stock-whisper" if value == "mlx-whisper" else value
 
 
 class VerifyPinRequest(BaseModel):

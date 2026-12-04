@@ -76,6 +76,11 @@ export const storyApi = {
       method: "POST",
       body: JSON.stringify({ targetId, value: value ?? null })
     }),
+  setSessionVoice: (sessionId: string, voice: "female" | "male") =>
+    requestJson<TurnResult>(`/api/v1/sessions/${sessionId}/voice`, {
+      method: "POST",
+      body: JSON.stringify({ voice })
+    }),
   requestHint: (sessionId: string) =>
     requestJson<TurnResult>(`/api/v1/sessions/${sessionId}/hint`, { method: "POST" }),
   pause: (sessionId: string) =>
@@ -128,10 +133,15 @@ export const storyApi = {
         headers: { "X-Parent-Pin": pin }
       }
     ),
-  synthesizeTts: (text: string, speed?: number) =>
+  synthesizeTts: (text: string, speed?: number, voice?: "female" | "male") =>
     requestJson<{ audioUrl: string; preparedText: string }>("/api/v1/speech/tts", {
       method: "POST",
-      body: JSON.stringify({ text, speed })
+      body: JSON.stringify({ text, speed, voice })
+    }),
+  pronunciationCandidates: (word: string) =>
+    requestJson<{ word: string; candidates: string[] }>("/api/v1/speech/pronunciation-candidates", {
+      method: "POST",
+      body: JSON.stringify({ word })
     }),
   testStt: async (audioBlob: Blob, storyId?: string, beatId?: string): Promise<SttTestResult> => {
     const ext = audioBlob.type.includes("mp4") ? "mp4" : audioBlob.type.includes("ogg") ? "ogg" : "webm";

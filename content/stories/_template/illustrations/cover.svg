@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="A small village at sunset with a child standing under a tree">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE1AE"/>
+      <stop offset="52%" stop-color="#FFC183"/>
+      <stop offset="100%" stop-color="#F9A17A"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ACD8B"/>
+      <stop offset="100%" stop-color="#5E9E62"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#sky)"/>
+
+  <!-- Sun, breathing slowly so the scene feels alive -->
+  <circle cx="646" cy="126" r="52" fill="#FFF3BE"/>
+  <circle cx="646" cy="126" r="52" fill="none" stroke="#FFE9A0" stroke-width="10" opacity="0.55">
+    <animate attributeName="opacity" values="0.2;0.7;0.2" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Distant birds -->
+  <g fill="none" stroke="#8A5A44" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M120 118 q10 -10 20 0 q10 -10 20 0">
+      <animate attributeName="opacity" values="0.35;0.85;0.35" dur="4.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M210 84 q8 -8 16 0 q8 -8 16 0">
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="5.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Hills behind the village -->
+  <path d="M0 300 q120 -90 250 -34 q120 52 250 -18 q110 -60 300 22 v80 H0 Z" fill="#C9A0A0" opacity="0.55"/>
+  <path d="M0 330 q140 -70 280 -22 q130 44 260 -12 q120 -52 260 20 v94 H0 Z" fill="#B98F96" opacity="0.5"/>
+
+  <!-- Ground -->
+  <path d="M0 352 q200 -40 400 -12 q200 28 400 -6 V480 H0 Z" fill="url(#ground)"/>
+
+  <!-- Huts -->
+  <g>
+    <rect x="126" y="300" width="96" height="66" rx="6" fill="#F3DFC1"/>
+    <path d="M112 302 L174 254 L236 302 Z" fill="#C96F4A"/>
+    <rect x="160" y="326" width="28" height="40" rx="4" fill="#8B5E3C"/>
+    <rect x="110" y="300" width="128" height="6" rx="3" fill="#E2C39E"/>
+  </g>
+  <g>
+    <rect x="252" y="318" width="76" height="52" rx="6" fill="#EFD6B4"/>
+    <path d="M240 320 L290 280 L340 320 Z" fill="#B7613F"/>
+    <rect x="278" y="338" width="22" height="32" rx="3" fill="#8B5E3C"/>
+  </g>
+
+  <!-- Tree the child stands under -->
+  <g>
+    <rect x="596" y="286" width="18" height="86" rx="8" fill="#8A5A3B"/>
+    <circle cx="605" cy="252" r="54" fill="#4F8F55"/>
+    <circle cx="562" cy="276" r="40" fill="#5CA262"/>
+    <circle cx="650" cy="278" r="38" fill="#468049"/>
+    <circle cx="605" cy="252" r="54" fill="#6FBF74" opacity="0.35">
+      <animate attributeName="opacity" values="0.15;0.45;0.15" dur="5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Child waving -->
+  <g transform="translate(452 378) scale(1.2) translate(-452 -378)">
+    <circle cx="452" cy="316" r="23" fill="#F2C199"/>
+    <path d="M430 306 q22 -22 44 0 q-22 -10 -44 0" fill="#43302B"/>
+    <circle cx="444" cy="320" r="3" fill="#43302B"/>
+    <circle cx="460" cy="320" r="3" fill="#43302B"/>
+    <path d="M444 330 q8 7 16 0" fill="none" stroke="#43302B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M452 339 q-24 6 -24 45 h48 q0 -39 -24 -45 Z" fill="#E8574B"/>
+    <rect x="422" y="350" width="10" height="26" rx="5" fill="#F2C199"/>
+    <g>
+      <rect x="474" y="338" width="11" height="22" rx="5" fill="#E8574B"/>
+      <circle cx="480" cy="334" r="9" fill="#F2C199"/>
+      <animateTransform attributeName="transform" type="rotate" values="2 476 354;26 476 354;2 476 354" dur="3.2s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Stepping stones to the huts -->
+  <g fill="#E7D6BE" opacity="0.85">
+    <ellipse cx="360" cy="424" rx="26" ry="11"/>
+    <ellipse cx="296" cy="440" rx="22" ry="9"/>
+    <ellipse cx="238" cy="454" rx="19" ry="8"/>
+  </g>
+</svg>

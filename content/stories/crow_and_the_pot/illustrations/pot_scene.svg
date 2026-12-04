@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಮರದ ಕೆಳಗೆ ಎತ್ತರದ ಮಡಕೆ, ಅದರ ಬಾಯಿಯಲ್ಲಿ ನೋಡುತ್ತಿರುವ ಕಾಗಿ">
+  <defs>
+    <linearGradient id="potWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D08356"/>
+      <stop offset="100%" stop-color="#B4613F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="#FBE0AC"/>
+  <circle cx="700" cy="70" r="42" fill="#FFC964" opacity="0.85"/>
+
+  <!-- Ground -->
+  <path d="M0 344 Q220 320 460 342 T800 340 L800 480 L0 480 Z" fill="#E4C182"/>
+  <path d="M0 420 Q260 398 520 418 T800 412 L800 480 L0 480 Z" fill="#D8B173"/>
+
+  <!-- Tree -->
+  <path d="M96 380 Q92 250 110 120 L184 120 Q200 258 196 380 Z" fill="#8A5A3B"/>
+  <path d="M120 180 Q126 300 122 380 L136 380 Q140 280 134 180 Z" fill="#7A4E32" opacity="0.7"/>
+  <path d="M158 246 Q206 228 244 234" stroke="#8A5A3B" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <ellipse cx="258" cy="228" rx="26" ry="12" fill="#4E8C5A"/>
+  <ellipse cx="272" cy="244" rx="18" ry="9" fill="#3F7A4C"/>
+  <circle cx="150" cy="96" r="104" fill="#3F7A4C"/>
+  <circle cx="250" cy="118" r="74" fill="#356B43"/>
+  <circle cx="62" cy="132" r="62" fill="#356B43"/>
+  <circle cx="192" cy="62" r="52" fill="#4E8C5A"/>
+  <ellipse cx="330" cy="392" rx="268" ry="42" fill="#C9A46A" opacity="0.55"/>
+
+  <!-- Tall water pot -->
+  <path d="M452 214 Q418 300 452 388 Q472 404 520 404 Q568 404 588 388 Q622 300 588 214 Z" fill="url(#potWarm)"/>
+  <path d="M462 240 Q520 258 578 240" stroke="#A85C3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M456 320 Q520 338 584 320" stroke="#A85C3B" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#E9B48C" opacity="0.85">
+    <circle cx="492" cy="282" r="6"/>
+    <circle cx="520" cy="286" r="6"/>
+    <circle cx="548" cy="282" r="6"/>
+    <circle cx="506" cy="360" r="6"/>
+    <circle cx="534" cy="360" r="6"/>
+  </g>
+  <!-- rim and dark inside -->
+  <ellipse cx="520" cy="212" rx="74" ry="17" fill="#D98C63"/>
+  <ellipse cx="520" cy="214" rx="60" ry="12" fill="#4E2E21"/>
+  <ellipse cx="520" cy="216" rx="52" ry="9" fill="#3A2118"/>
+
+  <!-- Shallow water far below, glinting -->
+  <ellipse cx="520" cy="356" rx="30" ry="7" fill="#4FA3C7"/>
+  <ellipse cx="520" cy="354" rx="20" ry="4" fill="#8FD8EC">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="3.2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Crow perched on the rim, peering in -->
+  <g transform="translate(452,158)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="3.6s" repeatCount="indefinite"/>
+      <path d="M6 24 L6 48 M24 24 L24 48" stroke="#3B3B3B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-28 4 L-68 18 L-58 2 L-66 -10 Z" fill="#262C36"/>
+      <ellipse cx="0" cy="4" rx="36" ry="25" fill="#2E3542"/>
+      <ellipse cx="-8" cy="8" rx="21" ry="14" fill="#3A4352"/>
+      <circle cx="26" cy="-12" r="20" fill="#333B49"/>
+      <path d="M42 -4 L58 18 L36 10 Z" fill="#5A6472"/>
+      <circle cx="32" cy="-18" r="5" fill="#F8FAFC"/>
+      <circle cx="34" cy="-18" r="2.6" fill="#111827"/>
+    </g>
+  </g>
+
+  <!-- Falling leaf -->
+  <g>
+    <path d="M286 120 Q300 108 316 118 Q302 130 286 120 Z" fill="#6E9E5E"/>
+    <animateTransform attributeName="transform" type="translate" values="0,0;14,86;26,180" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" dur="9s" repeatCount="indefinite"/>
+  </g>
+</svg>

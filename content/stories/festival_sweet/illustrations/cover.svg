@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಹಬ್ಬದ ಬೆಳಗು, ಮನೆಯ ಮುಂದೆ ಅಣ್ಣ ಮತ್ತು ತಂಗಿ">
+  <defs>
+    <linearGradient id="morningSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD9A3"/>
+      <stop offset="55%" stop-color="#FFEACB"/>
+      <stop offset="100%" stop-color="#FFF7E8"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE59A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFC76B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0CDA2"/>
+      <stop offset="100%" stop-color="#E2B489"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#morningSky)"/>
+
+  <!-- sun -->
+  <g>
+    <circle cx="108" cy="88" r="76" fill="url(#sunGlow)">
+      <animate attributeName="r" values="68;84;68" dur="4.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="108" cy="88" r="32" fill="#FFC65C"/>
+  </g>
+
+  <!-- birds drifting -->
+  <g fill="none" stroke="#B98A72" stroke-width="3" stroke-linecap="round">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;16,-6;0,0" dur="6s" repeatCount="indefinite"/>
+      <path d="M232 118 Q242 108 252 118"/>
+      <path d="M252 118 Q262 108 272 118"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-12,-4;0,0" dur="7s" repeatCount="indefinite"/>
+      <path d="M288 152 Q296 144 304 152"/>
+      <path d="M304 152 Q312 144 320 152"/>
+    </g>
+  </g>
+
+  <!-- courtyard -->
+  <path d="M0 372 Q400 344 800 376 L800 480 L0 480 Z" fill="#E8CBA3"/>
+  <path d="M0 424 Q400 402 800 428 L800 480 L0 480 Z" fill="#DCB98C"/>
+
+  <!-- house -->
+  <rect x="336" y="176" width="424" height="214" rx="10" fill="url(#wallShade)"/>
+  <rect x="336" y="372" width="424" height="18" fill="#C79A74"/>
+  <path d="M314 182 L548 86 L782 182 Z" fill="#A9513C"/>
+  <path d="M314 182 L548 86 L782 182 L782 194 L548 100 L314 194 Z" fill="#8E4231"/>
+  <rect x="548" y="70" width="16" height="26" rx="6" fill="#7A4A2F"/>
+
+  <!-- window with warm kitchen light -->
+  <rect x="382" y="246" width="96" height="86" rx="8" fill="#7A4A2F"/>
+  <rect x="392" y="256" width="76" height="66" rx="5" fill="#FFE2A8">
+    <animate attributeName="opacity" values="0.85;1;0.85" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="414" cy="306" r="11" fill="#D79A5E"/>
+  <path d="M398 322 Q414 296 430 322 Z" fill="#D79A5E"/>
+  <line x1="430" y1="256" x2="430" y2="322" stroke="#7A4A2F" stroke-width="5"/>
+  <line x1="392" y1="288" x2="468" y2="288" stroke="#7A4A2F" stroke-width="5"/>
+
+  <!-- two little festival lamps by the doorstep -->
+  <g transform="translate(528,398)">
+    <ellipse cx="0" cy="14" rx="30" ry="7" fill="#D3AE83" opacity="0.6"/>
+    <path d="M-26 6 Q-22 -2 0 -3 Q22 -2 26 6 Q0 16 -26 6 Z" fill="#C9855A"/>
+    <path d="M-26 6 Q0 16 26 6 Q0 10 -26 6 Z" fill="#B8734B"/>
+    <path d="M0 -3 Q6 -14 0 -24 Q-6 -14 0 -3 Z" fill="#F2A63B">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 -4 Q3 -11 0 -16 Q-3 -11 0 -4 Z" fill="#FFE08A"/>
+  </g>
+  <g transform="translate(676,398)">
+    <ellipse cx="0" cy="14" rx="30" ry="7" fill="#D3AE83" opacity="0.6"/>
+    <path d="M-26 6 Q-22 -2 0 -3 Q22 -2 26 6 Q0 16 -26 6 Z" fill="#C9855A"/>
+    <path d="M-26 6 Q0 16 26 6 Q0 10 -26 6 Z" fill="#B8734B"/>
+    <path d="M0 -3 Q6 -14 0 -24 Q-6 -14 0 -3 Z" fill="#F2A63B">
+      <animate attributeName="opacity" values="1;0.7;1" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 -4 Q3 -11 0 -16 Q-3 -11 0 -4 Z" fill="#FFE08A"/>
+  </g>
+
+  <!-- door -->
+  <path d="M556 390 L556 292 Q600 252 644 292 L644 390 Z" fill="#7A4A2F"/>
+  <path d="M566 386 L566 296 Q600 262 634 296 L634 386 Z" fill="#9C6340"/>
+  <circle cx="620" cy="336" r="6" fill="#F2C97D"/>
+
+  <!-- marigold garland, gently swaying -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-1.1 600 206;1.1 600 206;-1.1 600 206" dur="5.4s" repeatCount="indefinite"/>
+    <path d="M336 200 Q490 232 600 206 Q700 226 760 202" stroke="#8E6B3E" stroke-width="3" fill="none"/>
+    <circle cx="372" cy="206" r="9" fill="#F2A63B"/>
+    <circle cx="410" cy="212" r="9" fill="#FFD166"/>
+    <circle cx="448" cy="216" r="9" fill="#F2A63B"/>
+    <circle cx="486" cy="217" r="9" fill="#FFD166"/>
+    <circle cx="524" cy="214" r="9" fill="#F2A63B"/>
+    <circle cx="562" cy="210" r="9" fill="#FFD166"/>
+    <circle cx="600" cy="206" r="9" fill="#F2A63B"/>
+    <circle cx="638" cy="206" r="9" fill="#FFD166"/>
+    <circle cx="676" cy="210" r="9" fill="#F2A63B"/>
+    <circle cx="714" cy="215" r="9" fill="#FFD166"/>
+    <circle cx="752" cy="206" r="9" fill="#F2A63B"/>
+  </g>
+
+  <!-- rangoli on the doorstep -->
+  <g transform="translate(508,436)">
+    <circle cx="0" cy="0" r="10" fill="#C1553B"/>
+    <circle cx="0" cy="-22" r="7" fill="#E7A0A8"/>
+    <circle cx="15" cy="-15" r="7" fill="#F2C97D"/>
+    <circle cx="22" cy="0" r="7" fill="#E7A0A8"/>
+    <circle cx="15" cy="15" r="7" fill="#F2C97D"/>
+    <circle cx="0" cy="22" r="7" fill="#E7A0A8"/>
+    <circle cx="-15" cy="15" r="7" fill="#F2C97D"/>
+    <circle cx="-22" cy="0" r="7" fill="#E7A0A8"/>
+    <circle cx="-15" cy="-15" r="7" fill="#F2C97D"/>
+  </g>
+
+  <!-- elder brother -->
+  <g transform="translate(180,326)">
+    <ellipse cx="0" cy="82" rx="34" ry="8" fill="#D3AE83" opacity="0.7"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="3.8s" repeatCount="indefinite"/>
+      <rect x="-19" y="42" width="15" height="36" rx="7" fill="#4B6C8A"/>
+      <rect x="4" y="42" width="15" height="36" rx="7" fill="#4B6C8A"/>
+      <ellipse cx="-11" cy="80" rx="10" ry="5" fill="#7A4A2F"/>
+      <ellipse cx="12" cy="80" rx="10" ry="5" fill="#7A4A2F"/>
+      <path d="M-26 44 L-24 -30 Q-23 -48 -6 -50 L6 -50 Q23 -48 24 -30 L26 44 Z" fill="#F7E7C6"/>
+      <path d="M-26 30 Q0 38 26 30 L26 44 Q0 50 -26 44 Z" fill="#EBD9B4"/>
+      <path d="M-14 -48 Q0 -32 14 -48" stroke="#C1553B" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-24 -32 Q-38 -12 -35 16" stroke="#F7E7C6" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M24 -32 Q38 -12 35 16" stroke="#F7E7C6" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="-35" cy="21" r="8" fill="#E9B98C"/>
+      <circle cx="35" cy="21" r="8" fill="#E9B98C"/>
+      <circle cx="0" cy="-64" r="23" fill="#E9B98C"/>
+      <path d="M-23 -68 Q-20 -92 0 -92 Q20 -92 23 -68 Q10 -78 0 -76 Q-10 -78 -23 -68 Z" fill="#33302E"/>
+      <circle cx="-8" cy="-64" r="2.8" fill="#33302E"/>
+      <circle cx="8" cy="-64" r="2.8" fill="#33302E"/>
+      <path d="M-7 -54 Q0 -47 7 -54" stroke="#8A5A3B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-14" cy="-52" r="3.6" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="14" cy="-52" r="3.6" fill="#EFAEB6" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- little sister -->
+  <g transform="translate(268,334)">
+    <ellipse cx="0" cy="76" rx="30" ry="7" fill="#D3AE83" opacity="0.7"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-3;0,0;0,-3" dur="3.1s" repeatCount="indefinite"/>
+      <rect x="-14" y="46" width="11" height="28" rx="5" fill="#E9B98C"/>
+      <rect x="3" y="46" width="11" height="28" rx="5" fill="#E9B98C"/>
+      <ellipse cx="-8" cy="74" rx="9" ry="4.5" fill="#8A5A3B"/>
+      <ellipse cx="9" cy="74" rx="9" ry="4.5" fill="#8A5A3B"/>
+      <path d="M-22 -32 Q0 -44 22 -32 L34 48 Q0 60 -34 48 Z" fill="#EE9BA4"/>
+      <path d="M-34 40 Q0 52 34 40 L34 48 Q0 60 -34 48 Z" fill="#E58A94"/>
+      <circle cx="-22" cy="-46" r="9" fill="#33302E"/>
+      <circle cx="22" cy="-46" r="9" fill="#33302E"/>
+      <path d="M-22 -34 Q-34 -16 -32 10" stroke="#EE9BA4" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M22 -34 Q34 -16 32 10" stroke="#EE9BA4" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="-32" cy="15" r="7" fill="#E9B98C"/>
+      <circle cx="32" cy="15" r="7" fill="#E9B98C"/>
+      <circle cx="0" cy="-56" r="21" fill="#E9B98C"/>
+      <path d="M-21 -60 Q-18 -82 0 -82 Q18 -82 21 -60 Q9 -68 0 -66 Q-9 -68 -21 -60 Z" fill="#33302E"/>
+      <circle cx="-7" cy="-56" r="2.6" fill="#33302E"/>
+      <circle cx="8" cy="-56" r="2.6" fill="#33302E"/>
+      <path d="M-6 -47 Q0 -41 6 -47" stroke="#8A5A3B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="-13" cy="-46" r="3.2" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="13" cy="-46" r="3.2" fill="#EFAEB6" opacity="0.7"/>
+      <circle cx="18" cy="-66" r="5.5" fill="#F2A63B"/>
+    </g>
+  </g>
+</svg>

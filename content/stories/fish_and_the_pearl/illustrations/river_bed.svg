@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಹಸಿರು ಕಲ್ಲುಗಳ ನಡುವೆ ಈಜುವ ಮೀನಾ">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6EC6E2"/>
+      <stop offset="60%" stop-color="#3B96B8"/>
+      <stop offset="100%" stop-color="#22607C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#deep)"/>
+  <!-- Light beams -->
+  <g fill="#E9FBFF" opacity="0.25">
+    <polygon points="80,0 150,0 250,480 150,480"/>
+    <polygon points="430,0 490,0 560,480 480,480"/>
+  </g>
+  <!-- River bed -->
+  <path d="M0 380 Q160 352 320 380 T640 374 T800 386 L800 480 L0 480 Z" fill="#E5D3A2"/>
+  <path d="M0 436 Q200 414 420 438 T800 430 L800 480 L0 480 Z" fill="#D3BF86"/>
+  <!-- Green stones of many sizes -->
+  <ellipse cx="118" cy="386" rx="70" ry="30" fill="#3B7A57"/>
+  <ellipse cx="118" cy="380" rx="54" ry="19" fill="#58A277"/>
+  <ellipse cx="300" cy="404" rx="50" ry="22" fill="#4E9E6E"/>
+  <ellipse cx="300" cy="399" rx="36" ry="13" fill="#6FBE8C"/>
+  <ellipse cx="520" cy="392" rx="84" ry="34" fill="#3B7A57"/>
+  <ellipse cx="520" cy="386" rx="66" ry="23" fill="#579F76"/>
+  <ellipse cx="700" cy="410" rx="62" ry="26" fill="#4E9E6E"/>
+  <ellipse cx="700" cy="405" rx="46" ry="16" fill="#71C08D"/>
+  <!-- Pebbles -->
+  <circle cx="228" cy="424" r="11" fill="#C9B382"/>
+  <circle cx="392" cy="432" r="9" fill="#C9B382"/>
+  <circle cx="618" cy="440" r="13" fill="#C9B382"/>
+  <!-- Swaying plants -->
+  <g fill="#2E7A58">
+    <animateTransform attributeName="transform" type="rotate" values="-3 632 480;3 632 480;-3 632 480" dur="5.5s" repeatCount="indefinite"/>
+    <path d="M632 480 Q616 404 632 330 Q648 404 632 480 Z"/>
+    <path d="M662 480 Q650 418 664 360 Q678 418 662 480 Z"/>
+  </g>
+  <g fill="#3E9068">
+    <animateTransform attributeName="transform" type="rotate" values="3 52 480;-3 52 480;3 52 480" dur="6.4s" repeatCount="indefinite"/>
+    <path d="M52 480 Q38 418 52 356 Q66 418 52 480 Z"/>
+  </g>
+  <!-- Meena swimming towards the stones -->
+  <g transform="translate(250,246)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-14,0;14,-6;-14,0" dur="6s" repeatCount="indefinite"/>
+      <path d="M-44 0 L-86 -22 L-80 0 L-86 22 Z" fill="#E06A2B"/>
+      <path d="M-2 -28 L12 -50 L26 -25 Z" fill="#E06A2B"/>
+      <ellipse cx="4" cy="0" rx="52" ry="32" fill="#F2833A"/>
+      <ellipse cx="10" cy="10" rx="33" ry="17" fill="#FFD9B0"/>
+      <circle cx="28" cy="-7" r="7" fill="#22303A"/>
+      <circle cx="30" cy="-9" r="2.4" fill="#FFFFFF"/>
+      <path d="M24 1 Q30 7 38 1" stroke="#C24E1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Surface ripples -->
+  <g stroke="#F0FCFF" stroke-width="2" fill="none" opacity="0.5">
+    <ellipse cx="220" cy="42" rx="90" ry="12">
+      <animate attributeName="rx" values="80;108;80" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="560" cy="58" rx="70" ry="10">
+      <animate attributeName="rx" values="62;88;62" dur="6.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0.15;0.5" dur="6.2s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+</svg>

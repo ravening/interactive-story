@@ -15,6 +15,7 @@ dependencies = [
   "mlx-whisper>=0.4.2",
   "transformers>=4.46.0",
   "torch>=2.5.0",
+  "mlx-audio[tts]>=0.6.9",
 ]
 
 [dependency-groups]

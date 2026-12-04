@@ -1,0 +1,312 @@
+language: kn-IN
+title: "ಮೀನು ಮತ್ತು ಮುತ್ತು"
+subtitle: "ಪುಟ್ಟ ಮೀನು ಮೀನಾ ಮತ್ತು ಹೊಳೆಯುವ ಮುತ್ತಿನ ಸಿಹಿ ಕಥೆ"
+theme: "ಕುತೂಹಲ ಮತ್ತು ಪ್ರಾಮಾಣಿಕತೆ"
+
+characters:
+  fish: "ಮೀನು ಮೀನಾ"
+  turtle: "ಆಮೆ ತಾತ"
+
+# The single-speaker TTS model reads these forms more clearly. The written text keeps
+# the real spelling; only the spoken clip uses the simple form. A parent can override
+# any entry from the dashboard and hear the difference.
+#   ಮೀನಾ -> ಮೀನ   drop the long final vowel sign, the name still sounds as ಮೀನಾ
+#   ತಾತ  -> ತಾತಾ  lengthen the last vowel so the model does not swallow it
+pronunciation:
+  tts:
+    "ಮೀನಾ": "ಮೀನ"
+    "ತಾತ": "ತಾತಾ"
+    "ಆಮೆ ತಾತ": "ಆಮೆ ತಾತಾ"
+
+rewards:
+  honest_fish_badge:
+    title: "ನಿಜ ಹೇಳುವ ಮೀನು"
+    description: "ನೀನು ಮೀನಾಗೆ ಸಹಾಯ ಮಾಡಿದಿ. ಮುತ್ತು ತನ್ನ ಮನೆ ಸೇರಿತು!"
+
+feedback:
+  retry:
+    - "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳೋಣ್ವಾ?"
+    - "ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ಮೆಲ್ಲನೆ ಹೇಳು."
+  success:
+    - "ಭಲೇ! ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"
+    - "ಸೂಪರ್! ನೀನು ಒಳ್ಳೆಯ ಗೆಳೆಯ!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+    - "ಚೆನ್ನಾಗಿದೆ! {answer} ಅಂತ ಹೇಳಿದ್ದು ಸರಿ!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಮತ್ತೆ ಹೇಳಿದಿ, ಭಲೇ! {answer} ಸರಿ!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳುತ್ತಾರೆ!"
+  safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮನನ್ನೋ ಅಪ್ಪನನ್ನೋ ಕರೆಯೋಣ."
+
+beats:
+  intro:
+    narration: "ಒಂದು ಸುಂದರ ಹೊಳೆ ಇತ್ತು. ನೀರು ತಿಳಿಯಾಗಿತ್ತು. ಅಲ್ಲಿ ಪುಟ್ಟ ಮೀನು ಮೀನಾ ಇದ್ದಳು."
+
+  greet_shines:
+    narration: "ಬೆಳಗ್ಗೆ ಬಿಸಿಲು ನೀರಿನೊಳಗೆ ಬಂತು. ಮೀನಾ ಹಸಿರು ಕಲ್ಲುಗಳ ನಡುವೆ ಈಜಿದಳು. ಎಲ್ಲರಿಗೂ ನಗುತ್ತಾ ಹೋದಳು."
+
+  see_shine:
+    narration: "ಅಯ್ಯೋ! ಒಂದು ಕಲ್ಲಿನ ಕೆಳಗೆ ಏನೋ ಹೊಳೆಯುತ್ತೆ. ಸಣ್ಣ ಬೆಳಕು, ಮಿನುಗು ಮಿನುಗು!"
+
+  swim_closer:
+    narration: "ಮೀನಾ ಮೆಲ್ಲನೆ ಈಜಿದಳು. ಕಲ್ಲಿನ ಹತ್ತಿರ ಹೋದಳು. ಕಣ್ಣು ಅರಳಿಸಿ ನೋಡಿದಳು."
+
+  ask_what_found:
+    prompt: "ಮೀನಾ ಏನನ್ನು ನೋಡಿದಳು? ಹೇಳು ಪುಟ್ಟಾ!"
+    hint: "'ಮುತ್ತು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      pearl: "ಮುತ್ತು"
+    acceptedPatterns:
+      - "ಮುತ್ತು"
+      - "ಪುಟ್ಟ ಮುತ್ತು"
+      - "ಬಿಳಿ ಮುತ್ತು"
+      - "ಹೊಳೆಯುವ ಮುತ್ತು"
+    englishPatterns:
+      - "pearl"
+      - "a pearl"
+      - "the pearl"
+      - "white pearl"
+    romanizedPatterns:
+      - "muttu"
+      - "putta muttu"
+      - "bili muttu"
+      - "holeyuva muttu"
+
+  found_pearl:
+    narration: "ಹೌದು! ಅದು ಒಂದು ಪುಟ್ಟ ಮುತ್ತು. ಬಿಳಿ ಬಣ್ಣ, ಮೆತ್ತನೆ. ಮೀನಾ ಅದನ್ನು ಹಿಡಿದಳು. ಅದು ಬೆಚ್ಚಗೆ."
+
+  pearl_warm:
+    narration: "ಮೀನಾ ಮುತ್ತನ್ನು ನೋಡಿದಳು. 'ಇದು ಯಾರದ್ದು?' ಅಂತ ಯೋಚಿಸಿದಳು. ಒಳಗೆ ಒಂದು ಸಣ್ಣ ಪ್ರಶ್ನೆ."
+
+  count_stones:
+    prompt: "ಮುತ್ತಿನ ಸುತ್ತ ಮೂರು ಹೊಳೆಯುವ ಕಲ್ಲುಗಳಿವೆ. ಜೊತೆಗೆ ಎಣಿಸೋಣ. ಎಷ್ಟು ಕಲ್ಲು?"
+    hint: "ಒಂದು... ಎರಡು... ಮೂರು! 'ಮೂರು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      two: "ಎರಡು"
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+    acceptedPatterns:
+      - "ಮೂರು"
+      - "ಮೂರು ಕಲ್ಲು"
+      - "ಮೂರು ಕಲ್ಲುಗಳು"
+      - "ಮೂರು ಸಲ"
+    englishPatterns:
+      - "three"
+      - "three stones"
+      - "three rocks"
+    romanizedPatterns:
+      - "mooru"
+      - "muru"
+      - "mooru kallu"
+      - "mooru kalla"
+
+  three_stones:
+    narration: "ಸರಿ! ಮೂರು ಹೊಳೆಯುವ ಕಲ್ಲು. ಮುತ್ತು ಅವುಗಳ ನಡುವೆ ಇತ್ತು. ಇದು ಯಾರದ್ದು?"
+
+  ask_whom:
+    prompt: "ಈಗ ಏನು ಮಾಡೋಣ? ಮುತ್ತನ್ನು ನನ್ನ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳೋಣ? ಅಥವಾ ಯಾರದ್ದು ಅಂತ ಕೇಳೋಣ?"
+    hint: "'ನನ್ನ ಬಳಿ' ಅಥವಾ 'ಯಾರದ್ದು ಅಂತ ಕೇಳೋಣ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    options:
+      keep_near: "ನನ್ನ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳೋಣ"
+      ask_owner: "ಯಾರದ್ದು ಅಂತ ಕೇಳೋಣ"
+    acceptedPatterns:
+      keep_near:
+        - "ನನ್ನ ಬಳಿ"
+        - "ನನ್ನ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳೋಣ"
+        - "ಇಟ್ಟುಕೊಳ್ಳೋಣ"
+        - "ನನ್ನದು"
+      ask_owner:
+        - "ಯಾರದ್ದು"
+        - "ಯಾರದ್ದು ಅಂತ ಕೇಳೋಣ"
+        - "ಕೇಳೋಣ"
+        - "ಕೇಳು"
+    englishPatterns:
+      keep_near:
+        - "keep it"
+        - "keep"
+        - "mine"
+        - "my nest"
+      ask_owner:
+        - "ask"
+        - "ask whose it is"
+        - "whose"
+        - "ask someone"
+    romanizedPatterns:
+      keep_near:
+        - "nanna bali"
+        - "nanna bali ittukollona"
+        - "ittukollona"
+        - "nannadu"
+      ask_owner:
+        - "yaaraddu"
+        - "yaaraddu anta kelona"
+        - "kelona"
+        - "kelu"
+
+  keep_near:
+    narration: "ಮೀನಾ ಮುತ್ತನ್ನು ತನ್ನ ಗೂಡಿಗೆ ಒಯ್ಯಲು ಮನಸ್ಸು ಮಾಡಿದಳು. ಆದರೆ ಒಳಗಿನಿಂದ ಒಂದು ಮಾತು ಬಂತು. 'ಇದು ನನ್ನದಲ್ಲ.'"
+
+  ask_owner:
+    narration: "ಮೀನಾ ತಲೆ ಆಡಿಸಿದಳು. 'ಯಾರದ್ದು ಅಂತ ಕೇಳೋಣ' ಅಂತ ಅಂದುಕೊಂಡಳು. ಆಮೆ ತಾತ ಇದ್ದ ಕಡೆ ಈಜಿದಳು."
+
+  turtle_comes:
+    narration: "ಆಮೆ ತಾತ ಮೆಲ್ಲನೆ ಬಂದರು. ಅವರಿಗೆ ತುಂಬಾ ವಯಸ್ಸು. ಆದರೆ ಮಾತು ತುಂಬಾ ಜಾಣ."
+
+  turtle_hello:
+    narration: "'ನಮಸ್ಕಾರ ಮೀನಾ! ಏನು ತಂದಿದ್ದೀಯಾ?' ಅಂತ ತಾತ ಕೇಳಿದರು. ಮೀನಾ ಮುತ್ತನ್ನು ತೋರಿಸಿದಳು."
+
+  turtle_where:
+    prompt: "ತಾತ ಕೇಳಿದರು — 'ಮುತ್ತು ಎಲ್ಲಿ ಸಿಕ್ಕಿತು?' ಮೀನಾ ಏನು ಹೇಳಬೇಕು? ನೀನು ಹೇಳು!"
+    hint: "'ಬಂಡೆಯ ಕೆಳಗೆ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      under_rock: "ಬಂಡೆಯ ಕೆಳಗೆ"
+    acceptedPatterns:
+      - "ಬಂಡೆಯ ಕೆಳಗೆ"
+      - "ಕಲ್ಲಿನ ಕೆಳಗೆ"
+      - "ಬಂಡೆಯ ಹತ್ತಿರ"
+      - "ಕೆಳಗೆ"
+    englishPatterns:
+      - "under the rock"
+      - "under a rock"
+      - "below the rock"
+      - "rock"
+    romanizedPatterns:
+      - "bandeya kelage"
+      - "kallina kelage"
+      - "bande"
+      - "kelage"
+
+  turtle_nods:
+    narration: "'ಓಹೋ, ಬಂಡೆಯ ಕೆಳಗೆ!' ತಾತ ತಲೆ ಆಡಿಸಿದರು. 'ಹಾಗಾದರೆ ಅದು ಯಾರದ್ದು ಅಂತ ಹುಡುಕೋಣ. ಬಾ!'"
+
+  turtle_help:
+    narration: "ತಾತ ಮೆಲ್ಲನೆ ಹೇಳಿದರು. 'ಬಂಡೆಯ ಕೆಳಗೆ ಸಿಕ್ಕಿತು, ಅಲ್ಲವಾ?' ಮೀನಾ ತಲೆ ಆಡಿಸಿದಳು."
+
+  pearl_sound:
+    prompt: "ಮುತ್ತನ್ನು ಮೆಲ್ಲನೆ ತಟ್ಟಿದರೆ ಸಣ್ಣ ಶಬ್ದ ಬರುತ್ತೆ. 'ಟಿಂಗ್' ಅಂತ ಹೇಳು, ಅಥವಾ ಒಂದು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "'ಟಿಂಗ್' ಅಂತ ಹೇಳು, ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು ಪುಟ್ಟಾ!"
+    choices:
+      ring_tink: "ಟಿಂಗ್!"
+      clap_action: "ಚಪ್ಪಾಳೆ!"
+    acceptedPatterns:
+      - "ಟಿಂಗ್"
+      - "ಟಿಂಗ್ ಟಿಂಗ್"
+      - "ಟಕ್"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "ting"
+      - "ting ting"
+      - "clap"
+      - "tap"
+    romanizedPatterns:
+      - "ting"
+      - "ting ting"
+      - "tak"
+      - "chappale"
+
+  sound_sparkle:
+    narration: "ಟಿಂಗ್! ಮುತ್ತು ಇನ್ನೂ ಜೋರಾಗಿ ಹೊಳೆಯಿತು. ಆಮೆ ತಾತ ನಕ್ಕರು. 'ಹೋ, ಇದು ನಿಜವಾದ ಮುತ್ತು!'"
+
+  sound_help:
+    narration: "ಮೀನಾ ಮೆಲ್ಲನೆ ಮುತ್ತನ್ನು ತಟ್ಟಿದಳು — ಟಿಂಗ್! ಮುತ್ತು ಹೊಳೆಯಿತು. ತಾತ ನಕ್ಕರು."
+
+  swim_search:
+    prompt: "ನಾವು ಹೊಳೆಯಲ್ಲಿ ಹುಡುಕೋಣ! ಮೀನಾ ತರಹ ಮೂರು ಸಲ ಈಜು. ಮೂರು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "ಮೂರು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು ಪುಟ್ಟಾ!"
+    acceptedPatterns:
+      - "ಈಜು"
+      - "ಈಜು ಈಜು"
+      - "ಮೂರು ಸಲ"
+      - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "swim"
+      - "swim swim"
+      - "tap"
+      - "clap"
+    romanizedPatterns:
+      - "eeju"
+      - "eeju eeju"
+      - "mooru sala"
+      - "chappale"
+
+  old_rock:
+    narration: "ಮೀನಾ ಮತ್ತು ತಾತ ದೊಡ್ಡ ಕಲ್ಲಿನ ಹಿಂದೆ ಹೋದರು. ಅಲ್ಲಿ ಹಳೆಯ ಚಿಪ್ಪು ಇತ್ತು. ಸುತ್ತ ನೀರು ಮೆಲ್ಲನೆ ಅಲೆದಾಡಿತು."
+
+  count_bubbles:
+    prompt: "ನೋಡು! ಚಿಪ್ಪಿನಿಂದ ನಾಲ್ಕು ಗುಳ್ಳೆಗಳು ಮೇಲೆ ಬರುತ್ತಿವೆ. ಜೊತೆಗೆ ಎಣಿಸೋಣ. ಎಷ್ಟು ಗುಳ್ಳೆ?"
+    hint: "ಒಂದು... ಎರಡು... ಮೂರು... ನಾಲ್ಕು! 'ನಾಲ್ಕು' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    choices:
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
+      five: "ಐದು"
+    acceptedPatterns:
+      - "ನಾಲ್ಕು"
+      - "ನಾಲ್ಕು ಗುಳ್ಳೆ"
+      - "ನಾಲ್ಕು ಗುಳ್ಳೆಗಳು"
+    englishPatterns:
+      - "four"
+      - "four bubbles"
+      - "four bubble"
+    romanizedPatterns:
+      - "naalku"
+      - "nalku"
+      - "naalku gulle"
+
+  find_shell:
+    narration: "ಸರಿ! ನಾಲ್ಕು ಗುಳ್ಳೆ. ಚಿಪ್ಪಿನ ಒಳಗೆ ಸಣ್ಣ ಜಾಗ ಇದೆ. ಅದೇ ಮುತ್ತಿನ ಮನೆ!"
+
+  shell_ask:
+    prompt: "ಈ ಚಿಪ್ಪೇ ಮುತ್ತಿನ ಮನೆ. ಈಗ ಏನು ಮಾಡೋಣ — ಇಟ್ಟುಕೊಳ್ಳೋಣ ಅಥವಾ ಚಿಪ್ಪಿಗೆ ಕೊಡೋಣ?"
+    hint: "'ಇಟ್ಟುಕೊಳ್ಳೋಣ' ಅಥವಾ 'ಕೊಡೋಣ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    options:
+      keep_pearl: "ನನ್ನ ಬಳಿ ಇಟ್ಟುಕೊಳ್ಳೋಣ"
+      give_back: "ಚಿಪ್ಪಿಗೆ ಕೊಡೋಣ"
+    acceptedPatterns:
+      keep_pearl:
+        - "ಇಟ್ಟುಕೊಳ್ಳೋಣ"
+        - "ನನ್ನ ಬಳಿ"
+        - "ನನ್ನದು"
+      give_back:
+        - "ಕೊಡೋಣ"
+        - "ಕೊಡು"
+        - "ಚಿಪ್ಪಿಗೆ ಕೊಡೋಣ"
+    englishPatterns:
+      keep_pearl:
+        - "keep"
+        - "keep it"
+        - "mine"
+      give_back:
+        - "give"
+        - "give it back"
+        - "return"
+    romanizedPatterns:
+      keep_pearl:
+        - "ittukollona"
+        - "nanna bali"
+        - "nannadu"
+      give_back:
+        - "kodona"
+        - "kodu"
+        - "chippige kodona"
+
+  keep_pearl:
+    narration: "ಮೀನಾ ಮುತ್ತನ್ನು ಗೂಡಿಗೆ ಒಯ್ದಳು. ಆದರೆ ಮನಸ್ಸು ಸಣ್ಣಗಾಯಿತು. 'ಇದು ನನ್ನದಲ್ಲ. ಚಿಪ್ಪಿಗೆ ಕೊಡೋಣ.'"
+
+  give_back:
+    narration: "ಮೀನಾ ಮುತ್ತನ್ನು ಮೆಲ್ಲನೆ ಚಿಪ್ಪಿನ ಒಳಗೆ ಇಟ್ಟಳು. 'ತಾತಾ, ಇದು ನಿಮ್ಮ ಮನೆಯ ಮುತ್ತು.'"
+
+  shell_thanks:
+    narration: "ಚಿಪ್ಪು ಮೆಲ್ಲನೆ ನಕ್ಕಿತು. 'ಧನ್ಯವಾದ ಮೀನಾ! ನೀನು ತುಂಬಾ ಒಳ್ಳೆಯ ಮಗು.'"
+
+  river_glitters:
+    narration: "ಇಡೀ ಹೊಳೆ ಹೊಳೆಯಿತು. ನೀರು ಮಿನುಗಿತು. ಮೀನಾ ಖುಷಿಯಿಂದ ಈಜಿದಳು."
+
+  turtle_proud:
+    narration: "'ಭಲೇ ಮೀನಾ!' ತಾತ ಚಪ್ಪಾಳೆ ತಟ್ಟಿದರು. ಸುತ್ತ ಇದ್ದ ಎಲ್ಲರೂ ನಕ್ಕರು."
+
+  ending:
+    narration: "ಕಥೆ ಮುಗಿಯಿತು! ಮೀನಾ ಈಗ ನಿಜವಾದ ಮುತ್ತಿನ ಗೆಳತಿ. ನೀನೂ ನಿಜ ಹೇಳು, ಖುಷಿಯಾಗಿರು!"

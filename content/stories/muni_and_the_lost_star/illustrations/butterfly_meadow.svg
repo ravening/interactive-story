@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಹೂವಿನ ಹುಲ್ಲಿನಲ್ಲಿ ಹಾರಾಡುವ ಬಣ್ಣದ ಚಿಟ್ಟೆಗಳು">
+  <rect width="800" height="480" fill="#21324E"/>
+  <path d="M0 320 Q400 288 800 325 L800 480 L0 480 Z" fill="#3D6750"/>
+  <!-- Soft moon glow over the meadow -->
+  <circle cx="690" cy="78" r="34" fill="#FEF08A" opacity="0.85"/>
+  <circle cx="704" cy="72" r="29" fill="#21324E"/>
+  <!-- Grass tufts -->
+  <path d="M60 345 Q66 320 74 345" stroke="#518061" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M320 340 Q326 316 334 340" stroke="#518061" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M620 350 Q626 326 634 350" stroke="#518061" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Flowers swaying gently -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-4 150 355;4 150 355;-4 150 355" dur="3.6s" repeatCount="indefinite"/>
+    <rect x="147" y="352" width="6" height="46" rx="3" fill="#518061"/>
+    <circle cx="150" cy="348" r="14" fill="#F9A8D4"/>
+    <circle cx="150" cy="348" r="5" fill="#FDE047"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="4 420 365;-4 420 365;4 420 365" dur="3.2s" repeatCount="indefinite"/>
+    <rect x="417" y="362" width="6" height="44" rx="3" fill="#518061"/>
+    <circle cx="420" cy="358" r="13" fill="#C4B5FD"/>
+    <circle cx="420" cy="358" r="4.5" fill="#FDE047"/>
+  </g>
+  <!-- Butterflies, wings beating slowly -->
+  <g transform="translate(300,205)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;16,-18;0,0" dur="4.4s" repeatCount="indefinite"/>
+      <ellipse cx="-13" cy="-8" rx="15" ry="9" transform="rotate(-25 -13 -8)" fill="#F472B6">
+        <animate attributeName="ry" values="9;4;9" dur="0.6s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="13" cy="-8" rx="15" ry="9" transform="rotate(25 13 -8)" fill="#F472B6">
+        <animate attributeName="ry" values="9;4;9" dur="0.6s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="-11" cy="8" rx="11" ry="7" transform="rotate(-15 -11 8)" fill="#FB7185"/>
+      <ellipse cx="11" cy="8" rx="11" ry="7" transform="rotate(15 11 8)" fill="#FB7185"/>
+      <rect x="-2.5" y="-12" width="5" height="26" rx="2.5" fill="#1E293B"/>
+    </g>
+  </g>
+  <g transform="translate(560,240)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-14,-10;0,0" dur="3.7s" repeatCount="indefinite"/>
+      <ellipse cx="-12" cy="-7" rx="14" ry="8.5" transform="rotate(-25 -12 -7)" fill="#FDE047">
+        <animate attributeName="ry" values="8.5;3.5;8.5" dur="0.55s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="12" cy="-7" rx="14" ry="8.5" transform="rotate(25 12 -7)" fill="#FDE047">
+        <animate attributeName="ry" values="8.5;3.5;8.5" dur="0.55s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="4" rx="8" ry="12" fill="#1E293B"/>
+    </g>
+  </g>
+  <g transform="translate(112,150)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;10,14;0,0" dur="4.1s" repeatCount="indefinite"/>
+      <ellipse cx="-10" cy="-6" rx="12" ry="7" transform="rotate(-25 -10 -6)" fill="#7DD3FC">
+        <animate attributeName="ry" values="7;3;7" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="10" cy="-6" rx="12" ry="7" transform="rotate(25 10 -6)" fill="#7DD3FC">
+        <animate attributeName="ry" values="7;3;7" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="3" rx="7" ry="11" fill="#1E293B"/>
+    </g>
+  </g>
+  <!-- Muni laughing with a butterfly on the trunk -->
+  <g transform="translate(150,245)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3s" repeatCount="indefinite"/>
+      <ellipse cx="88" cy="115" rx="68" ry="50" fill="#8EA6C2"/>
+      <ellipse cx="32" cy="80" rx="32" ry="42" fill="#7892B0"/>
+      <circle cx="88" cy="70" r="42" fill="#9BB3CE"/>
+      <path d="M124 70 Q162 60 158 38 Q154 30 144 35 Q145 52 122 58 Z" fill="#9BB3CE"/>
+      <rect x="46" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <rect x="104" y="138" width="24" height="42" rx="11" fill="#7D96B3"/>
+      <circle cx="102" cy="60" r="5" fill="#1E293B"/>
+      <circle cx="72" cy="60" r="5" fill="#1E293B"/>
+      <path d="M78 84 Q88 94 100 84" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

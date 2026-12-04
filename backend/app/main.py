@@ -10,6 +10,7 @@ from app.config import CONTENT_DIR, DB_PATH, REPO_ROOT
 from app.engine.story_engine import StoryEngine
 from app.services.session_store import SqliteSessionStore
 from app.services.settings_store import SettingsStore
+from app.services.story_enablement import reconcile_known_stories
 from app.services.speech_service import LocalKannadaSpeechService
 from app.services.story_repository import StoryRepository
 
@@ -29,10 +30,10 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         if warmup:
-            stt_model = settings_store.get_settings().sttModel
+            settings = settings_store.get_settings()
             threading.Thread(
                 target=speech_service.warmup_models,
-                args=(stt_model,),
+                args=(settings.sttModel, settings.sttEngine, settings.sttModelPath or None),
                 daemon=True,
             ).start()
         yield
@@ -46,7 +47,10 @@ def create_app(
         allow_headers=["*"],
     )
 
-    app.state.story_repo = StoryRepository(resolved_content)
+    story_repo = StoryRepository(resolved_content)
+    reconcile_known_stories(settings_store, [summary.storyId for summary in story_repo.list_summaries()])
+
+    app.state.story_repo = story_repo
     app.state.session_store = SqliteSessionStore(resolved_db)
     app.state.settings_store = settings_store
     app.state.speech_service = speech_service

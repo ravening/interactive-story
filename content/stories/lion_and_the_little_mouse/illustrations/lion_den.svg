@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಸಿಂಹ ಮತ್ತು ಪುಟ್ಟ ಇಲಿ ಚಿಣ್ಣಿ ಮುಖಾಮುಖಿ">
+  <defs>
+    <linearGradient id="denLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DEF0C8"/>
+      <stop offset="60%" stop-color="#B9DCA6"/>
+      <stop offset="100%" stop-color="#8FC184"/>
+    </linearGradient>
+    <linearGradient id="denFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#83B97A"/>
+      <stop offset="100%" stop-color="#5B9460"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#denLight)"/>
+
+  <!-- Canopy over the den -->
+  <path d="M0 0 H800 V58 Q640 96 420 72 Q210 50 0 84 Z" fill="#4E8A5A"/>
+  <g fill="#4E8A5A">
+    <circle cx="90" cy="52" r="66"/>
+    <circle cx="210" cy="30" r="58"/>
+    <circle cx="330" cy="46" r="52"/>
+    <circle cx="690" cy="40" r="70"/>
+    <circle cx="560" cy="26" r="52"/>
+  </g>
+  <g fill="#3F744C" opacity="0.85">
+    <circle cx="150" cy="80" r="46"/>
+    <circle cx="640" cy="86" r="50"/>
+    <circle cx="760" cy="92" r="42"/>
+  </g>
+
+  <!-- Sunlight falling into the clearing -->
+  <path d="M96 0 L250 0 L360 400 L188 400 Z" fill="#FFF6CE" opacity="0.26">
+    <animate attributeName="opacity" values="0.16;0.32;0.16" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M520 0 L590 0 L620 340 L540 340 Z" fill="#FFF6CE" opacity="0.18">
+    <animate attributeName="opacity" values="0.26;0.10;0.26" dur="7s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Hanging vines -->
+  <g stroke="#4E8A5A" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M262 0 q-8 40 6 76">
+      <animate attributeName="d" values="M262 0 q-8 40 6 76;M262 0 q6 42 -4 76;M262 0 q-8 40 6 76" dur="5.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M470 0 q10 30 -2 62"/>
+    <path d="M742 0 q-10 34 2 68"/>
+  </g>
+  <g fill="#6FB377">
+    <ellipse cx="266" cy="48" rx="14" ry="7" transform="rotate(-24 266 48)"/>
+    <ellipse cx="272" cy="70" rx="12" ry="6" transform="rotate(18 272 70)"/>
+    <ellipse cx="472" cy="40" rx="12" ry="6" transform="rotate(20 472 40)"/>
+  </g>
+
+  <!-- Ground and rocks -->
+  <path d="M0 356 Q300 326 560 352 T800 344 L800 480 L0 480 Z" fill="url(#denFloor)"/>
+  <ellipse cx="120" cy="372" rx="86" ry="34" fill="#A9B9A0"/>
+  <ellipse cx="96" cy="358" rx="52" ry="26" fill="#BCCBB2"/>
+  <ellipse cx="700" cy="394" rx="76" ry="28" fill="#7FA878" opacity="0.85"/>
+
+  <!-- Lion sitting kindly, paw held out -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="4s" repeatCount="indefinite"/>
+    <path d="M700 372 Q760 356 766 318" stroke="#D99539" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="770" cy="310" r="15" fill="#C97A2C"/>
+    <path d="M470 352 Q404 366 376 392" stroke="#E9A94A" stroke-width="40" fill="none" stroke-linecap="round"/>
+    <ellipse cx="562" cy="336" rx="150" ry="100" fill="#E9A94A"/>
+    <ellipse cx="548" cy="356" rx="92" ry="72" fill="#F3C98A"/>
+    <ellipse cx="372" cy="400" rx="56" ry="24" fill="#E9A94A"/>
+    <path d="M352 388 v14 M372 386 v16 M392 390 v13" stroke="#C9822F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="505" cy="196" r="114" fill="#C97A2C"/>
+    <circle cx="505" cy="196" r="97" fill="#D98C36"/>
+    <circle cx="440" cy="130" r="23" fill="#E9A94A"/>
+    <circle cx="440" cy="130" r="13" fill="#F3C08B"/>
+    <circle cx="570" cy="130" r="23" fill="#E9A94A"/>
+    <circle cx="570" cy="130" r="13" fill="#F3C08B"/>
+    <circle cx="505" cy="196" r="72" fill="#F0B255"/>
+    <ellipse cx="505" cy="228" rx="43" ry="31" fill="#FBE6C6"/>
+    <path d="M491 208 Q505 200 519 208 Q505 222 491 208 Z" fill="#8C4A32"/>
+    <circle cx="478" cy="184" r="7" fill="#3B2A1F"/>
+    <circle cx="480" cy="181" r="2.4" fill="#FFFFFF"/>
+    <circle cx="532" cy="184" r="7" fill="#3B2A1F"/>
+    <circle cx="534" cy="181" r="2.4" fill="#FFFFFF"/>
+    <path d="M496 236 q9 11 18 0" stroke="#A9714F" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M548 214 l24 -8 M550 224 l26 0 M548 234 l24 8" stroke="#D9B277" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M462 214 l-24 -8 M460 224 l-26 0 M462 234 l-24 8" stroke="#D9B277" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Mouse standing tall, looking up at the lion -->
+  <g transform="translate(292,348)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="2.6s" repeatCount="indefinite"/>
+      <path d="M-22 18 Q-54 28 -56 2" stroke="#B98E72" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-12" cy="54" rx="12" ry="7" fill="#A87D64"/>
+      <ellipse cx="12" cy="54" rx="12" ry="7" fill="#A87D64"/>
+      <ellipse cx="0" cy="22" rx="26" ry="33" fill="#B98E72"/>
+      <ellipse cx="6" cy="24" rx="15" ry="23" fill="#E8C9AE"/>
+      <path d="M16 -8 Q40 -12 50 -22" stroke="#B98E72" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M6 -4 Q22 -4 32 -14" stroke="#C99C80" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="-14" cy="-58" r="14" fill="#B98E72"/>
+      <circle cx="-14" cy="-58" r="8" fill="#E7A9A2"/>
+      <circle cx="14" cy="-58" r="14" fill="#B98E72"/>
+      <circle cx="14" cy="-58" r="8" fill="#E7A9A2"/>
+      <circle cx="0" cy="-40" r="21" fill="#C99C80"/>
+      <ellipse cx="13" cy="-33" rx="13" ry="9" fill="#E8C9AE"/>
+      <circle cx="7" cy="-46" r="3.2" fill="#3B2A1F"/>
+      <circle cx="23" cy="-37" r="3" fill="#6E4B3F"/>
+      <path d="M23 -34 l12 -3 M23 -30 l12 2" stroke="#8A6552" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6 -30 q6 5 11 1" stroke="#A9714F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g stroke="#4C8552" stroke-width="5" stroke-linecap="round">
+    <path d="M170 448 q4 -18 14 -25 M198 452 q0 -16 9 -22"/>
+    <path d="M636 450 q4 -18 14 -25 M664 454 q0 -16 9 -22"/>
+  </g>
+  <g fill="#FFF1C0">
+    <circle cx="232" cy="430" r="7"/>
+    <circle cx="232" cy="430" r="2.8" fill="#F2B84B"/>
+    <circle cx="596" cy="436" r="7"/>
+    <circle cx="596" cy="436" r="2.8" fill="#F2B84B"/>
+  </g>
+
+  <!-- Fireflies -->
+  <circle cx="646" cy="270" r="4" fill="#FFF3B0">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="692" cy="238" r="3.4" fill="#FFF3B0">
+    <animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="214" cy="300" r="3.6" fill="#FFF3B0">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="4.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

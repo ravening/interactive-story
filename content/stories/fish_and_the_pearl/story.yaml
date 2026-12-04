@@ -1,0 +1,396 @@
+storyId: fish_and_the_pearl
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 6
+estimatedDurationMinutes: 8
+characters:
+  - id: fish
+    nameKey: characters.fish
+  - id: turtle
+    nameKey: characters.turtle
+startBeatId: intro
+
+# A gentle river story: find a pearl, count what is around it, go looking for the one
+# it belongs to, and hand it back. Both choices converge, so no path is a dead end.
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: sparkle
+    transitions:
+      next: greet_shines
+
+  - id: greet_shines
+    type: narration
+    illustration: illustrations/river_bed.svg
+    textKey: beats.greet_shines.narration
+    audioKey: audio/kn-IN/greet_shines.wav
+    sfx: twinkle
+    transitions:
+      next: see_shine
+
+  - id: see_shine
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.see_shine.narration
+    audioKey: audio/kn-IN/see_shine.wav
+    sfx: twinkle
+    transitions:
+      next: swim_closer
+
+  - id: swim_closer
+    type: narration
+    illustration: illustrations/river_bed.svg
+    textKey: beats.swim_closer.narration
+    audioKey: audio/kn-IN/swim_closer.wav
+    sfx: twinkle
+    transitions:
+      next: ask_what_found
+
+  - id: ask_what_found
+    type: speech_question
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.ask_what_found.prompt
+    hintKey: beats.ask_what_found.hint
+    audioKey: audio/kn-IN/ask_what_found.wav
+    sfx: twinkle
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: pearl
+          labelKey: beats.ask_what_found.choices.pearl
+    transitions:
+      onSuccess: found_pearl
+      onMaxAttempts: found_pearl
+
+  - id: found_pearl
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.found_pearl.narration
+    audioKey: audio/kn-IN/found_pearl.wav
+    sfx: sparkle
+    transitions:
+      next: pearl_warm
+
+  - id: pearl_warm
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.pearl_warm.narration
+    audioKey: audio/kn-IN/pearl_warm.wav
+    sfx: twinkle
+    transitions:
+      next: count_stones
+
+  - id: count_stones
+    type: counting
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.count_stones.prompt
+    hintKey: beats.count_stones.hint
+    audioKey: audio/kn-IN/count_stones.wav
+    interaction:
+      mode: speech
+      expectedNumber: 3
+      maxAttempts: 3
+      quickChoices:
+        - id: count_two
+          labelKey: beats.count_stones.choices.two
+          value: "ಎರಡು"
+        - id: count_three
+          labelKey: beats.count_stones.choices.three
+          value: "ಮೂರು"
+        - id: count_four
+          labelKey: beats.count_stones.choices.four
+          value: "ನಾಲ್ಕು"
+    transitions:
+      onSuccess: three_stones
+      onMaxAttempts: three_stones
+
+  - id: three_stones
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.three_stones.narration
+    audioKey: audio/kn-IN/three_stones.wav
+    sfx: twinkle
+    transitions:
+      next: ask_whom
+
+  - id: ask_whom
+    type: choice
+    illustration: illustrations/river_bed.svg
+    textKey: beats.ask_whom.prompt
+    hintKey: beats.ask_whom.hint
+    audioKey: audio/kn-IN/ask_whom.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: keep_near
+          labelKey: beats.ask_whom.options.keep_near
+          illustration: illustrations/river_bed.svg
+          setVariable:
+            plan: keep_near
+        - id: ask_owner
+          labelKey: beats.ask_whom.options.ask_owner
+          illustration: illustrations/turtle_wise.svg
+          setVariable:
+            plan: ask_owner
+    transitions:
+      branches:
+        keep_near: keep_near
+        ask_owner: ask_owner
+      onMaxAttempts: keep_near
+
+  - id: keep_near
+    type: narration
+    illustration: illustrations/river_bed.svg
+    textKey: beats.keep_near.narration
+    audioKey: audio/kn-IN/keep_near.wav
+    sfx: twinkle
+    transitions:
+      next: turtle_comes
+
+  - id: ask_owner
+    type: narration
+    illustration: illustrations/river_bed.svg
+    textKey: beats.ask_owner.narration
+    audioKey: audio/kn-IN/ask_owner.wav
+    sfx: twinkle
+    transitions:
+      next: turtle_comes
+
+  - id: turtle_comes
+    type: narration
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_comes.narration
+    audioKey: audio/kn-IN/turtle_comes.wav
+    sfx: twinkle
+    transitions:
+      next: turtle_hello
+
+  - id: turtle_hello
+    type: narration
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_hello.narration
+    audioKey: audio/kn-IN/turtle_hello.wav
+    sfx: twinkle
+    transitions:
+      next: turtle_where
+
+  - id: turtle_where
+    type: speech_question
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_where.prompt
+    hintKey: beats.turtle_where.hint
+    audioKey: audio/kn-IN/turtle_where.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: under_rock
+          labelKey: beats.turtle_where.choices.under_rock
+    transitions:
+      onSuccess: turtle_nods
+      onMaxAttempts: turtle_help
+
+  - id: turtle_nods
+    type: narration
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_nods.narration
+    audioKey: audio/kn-IN/turtle_nods.wav
+    sfx: sparkle
+    transitions:
+      next: pearl_sound
+
+  - id: turtle_help
+    type: narration
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_help.narration
+    audioKey: audio/kn-IN/turtle_help.wav
+    sfx: twinkle
+    transitions:
+      next: pearl_sound
+
+  - id: pearl_sound
+    type: sound_prompt
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.pearl_sound.prompt
+    hintKey: beats.pearl_sound.hint
+    audioKey: audio/kn-IN/pearl_sound.wav
+    sfx: twinkle
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: ring_tink
+          labelKey: beats.pearl_sound.choices.ring_tink
+        - id: clap_action
+          labelKey: beats.pearl_sound.choices.clap_action
+    transitions:
+      onSuccess: sound_sparkle
+      onMaxAttempts: sound_help
+
+  - id: sound_sparkle
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.sound_sparkle.narration
+    audioKey: audio/kn-IN/sound_sparkle.wav
+    sfx: twinkle
+    transitions:
+      next: swim_search
+
+  - id: sound_help
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.sound_help.narration
+    audioKey: audio/kn-IN/sound_help.wav
+    sfx: twinkle
+    transitions:
+      next: swim_search
+
+  - id: swim_search
+    type: movement_prompt
+    illustration: illustrations/river_bed.svg
+    textKey: beats.swim_search.prompt
+    hintKey: beats.swim_search.hint
+    audioKey: audio/kn-IN/swim_search.wav
+    sfx: stomp
+    interaction:
+      mode: sound_or_speech
+      targetId: swim_rock
+      requiredTaps: 3
+      maxAttempts: 3
+    transitions:
+      onSuccess: old_rock
+      onMaxAttempts: old_rock
+
+  - id: old_rock
+    type: narration
+    illustration: illustrations/river_bed.svg
+    textKey: beats.old_rock.narration
+    audioKey: audio/kn-IN/old_rock.wav
+    sfx: twinkle
+    transitions:
+      next: count_bubbles
+
+  - id: count_bubbles
+    type: counting
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.count_bubbles.prompt
+    hintKey: beats.count_bubbles.hint
+    audioKey: audio/kn-IN/count_bubbles.wav
+    interaction:
+      mode: speech
+      expectedNumber: 4
+      maxAttempts: 3
+      quickChoices:
+        - id: count_three
+          labelKey: beats.count_bubbles.choices.three
+          value: "ಮೂರು"
+        - id: count_four
+          labelKey: beats.count_bubbles.choices.four
+          value: "ನಾಲ್ಕು"
+        - id: count_five
+          labelKey: beats.count_bubbles.choices.five
+          value: "ಐದು"
+    transitions:
+      onSuccess: find_shell
+      onMaxAttempts: find_shell
+
+  - id: find_shell
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.find_shell.narration
+    audioKey: audio/kn-IN/find_shell.wav
+    sfx: sparkle
+    transitions:
+      next: shell_ask
+
+  - id: shell_ask
+    type: choice
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.shell_ask.prompt
+    hintKey: beats.shell_ask.hint
+    audioKey: audio/kn-IN/shell_ask.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: keep_pearl
+          labelKey: beats.shell_ask.options.keep_pearl
+          illustration: illustrations/pearl_glow.svg
+          setVariable:
+            plan: keep_pearl
+        - id: give_back
+          labelKey: beats.shell_ask.options.give_back
+          illustration: illustrations/ending.svg
+          setVariable:
+            plan: give_back
+    transitions:
+      branches:
+        keep_pearl: keep_pearl
+        give_back: give_back
+      onMaxAttempts: give_back
+
+  - id: keep_pearl
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.keep_pearl.narration
+    audioKey: audio/kn-IN/keep_pearl.wav
+    sfx: twinkle
+    transitions:
+      next: give_back
+
+  - id: give_back
+    type: narration
+    illustration: illustrations/pearl_glow.svg
+    textKey: beats.give_back.narration
+    audioKey: audio/kn-IN/give_back.wav
+    sfx: sparkle
+    transitions:
+      next: shell_thanks
+
+  - id: shell_thanks
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.shell_thanks.narration
+    audioKey: audio/kn-IN/shell_thanks.wav
+    sfx: sparkle
+    transitions:
+      next: river_glitters
+
+  - id: river_glitters
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.river_glitters.narration
+    audioKey: audio/kn-IN/river_glitters.wav
+    sfx: twinkle
+    transitions:
+      next: turtle_proud
+
+  - id: turtle_proud
+    type: narration
+    illustration: illustrations/turtle_wise.svg
+    textKey: beats.turtle_proud.narration
+    audioKey: audio/kn-IN/turtle_proud.wav
+    sfx: twinkle
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: honest_fish_badge
+      titleKey: rewards.honest_fish_badge.title
+      descriptionKey: rewards.honest_fish_badge.description

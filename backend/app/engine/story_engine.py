@@ -1,10 +1,12 @@
 from datetime import datetime, timezone
 import random
+from typing import Any
 from uuid import uuid4
 
 from app.engine.answer_evaluator import evaluate_sound_event
 from app.engine.intent_engine import IntentResult, IntentType, KannadaIntentEngine
 from app.engine.kannada_guard import ensure_kannada_only
+from app.engine.kannada_pronunciation import number_to_kannada_word
 from app.models.session import IntentSummary, SessionState, SessionStatus, TurnResult
 from app.models.story import (
     BeatDefinition,
@@ -14,6 +16,7 @@ from app.models.story import (
     ResolvedOptionView,
     StoryDefinition,
 )
+from app.services.audio_paths import beat_audio_path
 
 INTERACTIVE_TYPES = {
     BeatType.CHOICE,
@@ -39,6 +42,7 @@ class StoryEngine:
         story: StoryDefinition,
         child_profile_id: str = "local_child",
         language: str = "kn-IN",
+        voice_gender: str = "female",
     ) -> SessionState:
         if language not in story.supportedLanguages:
             raise StoryEngineError(f"Unsupported language '{language}' for story '{story.storyId}'")
@@ -49,6 +53,7 @@ class StoryEngine:
             language=language,
             status=SessionStatus.CREATED,
             currentBeatId=story.startBeatId,
+            voiceGender=voice_gender,
         )
 
     def start_session(self, story: StoryDefinition, locale: LocaleBundle, session: SessionState) -> TurnResult:
@@ -75,6 +80,7 @@ class StoryEngine:
         session: SessionState,
         option_id: str,
         intent_info: IntentSummary | None = None,
+        praise_text: str | None = None,
     ) -> TurnResult:
         self._ensure_playable(session)
         beat = self._get_beat(story, session.currentBeatId)
@@ -87,7 +93,18 @@ class StoryEngine:
         next_beat_id = beat.transitions.branches.get(option_id) or beat.transitions.next
         if not next_beat_id:
             raise StoryEngineError(f"No transition found for choice '{option_id}' on beat '{beat.id}'")
-        return self._transition_to(story, locale, session, next_beat_id, outcome="advanced", intent_info=intent_info)
+        if praise_text is None:
+            praise_key = "praiseAfterRetry" if session.attempts > 0 else "praise"
+            praise_text = self._render_praise(locale, praise_key, locale.resolve_key(option.labelKey))
+        return self._transition_to(
+            story,
+            locale,
+            session,
+            next_beat_id,
+            outcome="advanced",
+            intent_info=intent_info,
+            praise_text=praise_text,
+        )
 
     def submit_speech(
         self,
@@ -133,8 +150,16 @@ class StoryEngine:
             return res
 
         if intent_res.matched:
+            praise = self._build_praise(beat, locale, session, intent_res)
             if beat.type == BeatType.CHOICE and intent_res.matched_branch:
-                return self.submit_choice(story, locale, session, intent_res.matched_branch, intent_info=summary)
+                return self.submit_choice(
+                    story,
+                    locale,
+                    session,
+                    intent_res.matched_branch,
+                    intent_info=summary,
+                    praise_text=praise,
+                )
             next_beat_id = beat.transitions.onSuccess or beat.transitions.next
             if not next_beat_id:
                 raise StoryEngineError(f"Missing success transition for beat '{beat.id}'")
@@ -146,6 +171,7 @@ class StoryEngine:
                 outcome="advanced",
                 feedback_override=self._pick_success_feedback(locale),
                 intent_info=summary,
+                praise_text=praise,
             )
 
         return self._handle_retry_or_fallback(
@@ -188,6 +214,7 @@ class StoryEngine:
                 next_beat_id,
                 outcome="advanced",
                 feedback_override=self._pick_success_feedback(locale),
+                praise_text=self._pick_success_feedback(locale),
             )
         return self._handle_retry_or_fallback(story, locale, session, beat, max_attempts_override=max_attempts_override)
 
@@ -235,6 +262,29 @@ class StoryEngine:
             return self.submit_speech(story, locale, session, candidate, max_attempts_override=max_attempts_override)
 
         raise StoryEngineError(f"Beat '{beat.id}' does not accept touch interaction '{target_id}'")
+
+    def set_voice(
+        self,
+        story: StoryDefinition,
+        locale: LocaleBundle,
+        session: SessionState,
+        voice: str,
+    ) -> TurnResult:
+        """Switch the narrator voice for this session and replay the current beat."""
+        if voice not in ("female", "male"):
+            raise StoryEngineError(f"Unknown voice '{voice}'")
+        self._ensure_playable(session)
+        session.voiceGender = voice  # type: ignore[assignment]
+        session.lastActiveAt = datetime.now(timezone.utc)
+        beat = self._get_beat(story, session.currentBeatId)
+        return self._build_result(
+            story,
+            locale,
+            session,
+            beat,
+            outcome="voice_changed",
+            feedback_text=locale.resolve_key(beat.textKey),
+        )
 
     def request_hint(self, story: StoryDefinition, locale: LocaleBundle, session: SessionState) -> TurnResult:
         self._ensure_playable(session)
@@ -287,19 +337,40 @@ class StoryEngine:
         )
 
     def build_stt_prompt_for_beat(self, story: StoryDefinition, locale: LocaleBundle, beat_id: str) -> str:
+        """Bilingual Whisper prompt: Kannada answers first, then the English ones a child may use."""
         beat = self._get_beat(story, beat_id)
-        hints = ["ಒಂದು", "ಎರಡು", "ಮೂರು", "ಹೌದು", "ಇಲ್ಲ", "ಮತ್ತೆ ಹೇಳು", "ಸಹಾಯ"]
-        beat_locale = locale.beats.get(beat.id, {})
-        patterns = beat_locale.get("acceptedPatterns")
-        if isinstance(patterns, list):
-            hints.extend(str(p) for p in patterns if any("\u0C80" <= c <= "\u0CFF" for c in str(p)))
-        elif isinstance(patterns, dict):
-            for vals in patterns.values():
-                hints.extend(str(p) for p in vals if any("\u0C80" <= c <= "\u0CFF" for c in str(p)))
-        deduped = list(dict.fromkeys(hints))[:20]
-        return "ಕನ್ನಡ ಮಕ್ಕಳ ಕಥೆ: " + ", ".join(deduped)
+        kannada_hints = ["ಒಂದು", "ಎರಡು", "ಮೂರು", "ಹೌದು", "ಇಲ್ಲ", "ಮತ್ತೆ ಹೇಳು", "ಸಹಾಯ"]
+        latin_hints = ["one", "two", "three", "yes", "no", "yellow", "click click", "hoot"]
 
-    def resolve_beat_view(self, story: StoryDefinition, locale: LocaleBundle, beat: BeatDefinition) -> ResolvedBeatView:
+        def collect(value: Any) -> None:
+            if isinstance(value, str):
+                token = value.strip()
+                if any("\u0C80" <= c <= "\u0CFF" for c in token):
+                    kannada_hints.append(token)
+                elif any("a" <= c.lower() <= "z" for c in token):
+                    latin_hints.append(token)
+            elif isinstance(value, dict):
+                for item in value.values():
+                    collect(item)
+            elif isinstance(value, list):
+                for item in value:
+                    collect(item)
+
+        beat_locale = locale.beats.get(beat.id, {})
+        for key in ("acceptedPatterns", "englishPatterns", "romanizedPatterns"):
+            collect(beat_locale.get(key))
+
+        kannada = list(dict.fromkeys(kannada_hints))[:18]
+        latin = list(dict.fromkeys(latin_hints))[:14]
+        return "ಕನ್ನಡ ಮಕ್ಕಳ ಕಥೆ. ಉತ್ತರಗಳು: " + ", ".join(kannada) + ". English answers: " + ", ".join(latin)
+
+    def resolve_beat_view(
+        self,
+        story: StoryDefinition,
+        locale: LocaleBundle,
+        beat: BeatDefinition,
+        voice: str = "female",
+    ) -> ResolvedBeatView:
         text = ensure_kannada_only(locale.resolve_key(beat.textKey))
         hint = ensure_kannada_only(locale.resolve_key(beat.hintKey)) if beat.hintKey else None
 
@@ -321,7 +392,8 @@ class StoryEngine:
                 "description": ensure_kannada_only(locale.resolve_key(beat.reward.descriptionKey)),
             }
 
-        audio_url = f"/content/stories/{story.storyId}/{beat.audioKey}" if beat.audioKey else None
+        audio_rel = beat_audio_path(beat, voice)
+        audio_url = f"/content/stories/{story.storyId}/{audio_rel}" if audio_rel else None
         return ResolvedBeatView(
             id=beat.id,
             type=beat.type,
@@ -382,9 +454,14 @@ class StoryEngine:
         outcome: str,
         feedback_override: str | None = None,
         intent_info: IntentSummary | None = None,
+        praise_text: str | None = None,
     ) -> TurnResult:
+        leaving_beat = self._get_beat(story, session.currentBeatId)
         if session.currentBeatId not in session.completedBeats:
             session.completedBeats.append(session.currentBeatId)
+        # A badge may sit on any beat, not only on the ending: finishing that scene earns it.
+        if leaving_beat.reward and leaving_beat.reward.id not in session.unlockedRewards:
+            session.unlockedRewards.append(leaving_beat.reward.id)
         next_beat = self._get_beat(story, next_beat_id)
         session.currentBeatId = next_beat.id
         session.attempts = 0
@@ -406,6 +483,7 @@ class StoryEngine:
             outcome=outcome,
             feedback_text=text,
             intent_info=intent_info,
+            praise_text=praise_text,
         )
 
     def _build_result(
@@ -417,8 +495,10 @@ class StoryEngine:
         outcome: str,
         feedback_text: str,
         intent_info: IntentSummary | None = None,
+        praise_text: str | None = None,
     ) -> TurnResult:
         safe_feedback = ensure_kannada_only(feedback_text)
+        safe_praise = ensure_kannada_only(praise_text) if praise_text else None
         total_interactive = sum(1 for b in story.beats if b.type in INTERACTIVE_TYPES)
         completed_interactive = sum(
             1 for b_id in session.completedBeats if self._get_beat(story, b_id).type in INTERACTIVE_TYPES
@@ -428,10 +508,11 @@ class StoryEngine:
             feedbackText=safe_feedback,
             sfx=beat.sfx if outcome in {"started", "advanced", "fallback_advanced", "completed"} else None,
             session=session,
-            currentBeat=self.resolve_beat_view(story, locale, beat),
+            currentBeat=self.resolve_beat_view(story, locale, beat, voice=session.voiceGender),
             totalInteractiveSteps=total_interactive,
             completedInteractiveSteps=completed_interactive,
             intentInfo=intent_info,
+            praiseText=safe_praise,
         )
 
     def _to_intent_summary(self, res: IntentResult, raw_transcript: str) -> IntentSummary:
@@ -448,6 +529,58 @@ class StoryEngine:
         beat = self._get_beat(story, session.currentBeatId)
         msg = str(locale.feedback.get("safetyPause", "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ದಯವಿಟ್ಟು ಹಿರಿಯರನ್ನು ಕರೆಯೋಣ."))
         return self._build_result(story, locale, session, beat, outcome="safety_paused", feedback_text=msg)
+
+    def _build_praise(
+        self,
+        beat: BeatDefinition,
+        locale: LocaleBundle,
+        session: SessionState,
+        intent_res: IntentResult,
+    ) -> str | None:
+        answer_word = self._praise_answer_word(beat, locale, intent_res)
+        if not answer_word:
+            return None
+
+        if session.attempts > 0:
+            key = "praiseAfterRetry"
+        elif intent_res.normalized_text and not any("\u0C80" <= c <= "\u0CFF" for c in intent_res.normalized_text):
+            key = "praiseBilingual"
+        else:
+            key = "praise"
+
+        return self._render_praise(locale, key, answer_word)
+
+    def _render_praise(self, locale: LocaleBundle, key: str, answer_word: str) -> str:
+        templates = locale.feedback.get(key) or locale.feedback.get("praise") or ["ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"]
+        template = str(random.choice(templates))
+        return template.replace("{answer}", answer_word)
+
+    def _praise_answer_word(self, beat: BeatDefinition, locale: LocaleBundle, intent_res: IntentResult) -> str | None:
+        if intent_res.matched_branch and beat.interaction:
+            option = next((opt for opt in beat.interaction.options if opt.id == intent_res.matched_branch), None)
+            if option:
+                return locale.resolve_key(option.labelKey)
+
+        if intent_res.intent == IntentType.BEAT_COUNT and beat.interaction and beat.interaction.expectedNumber is not None:
+            return number_to_kannada_word(beat.interaction.expectedNumber)
+
+        beat_locale = locale.beats.get(beat.id, {})
+        accepted = beat_locale.get("acceptedPatterns")
+        candidates: list[str] = []
+
+        def collect(value: Any) -> None:
+            if isinstance(value, str):
+                candidates.append(value)
+            elif isinstance(value, dict):
+                for item in value.values():
+                    collect(item)
+            elif isinstance(value, list):
+                for item in value:
+                    collect(item)
+
+        collect(accepted)
+        kannada_only = [c for c in candidates if any("\u0C80" <= ch <= "\u0CFF" for ch in c)]
+        return kannada_only[0] if kannada_only else None
 
     def _pick_success_feedback(self, locale: LocaleBundle) -> str:
         items = locale.feedback.get("success", ["ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!"])

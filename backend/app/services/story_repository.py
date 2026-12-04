@@ -28,6 +28,9 @@ class StoryRepository:
         for story_dir in sorted(stories_root.iterdir()):
             if not story_dir.is_dir():
                 continue
+            # Folders prefixed with "_" hold templates and drafts, never playable stories
+            if story_dir.name.startswith("_"):
+                continue
             story_file = story_dir / "story.yaml"
             if not story_file.exists():
                 continue

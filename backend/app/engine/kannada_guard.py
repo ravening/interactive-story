@@ -20,6 +20,21 @@ KANNADA_NUMBER_WORDS: dict[str, str] = {
     "ಹತ್ತು": "10",
 }
 
+# Children answer counting questions in English just as often as in Kannada.
+ENGLISH_NUMBER_WORDS: dict[str, str] = {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+}
+
 
 class KannadaLanguageViolation(ValueError):
     """Raised when narrator output contains non-Kannada alphabetic scripts."""
@@ -47,8 +62,11 @@ def normalize_kannada_text(text: str) -> str:
 
 
 def normalize_kannada_numbers(text: str) -> str:
-    """Replace Kannada number words and digits with normalized Arabic numerals."""
+    """Replace Kannada and English number words and digits with normalized Arabic numerals."""
     normalized = normalize_kannada_text(text)
     tokens = normalized.split()
-    mapped = [KANNADA_NUMBER_WORDS.get(tok, tok) for tok in tokens]
+    mapped = [
+        ENGLISH_NUMBER_WORDS.get(tok, KANNADA_NUMBER_WORDS.get(tok, tok))
+        for tok in tokens
+    ]
     return " ".join(mapped)

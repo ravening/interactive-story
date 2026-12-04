@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಮಿನುಗುವ ಹೊಳೆಯಲ್ಲಿ ಖುಷಿಯಿಂದ ಇರುವ ಮೀನಾ ಮತ್ತು ಆಮೆ ತಾತ">
+  <defs>
+    <linearGradient id="happyWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8E6F5"/>
+      <stop offset="50%" stop-color="#55B4D2"/>
+      <stop offset="100%" stop-color="#2A7B99"/>
+    </linearGradient>
+    <radialGradient id="warmLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8D2" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFF8D2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#happyWater)"/>
+  <g fill="#FFFCE4" opacity="0.28">
+    <polygon points="90,0 170,0 260,480 150,480"/>
+    <polygon points="400,0 460,0 530,480 440,480"/>
+    <polygon points="640,0 700,0 780,480 690,480"/>
+  </g>
+  <circle cx="400" cy="96" r="150" fill="url(#warmLight)">
+    <animate attributeName="r" values="132;168;132" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <!-- River bed -->
+  <path d="M0 390 Q200 362 400 388 T800 378 L800 480 L0 480 Z" fill="#F0E1B4"/>
+  <path d="M0 438 Q220 416 440 442 T800 432 L800 480 L0 480 Z" fill="#DCC993"/>
+  <!-- Old oyster shell with the pearl resting in its open mouth -->
+  <g transform="translate(262,394)">
+    <path d="M-76 4 Q-72 -56 0 -64 Q72 -56 76 4 Q38 -8 0 -8 Q-38 -8 -76 4 Z" fill="#E7E0C8"/>
+    <path d="M-58 0 Q-56 -46 0 -54" stroke="#CDBFA0" stroke-width="3" fill="none"/>
+    <path d="M-30 -2 Q-28 -40 0 -50" stroke="#CDBFA0" stroke-width="3" fill="none"/>
+    <path d="M30 -2 Q28 -40 0 -50" stroke="#CDBFA0" stroke-width="3" fill="none"/>
+    <path d="M58 0 Q56 -46 0 -54" stroke="#CDBFA0" stroke-width="3" fill="none"/>
+    <path d="M-76 4 Q-38 34 0 34 Q38 34 76 4 Q38 16 0 16 Q-38 16 -76 4 Z" fill="#CFC7AC"/>
+    <path d="M-70 8 Q0 22 70 8" stroke="#B5AC90" stroke-width="3" fill="none"/>
+    <circle cx="0" cy="4" r="16" fill="#FFFFFF"/>
+    <circle cx="0" cy="4" r="21" fill="none" stroke="#DFF6FF" stroke-width="2">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <!-- Stones and plants -->
+  <ellipse cx="86" cy="418" rx="52" ry="26" fill="#4E9E6E"/>
+  <ellipse cx="86" cy="410" rx="38" ry="15" fill="#6FBE8C"/>
+  <ellipse cx="712" cy="420" rx="56" ry="26" fill="#3B7A57"/>
+  <ellipse cx="712" cy="413" rx="41" ry="16" fill="#58A277"/>
+  <g fill="#2E7A58">
+    <animateTransform attributeName="transform" type="rotate" values="-2 760 480;2 760 480;-2 760 480" dur="5s" repeatCount="indefinite"/>
+    <path d="M760 480 Q746 408 760 338 Q774 408 760 480 Z"/>
+  </g>
+  <!-- Meena, joyful -->
+  <g transform="translate(330,236)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-11;0,0;0,8;0,0" dur="4.6s" repeatCount="indefinite"/>
+      <path d="M-44 0 L-90 -24 L-84 0 L-90 24 Z" fill="#E06A2B"/>
+      <path d="M-2 -28 L14 -52 L28 -25 Z" fill="#E06A2B"/>
+      <ellipse cx="4" cy="0" rx="54" ry="33" fill="#F2833A"/>
+      <ellipse cx="10" cy="11" rx="35" ry="18" fill="#FFD9B0"/>
+      <circle cx="30" cy="-7" r="7.4" fill="#22303A"/>
+      <circle cx="32" cy="-9" r="2.5" fill="#FFFFFF"/>
+      <path d="M26 1 Q32 7 40 1" stroke="#C24E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Grandpa Turtle, content -->
+  <g transform="translate(474,400)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-1.2 10 -30;1.2 10 -30;-1.2 10 -30" dur="5.4s" repeatCount="indefinite"/>
+      <ellipse cx="-60" cy="-6" rx="22" ry="11" fill="#5F7C46"/>
+      <ellipse cx="44" cy="-4" rx="20" ry="11" fill="#5F7C46"/>
+      <path d="M-84 -32 L-116 -18 L-84 -4 Z" fill="#6F8E52"/>
+      <path d="M54 -62 Q88 -70 106 -50 L96 -14 Q70 -8 54 -20 Z" fill="#8BAE63"/>
+      <ellipse cx="110" cy="-42" rx="33" ry="28" fill="#8BAE63"/>
+      <ellipse cx="127" cy="-29" rx="12" ry="9" fill="#A6C77C"/>
+      <circle cx="119" cy="-51" r="6.4" fill="#22303A"/>
+      <circle cx="121" cy="-53" r="2.2" fill="#FFFFFF"/>
+      <path d="M117 -26 Q128 -19 117 -14" stroke="#4C6B33" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M-86 -2 Q-90 -88 0 -92 Q90 -88 86 -2 Z" fill="#8C6B3F"/>
+      <path d="M-69 -8 Q-73 -75 0 -79 Q73 -75 69 -8 Z" fill="#A9834E"/>
+      <path d="M-86 -2 Q0 14 86 -2 Q0 22 -86 -2 Z" fill="#7B5C33"/>
+      <path d="M0 -77 L0 -10" stroke="#7B5C33" stroke-width="3.6"/>
+      <path d="M-41 -68 Q-30 -35 -30 -10" stroke="#7B5C33" stroke-width="3.2" fill="none"/>
+      <path d="M41 -68 Q30 -35 30 -10" stroke="#7B5C33" stroke-width="3.2" fill="none"/>
+      <path d="M-70 -40 Q0 -20 70 -40" stroke="#7B5C33" stroke-width="3.2" fill="none"/>
+    </g>
+  </g>
+  <!-- Happy sparkles -->
+  <g fill="#FFFBD0">
+    <circle cx="170" cy="130" r="5">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="90" r="4">
+      <animate attributeName="opacity" values="1;0.3;1" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="586" cy="108" r="6">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="680" cy="66" r="4.5">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="232" cy="212" r="4">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

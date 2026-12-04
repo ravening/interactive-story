@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.models.story import ResolvedBeatView
@@ -20,6 +21,7 @@ class SessionState(BaseModel):
     language: str = "kn-IN"
     status: SessionStatus = SessionStatus.CREATED
     currentBeatId: str
+    voiceGender: Literal["female", "male"] = "female"
     attempts: int = 0
     hintsUsed: int = 0
     tapProgress: int = 0
@@ -60,6 +62,12 @@ class SafetyEscalateRequest(BaseModel):
     reason: str = "child_safety_trigger"
 
 
+class SetVoiceRequest(BaseModel):
+    """Kid-facing voice switch for the current session, not a saved parent setting."""
+
+    voice: Literal["female", "male"]
+
+
 class IntentSummary(BaseModel):
     intent: str
     matched: bool
@@ -73,6 +81,8 @@ class TurnResult(BaseModel):
     outcome: str
     feedbackText: str
     feedbackAudioUrl: str | None = None
+    praiseText: str | None = None
+    praiseAudioUrl: str | None = None
     sfx: str | None = None
     session: SessionState
     currentBeat: ResolvedBeatView

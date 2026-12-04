@@ -1,37 +1,67 @@
 language: kn-IN
 title: "ಮುನಿ ಮತ್ತು ಕಳೆದುಹೋದ ನಕ್ಷತ್ರ"
-subtitle: "ಪುಟ್ಟ ಆನೆ ಮುನಿಯ ಜೊತೆ ಕಳೆದುಹೋದ ನಕ್ಷತ್ರವನ್ನು ಹುಡುಕುವ ಧ್ವನಿ ಕಥಾ ಪಯಣ"
-theme: "ಪ್ರಕೃತಿ ಮತ್ತು ಸ್ನೇಹ"
+subtitle: "ಪುಟ್ಟ ಆನೆ ಮುನಿ ನಕ್ಷತ್ರ ಹುಡುಕಲು ಹೋದ ಕಥೆ"
+theme: "ಸ್ನೇಹ ಮತ್ತು ಸಹಾಯ"
 
 characters:
   muni: "ಪುಟ್ಟ ಆನೆ ಮುನಿ"
-  twi: "ಮಿಣುಕು ಹುಳು ಟ್ವಿ"
+  twi: "ಮಿಣುಕು ಹುಳು ಚುಕ್ಕಿ"
   owl: "ಅಜ್ಜಿ ಗೂಬೆ"
+
+# How the single-speaker mms-tts-kan model should read names it stumbles on.
+# The subtitle keeps the real spelling; only the spoken clip uses these forms.
+# Parents can override any entry from the dashboard and hear the difference.
+# The firefly is called ಚುಕ್ಕಿ because the model cannot say the ಟ್ವ cluster in ಮಿನುಗು:
+# measured on this story, ಮಿನುಗು came out ತ್ವಿನ್ಕರ್ನು no matter how it was respelled,
+# while ಚುಕ್ಕಿ came out right (consonant match 1.00). scripts/pronunciation_qa.py reproduces it.
+pronunciation:
+  tts:
+    "ಮಿಣುಕು ಹುಳು": "ಮಿನುಗು ಹುಳು"
+    "ಮಿಣುಕು": "ಮಿನುಗು"
 
 rewards:
   star_friend_badge:
     title: "ನಕ್ಷತ್ರ ಗೆಳೆಯ"
-    description: "ನೀನು ನಿನ್ನ ಮಧುರ ಧ್ವನಿಯಿಂದ ಮುನಿಗೆ ಕಳೆದುಹೋದ ನಕ್ಷತ್ರವನ್ನು ಮನೆಗೆ ಕಳುಹಿಸಲು ಸಹಾಯ ಮಾಡಿದಿ!"
+    description: "ನೀನು ಸಹಾಯ ಮಾಡಿದಿ! ಕಳೆದುಹೋದ ನಕ್ಷತ್ರ ಮತ್ತೆ ಆಕಾಶಕ್ಕೆ ಹೋಯ್ತು!"
+  kind_heart_badge:
+    title: "ಮುದ್ದು ಗೆಳೆಯ"
+    description: "ನೀನು ಚುಕ್ಕಿ ಮತ್ತು ಗೂಬೆಗೆ ಒಳ್ಳೆಯ ಮಾತು ಹೇಳಿದಿ! ಎಲ್ಲರಿಗೂ ಖುಷಿ!"
 
 feedback:
   retry:
-    - "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದಿ! ಇನ್ನೊಂದು ಸಲ ಧ್ವನಿಯಲ್ಲಿ ಹೇಳಿ ನೋಡೋಣ್ವಾ?"
+    - "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳು."
     - "ಹತ್ತಿರ ಬಂದಿದಿ ಪುಟ್ಟಾ! ಮತ್ತೊಮ್ಮೆ ಗಟ್ಟಿಯಾಗಿ ಹೇಳು."
+    - "ಚೆನ್ನಾಗಿ ಪ್ರಯತ್ನಿಸಿದಿ! ಇನ್ನೊಂದು ಸಲ ಹೇಳಿ ನೋಡೋಣ್ವಾ?"
   success:
     - "ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಹೇಳಿದಿ!"
     - "ಅದ್ಭುತ! ನೀನು ಸೂಪರ್!"
+  praise:
+    - "ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!"
+    - "ಅದ್ಭುತ! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!"
+    - "ಶಭಾಷ್! ನೀನು ಹೇಳಿದ್ದು ಸರಿ — {answer}!"
+  praiseAfterRetry:
+    - "ಸೋಲದೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!"
+    - "ಛಲದಿಂದ ಮತ್ತೆ ಹೇಳಿದಿ! ಭಲೇ, {answer} ಸರಿ!"
+  praiseBilingual:
+    - "ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!"
+    - "ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳುತ್ತಾರೆ!"
   safetyPause: "ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ದಯವಿಟ್ಟು ಅಮ್ಮ, ಅಪ್ಪ ಅಥವಾ ಹಿರಿಯರನ್ನು ಕರೆಯೋಣ."
 
 beats:
+  # --- Act 1: the star falls ------------------------------------------------
   intro:
-    narration: "ಸಂಜೆಯ ವೇಳೆ, ಪುಟ್ಟ ಆನೆ ಮುನಿ ಆಕಾಶ ನೋಡುತ್ತಿತ್ತು. ತಕ್ಷಣ ಒಂದು ಚಿಕ್ಕ ನಕ್ಷತ್ರ ದೂರದ ಮಾವಿನ ಮರಗಳ ಹಿಂದೆ ಜಾರಿ ಬಿದ್ದಿತು!"
+    narration: "ಸಂಜೆ ಆಯ್ತು. ಮುನಿ ಆಕಾಶ ನೋಡ್ತಾ ಇತ್ತು. ಒಂದು ಪುಟ್ಟ ನಕ್ಷತ್ರ ಜಾರಿ, ಮರದ ಹಿಂದೆ ಹೋಯ್ತು!"
 
   meet_twi:
-    narration: "ಅಷ್ಟರಲ್ಲಿ ಮಿಣುಕು ಹುಳು ಟ್ವಿ ಹೊಳೆಯುತ್ತಾ ಹಾರಿ ಬಂತು. ಮುನಿ ಮತ್ತು ಟ್ವಿ ಇಬ್ಬರೂ ಸೇರಿ ನಕ್ಷತ್ರವನ್ನು ಹುಡುಕಲು ಹೊರಟರು!"
+    narration: "ಅಷ್ಟರಲ್ಲಿ ಮಿಣುಕು ಹುಳು ಚುಕ್ಕಿ ಹಾರಿ ಬಂತು. ಅದು ಹೊಳೆಯುತ್ತಾ ಹಾರ್ತಾ ಇತ್ತು. 'ಬಾ, ಜೊತೆ ಹೋಗೋಣ!' ಅಂತ ಹೇಳಿತು."
 
+  twi_light:
+    narration: "ಚುಕ್ಕಿಯ ಬೆಳಕು ಚಿಕ್ಕದು, ಆದರೆ ಚಂದ. ಅದರ ಹಿಂದೆ ಮುನಿ ನಡೆದು ಹೋಯ್ತು."
+
+  # --- Act 2: two ways to go ------------------------------------------------
   find_star_choice:
-    prompt: "ನಾವು ಈಗ ಹೊಳೆಯುವ ದಾರಿಯಲ್ಲಿ ಹೋಗೋಣ್ವಾ, ಅಥವಾ ದೊಡ್ಡ ಬಂಡೆಯ ಹಿಂದೆ ನೋಡೋಣ್ವಾ? ನಿನ್ನ ಆಯ್ಕೆಯನ್ನು ಬಾಯಿಂದ ಹೇಳು!"
-    hint: "'ಹೊಳೆಯುವ ದಾರಿ' ಅಥವಾ 'ದೊಡ್ಡ ಬಂಡೆ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ."
+    prompt: "ಈಗ ಎಲ್ಲಿ ಹೋಗೋಣ? ಹೊಳೆಯುವ ದಾರಿಯಲ್ಲಿ ನಡೆಯೋಣ್ವಾ? ಅಥವಾ ದೊಡ್ಡ ಬಂಡೆ ಹಿಂದೆ ನೋಡೋಣ್ವಾ?"
+    hint: "ಹೊಳೆಯುವ ದಾರಿ ಅಥವಾ ದೊಡ್ಡ ಬಂಡೆ. ಹೇಳು ಪುಟ್ಟಾ!"
     options:
       sparkling_path: "ಹೊಳೆಯುವ ದಾರಿ"
       big_rock: "ದೊಡ್ಡ ಬಂಡೆ"
@@ -46,16 +76,90 @@ beats:
         - "ಬಂಡೆ"
         - "ಕಲ್ಲು"
         - "ಎರಡನೇ"
+    englishPatterns:
+      sparkling_path:
+        - "sparkling path"
+        - "glowing path"
+        - "the path"
+        - "path"
+      big_rock:
+        - "big rock"
+        - "rock"
+        - "stone"
+    romanizedPatterns:
+      sparkling_path:
+        - "holeyuva dari"
+        - "holeyuva"
+        - "dari"
+        - "modal"
+      big_rock:
+        - "dodda bande"
+        - "bande"
+        - "kallu"
+        - "eradu"
 
+  # The glowing path: butterflies lead the way, and the child flutters too.
   path_scene:
-    narration: "ಆಹಾ! ಹೊಳೆಯುವ ದಾರಿಯಲ್ಲಿ ಬಣ್ಣಬಣ್ಣದ ಚಿಟ್ಟೆಗಳು ಹಾರಾಡುತ್ತಾ ಮುನಿಗೆ ದಾರಿ ತೋರಿಸಿದವು. ದಾರಿಯ ಕೊನೆಯಲ್ಲಿ ಒಂದು ಹಳೆಯ ಮರದ ಬಾಗಿಲು ಇದೆ!"
+    narration: "ದಾರಿಯಲ್ಲಿ ಬಣ್ಣದ ಚಿಟ್ಟೆಗಳು ಹಾರಾಡ್ತಾ ಇದ್ದವು. ಅವು ಮುನಿಗೆ ದಾರಿ ತೋರಿಸಿದವು."
 
+  butterfly_meadow:
+    narration: "ಆಹಾ! ಹೂವಿನ ಗಿಡಗಳ ನಡುವೆ ಬಣ್ಣದ ಚಿಟ್ಟೆಗಳು ಹಾರ್ತಾ ಇವೆ! ಒಂದು ಚಿಟ್ಟೆ ಮುನಿಯ ಮೂಗಿನ ಮೇಲೆ ಕೂತಿತು. ಮುನಿ ನಕ್ಕಿತು!"
+
+  butterfly_flutter:
+    prompt: "ನೀನೂ ಚಿಟ್ಟೆ ಆಗು! ಕೈ ರೆಕ್ಕೆ ಮಾಡಿ, ಮೂರು ಸಲ ಬಡಿ!"
+    hint: "ರೆಕ್ಕೆ ಬಡಿ — ಒಂದು, ಎರಡು, ಮೂರು!"
+    acceptedPatterns:
+      - "ರೆಕ್ಕೆ"
+      - "ರೆಕ್ಕೆ ಬಡಿ"
+      - "ಚಿಟ್ಟೆ"
+      - "ಬಡಿ"
+    englishPatterns:
+      - "flap"
+      - "flap wings"
+      - "butterfly"
+      - "fly"
+    romanizedPatterns:
+      - "rekke"
+      - "rekke badi"
+      - "chitte"
+      - "badi"
+
+  # The big rock: a little rabbit plays with pebbles and asks for a carrot.
   rock_scene:
-    narration: "ಭಲೇ! ದೊಡ್ಡ ಬಂಡೆಯ ಹಿಂದೆ ಒಂದು ಪುಟ್ಟ ಮೊಲ ಕಾಣಿಸಿತು. ಅದು ಮುನಿಗೆ ಒಂದು ಹಳೆಯ ಮರದ ಬಾಗಿಲನ್ನು ತೋರಿಸಿತು!"
+    narration: "ಬಂಡೆಯ ಹಿಂದೆ ಒಂದು ಪುಟ್ಟ ಮೊಲ ಇತ್ತು. ಅದು ಮುನಿಗೆ ಹಳೆಯ ಬಾಗಿಲು ತೋರಿಸಿತು."
 
+  rabbit_pebbles:
+    narration: "ಮೊಲ ಕಲ್ಲಿನಿಂದ ಆಟ ಆಡ್ತಾ ಇತ್ತು. 'ನಾನು ದಾರಿ ತೋರಿಸ್ತೀನಿ!' ಅಂತ ಹೇಳಿತು."
+
+  rabbit_question:
+    prompt: "ಮೊಲ ಯಾವ ತರಕಾರಿ ತಿನ್ನುತ್ತೆ? ಅದು ಕೆಂಪಗೆ ಇರುತ್ತೆ, ನೀಳವಾಗಿ ಇರುತ್ತೆ!"
+    hint: "'ಗಜ್ಜರಿ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ. ಮೊಲಕ್ಕೆ ಅದೇ ಇಷ್ಟ!"
+    choices:
+      say_carrot: "ಗಜ್ಜರಿ!"
+    acceptedPatterns:
+      - "ಗಜ್ಜರಿ"
+      - "ಗಜ್ಜರಿ ತರಕಾರಿ"
+      - "ಕ್ಯಾರೆಟ್"
+    englishPatterns:
+      - "carrot"
+      - "a carrot"
+      - "carrots"
+    romanizedPatterns:
+      - "gajjari"
+      - "gajjari tarakari"
+      - "carrot"
+
+  rabbit_help:
+    narration: "ಪರವಾಗಿಲ್ಲ! ಮೊಲಕ್ಕೆ ಗಜ್ಜರಿ ತುಂಬಾ ಇಷ್ಟ. ಅದು ಖುಷಿಯಿಂದ ನೆಗೆಯಿತು!"
+
+  # Both ways meet again in front of the closed gate.
+  path_gate:
+    narration: "ಎರಡೂ ದಾರಿ ಒಂದೇ ಕಡೆ ಸೇರಿದವು. ಮುಂದೆ ಹಳೆಯ ಮರದ ಬಾಗಿಲು! ಅದಕ್ಕೆ ಬೀಗ ಹಾಕಿದೆ."
+
+  # --- Act 3: the gate ------------------------------------------------------
   gate_sound:
-    prompt: "ಬಾಗಿಲಿಗೆ ಬೀಗ ಹಾಕಿದೆ! ಬೀಗದ ಕೈ ತಿರುಗಿಸಿದಾಗ ಯಾವ ಶಬ್ದ ಬರುತ್ತೆ? 'ಕ್ಲಿಕ್ ಕ್ಲಿಕ್' ಅಂತ ಹೇಳು, ಅಥವಾ ಎರಡು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
-    hint: "'ಕ್ಲಿಕ್ ಕ್ಲಿಕ್' ಅಂತ ಜೋರಾಗಿ ಹೇಳು ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    prompt: "ಬಾಗಿಲಿಗೆ ಬೀಗ ಹಾಕಿದೆ. ಬೀಗದ ಕೈ ತಿರುಗಿಸಿದಾಗ ಶಬ್ದ ಹೇಗೆ ಬರುತ್ತೆ? 'ಕ್ಲಿಕ್ ಕ್ಲಿಕ್' ಅಂತ ಹೇಳು, ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "'ಕ್ಲಿಕ್ ಕ್ಲಿಕ್' ಅಂತ ಹೇಳು ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
     choices:
       click_click: "ಕ್ಲಿಕ್ ಕ್ಲಿಕ್!"
       clap_action: "ಚಪ್ಪಾಳೆ!"
@@ -65,24 +169,33 @@ beats:
       - "ಟಿಕ್"
       - "ಟಿಕ್ ಟಿಕ್"
       - "ಟಕ್"
-      - "ಟಕ್ ಟಕ್"
       - "ಚಪ್ಪಾಳೆ"
+    englishPatterns:
+      - "click click"
       - "click"
-      - "click_click"
-      - "clap_action"
+      - "clap"
+      - "clap clap"
+    romanizedPatterns:
+      - "klik"
+      - "klik klik"
+      - "tik"
+      - "tak"
+      - "chappale"
+      - "capale"
 
   gate_opens:
-    narration: "ಭಲೇ! ಕ್ಲಿಕ್, ಕ್ಲಿಕ್! ಮರದ ಬಾಗಿಲು ನಿಧಾನವಾಗಿ ತೆರೆಯಿತು. ಒಳಗೆ ಬೆಳದಿಂಗಳ ಹೂವಿನ ತೋಟ ಕಾಣುತ್ತಿದೆ!"
+    narration: "ಕ್ಲಿಕ್, ಕ್ಲಿಕ್! ಬಾಗಿಲು ತೆರೆಯಿತು. ಒಳಗೆ ಬೆಳದಿಂಗಳ ತೋಟ! ಹೂವಿನ ಪರಿಮಳ ಬರುತ್ತೆ."
 
   gate_help:
-    narration: "ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಮುನಿ ತನ್ನ ಸೊಂಡಿಲಿನಿಂದ ಬೀಗ ತಿರುಗಿಸಿತು — ಕ್ಲಿಕ್, ಕ್ಲಿಕ್! ನೋಡು, ಬಾಗಿಲು ತೆರೆಯಿತು!"
+    narration: "ಪರವಾಗಿಲ್ಲ! ಮುನಿ ಸೊಂಡಿಲಿನಿಂದ ಬೀಗ ತಿರುಗಿಸಿತು. ಕ್ಲಿಕ್, ಕ್ಲಿಕ್! ಬಾಗಿಲು ತೆರೆಯಿತು!"
 
+  # --- Act 4: Grandma Owl and her riddle -----------------------------------
   owl_greeting:
-    narration: "ತೋಟದ ಆಲದ ಮರದ ಮೇಲೆ ಕನ್ನಡಕ ಹಾಕಿಕೊಂಡ ಅಜ್ಜಿ ಗೂಬೆ ಕುಳಿತಿತ್ತು. ನಕ್ಷತ್ರ ಹೊಳೆಯ ಆಚೆ ಬದಿಗೆ ಹೋಗಿದೆ ಅಂತ ಅಜ್ಜಿ ಹೇಳಿತು!"
+    narration: "ಆಲದ ಮರದ ಮೇಲೆ ಅಜ್ಜಿ ಗೂಬೆ ಕೂತಿತ್ತು. ಅವಳಿಗೆ ಕನ್ನಡಕ ಇತ್ತು! 'ನಕ್ಷತ್ರ ಆಚೆ ಬದಿಗೆ ಹೋಗಿದೆ' ಅಂತ ಹೇಳಿತು."
 
   owl_sound_question:
-    prompt: "ಅಜ್ಜಿ ಗೂಬೆಗೆ ತುಂಬಾ ಖುಷಿಯಾಗುವಂತೆ, ಗೂಬೆ ರಾತ್ರಿ ಹೊತ್ತು ಯಾವ ಶಬ್ದ ಮಾಡುತ್ತೆ? 'ಹೂ ಹೂ' ಅಂತ ಹೇಳು ನೋಡೋಣ!"
-    hint: "'ಹೂ ಹೂ' ಅಥವಾ 'ಗೂಬೆ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ!"
+    prompt: "ಗೂಬೆ ರಾತ್ರಿ ಏನು ಶಬ್ದ ಮಾಡುತ್ತೆ? 'ಹೂ ಹೂ' ಅಂತ ಹೇಳು ನೋಡೋಣ!"
+    hint: "'ಹೂ ಹೂ' ಅಂತ ಹೇಳು ಪುಟ್ಟಾ!"
     choices:
       hoot_hoot: "ಹೂ ಹೂ!"
     acceptedPatterns:
@@ -90,18 +203,54 @@ beats:
       - "ಹೂ ಹೂ"
       - "ಹು ಹು"
       - "ಗೂಬೆ"
+    englishPatterns:
+      - "hoot hoot"
       - "hoot"
-      - "hoot_hoot"
+      - "owl"
+    romanizedPatterns:
+      - "hoo hoo"
+      - "hoo"
+      - "hu hu"
+      - "gube"
+      - "guhe"
 
   owl_happy:
-    narration: "ಹೂ ಹೂ! ಅಜ್ಜಿ ಗೂಬೆ ನಗುತ್ತಾ ತಲೆಯಾಡಿಸಿತು. ಹೊಳೆ ದಾಟಲು ಕಲ್ಲುಗಳ ಮೇಲೆ ಬೆಳಕು ಚೆಲ್ಲಿತು!"
+    narration: "ಹೂ ಹೂ! ಅಜ್ಜಿ ಗೂಬೆ ನಕ್ಕು ತಲೆ ಆಡಿಸಿತು. 'ಒಳ್ಳೆಯ ಹುಡುಗ!' ಅಂತ ಹೇಳಿತು."
 
   owl_help:
-    narration: "ಅಜ್ಜಿ ಗೂಬೆ ಪ್ರೀತಿಯಿಂದ 'ಹೂ ಹೂ' ಅಂತ ಕೂಗಿ, ಹೊಳೆ ದಾಟಲು ಕಲ್ಲುಗಳ ಮೇಲೆ ಬೆಳಕು ಚೆಲ್ಲಿತು!"
+    narration: "ಅಜ್ಜಿ ಗೂಬೆ ಪ್ರೀತಿಯಿಂದ 'ಹೂ ಹೂ' ಅಂತ ಕೂಗಿತು. 'ಮುಂದೆ ಹೋಗು!' ಅಂತ ಹೇಳಿತು."
+
+  owl_riddle:
+    prompt: "ಈಗ ಒಂದು ಒಗಟು! ರಾತ್ರಿ ಆಕಾಶದಲ್ಲಿ ಮಿಣುಕುವುದು ಯಾವುದು? ಹೇಳು ನೋಡೋಣ!"
+    hint: "ಮೇಲೆ ನೋಡು! ಆಕಾಶದಲ್ಲಿ ಮಿಣುಕುವುದು 'ನಕ್ಷತ್ರ'!"
+    choices:
+      say_star: "ನಕ್ಷತ್ರ!"
+    acceptedPatterns:
+      - "ನಕ್ಷತ್ರ"
+      - "ನಕ್ಷತ್ರಗಳು"
+      - "ಚುಕ್ಕೆ"
+    englishPatterns:
+      - "star"
+      - "stars"
+      - "a star"
+    romanizedPatterns:
+      - "nakshatra"
+      - "nakshatragalu"
+      - "chukke"
+
+  owl_riddle_yes:
+    narration: "ಸರಿ! ನಕ್ಷತ್ರ ಆಕಾಶದಲ್ಲಿ ಮಿಣುಕುತ್ತೆ. ಅಜ್ಜಿ ಗೂಬೆ ಖುಷಿಯಿಂದ ರೆಕ್ಕೆ ಬಡಿಯಿತು."
+
+  owl_riddle_help:
+    narration: "ಪರವಾಗಿಲ್ಲ! ಆಕಾಶದಲ್ಲಿ ಮಿಣುಕುವುದು ನಕ್ಷತ್ರ. ಸರಿ, ಮುಂದೆ ಹೋಗೋಣ!"
+
+  # --- Act 5: the stream and the glowing fruit ----------------------------
+  stream_bank:
+    narration: "ದಾರಿಯಲ್ಲಿ ಪುಟ್ಟ ಹೊಳೆ ಬಂತು. ನೀರು ಚಲ್ ಚಲ್ ಹರಿಯುತ್ತೆ. ಈಚೆ ದಡದಲ್ಲಿ ಕಲ್ಲುಗಳಿವೆ."
 
   stomp_movement:
-    prompt: "ಈಗ ಹೊಳೆಯ ಕಲ್ಲುಗಳ ಮೇಲೆ ದಾಟಲು, ಮುನಿ ಆನೆಯ ತರಹ 'ಢಮ್ ಢಮ್ ಢಮ್' ಅಂತ ಜೋರಾಗಿ ಶಬ್ದ ಮಾಡು!"
-    hint: "'ಢಮ್ ಢಮ್' ಅಥವಾ 'ಬೂಮ್ ಬೂಮ್' ಅಂತ ಜೋರಾಗಿ ಹೇಳು ಪುಟ್ಟಾ!"
+    prompt: "ಕಲ್ಲುಗಳ ಮೇಲೆ ದಾಟೋಣ! ಆನೆ ತರಹ ಜೋರಾಗಿ ಹೆಜ್ಜೆ ಇಡು — 'ಢಮ್ ಢಮ್'!"
+    hint: "'ಢಮ್ ಢಮ್' ಅಂತ ಜೋರಾಗಿ ಹೇಳು ಪುಟ್ಟಾ!"
     acceptedPatterns:
       - "ಢಮ್"
       - "ಢಮ್ ಢಮ್"
@@ -109,36 +258,58 @@ beats:
       - "ದಮ್"
       - "ಬೂಮ್"
       - "ಹೆಜ್ಜೆ"
+    englishPatterns:
+      - "stomp"
+      - "stomp stomp"
+      - "boom"
+      - "boom boom"
+      - "thump"
+    romanizedPatterns:
+      - "dum dum"
+      - "dum"
+      - "dam"
+      - "bum"
+      - "hejje"
 
   cross_stream_narration:
-    narration: "ಢಮ್ ಢಮ್ ಢಮ್! ಮುನಿ ಒಂದೇ ಜಿಗಿತಕ್ಕೆ ಹೊಳೆ ದಾಟಿತು! ಆಚೆ ಬದಿಯ ಪೊದೆಯಲ್ಲಿ ಹೊಳೆಯುವ ಮಾವಿನ ಹಣ್ಣುಗಳು ಕಂಡವು."
+    narration: "ಢಮ್ ಢಮ್! ಮುನಿ ಕಲ್ಲುಗಳ ಮೇಲೆ ದಾಟಿತು. ಆಚೆ ದಡದಲ್ಲಿ ಹಣ್ಣಿನ ಪೊದೆ ಇದೆ!"
+
+  river_cool:
+    narration: "ಮುನಿಯ ಕಾಲು ಒದ್ದೆ ಆಯ್ತು. ತಣ್ಣನೆ ನೀರು! ಮುನಿ ಖುಷಿಯಿಂದ ನಕ್ಕಿತು."
 
   count_fruits:
-    prompt: "ವಾವ್! ಪೊದೆಯಲ್ಲಿ ಎಷ್ಟು ಹೊಳೆಯುವ ಹಣ್ಣುಗಳಿವೆ? ನನ್ನ ಜೊತೆ ಎಣಿಸಿ ಜೋರಾಗಿ ಹೇಳು!"
-    hint: "ಒಂದು... ಎರಡು... ಮೂರು! ಎಷ್ಟು ಹಣ್ಣುಗಳಿವೆ ಅಂತ ಹೇಳು."
+    prompt: "ನೋಡು! ಪೊದೆಯಲ್ಲಿ ಹೊಳೆಯುವ ಹಣ್ಣುಗಳಿವೆ. ಎಷ್ಟು ಇವೆ? ನನ್ನ ಜೊತೆ ಎಣಿಸು!"
+    hint: "ಒಂದು... ಎರಡು... ಮೂರು! ಎಷ್ಟು ಹಣ್ಣು ಅಂತ ಹೇಳು."
     choices:
-      two: "೨ (ಎರಡು)"
-      three: "೩ (ಮೂರು)"
-      four: "೪ (ನಾಲ್ಕು)"
+      two: "ಎರಡು"
+      three: "ಮೂರು"
+      four: "ನಾಲ್ಕು"
     acceptedPatterns:
       - "ಮೂರು"
-      - "೩"
-      - "3"
+      - "ಮೂರು ಹಣ್ಣು"
+      - "ಮೂರು ಇದೆ"
       - "ಒಂದು ಎರಡು ಮೂರು"
-      - "count_3"
+    englishPatterns:
       - "three"
+      - "three fruits"
+    romanizedPatterns:
+      - "mooru"
+      - "muru"
+      - "mooru hannu"
+      - "ondu eradu mooru"
 
   star_help:
-    narration: "ಬಾ ಒಟ್ಟಿಗೆ ಎಣಿಸೋಣ — ಒಂದು, ಎರಡು, ಮೂರು! ಮೂರು ಸಿಹಿಯಾದ ಹೊಳೆಯುವ ಹಣ್ಣುಗಳು!"
+    narration: "ಬಾ, ಜೊತೆ ಎಣಿಸೋಣ. ಒಂದು, ಎರಡು, ಮೂರು! ಮೂರು ಹಣ್ಣು!"
 
   share_fruit_choice:
-    prompt: "ಮುನಿಯ ಕೈಯಲ್ಲಿ ಸಿಹಿಯಾದ ಹಣ್ಣುಗಳಿವೆ. ಮೊದಲು ಯಾರಿಗೆ ಕೊಡೋಣ — ಮಿಣುಕು ಹುಳು ಟ್ವಿಗೆ ಕೊಡೋಣ್ವಾ, ಅಥವಾ ಅಜ್ಜಿ ಗೂಬೆಗೆ ಕೊಡೋಣ್ವಾ?"
-    hint: "'ಟ್ವಿ' ಅಥವಾ 'ಅಜ್ಜಿ ಗೂಬೆ' ಅಂತ ನಿನ್ನ ಧ್ವನಿಯಲ್ಲಿ ಹೇಳು!"
+    prompt: "ಮುನಿ ಮೂರು ಹಣ್ಣು ತೆಗೆದುಕೊಂಡಿತು. ಯಾರಿಗೆ ಮೊದಲು ಕೊಡೋಣ? ಚುಕ್ಕಿಗಾ, ಅಜ್ಜಿ ಗೂಬೆಗಾ?"
+    hint: "'ಚುಕ್ಕಿ' ಅಥವಾ 'ಅಜ್ಜಿ ಗೂಬೆ' ಅಂತ ಹೇಳು!"
     options:
-      twi_friend: "ಮಿಣುಕು ಹುಳು ಟ್ವಿ"
+      twi_friend: "ಮಿಣುಕು ಹುಳು ಚುಕ್ಕಿ"
       owl_grandma: "ಅಜ್ಜಿ ಗೂಬೆ"
     acceptedPatterns:
       twi_friend:
+        - "ಚುಕ್ಕಿ"
         - "ಟ್ವಿ"
         - "ಮಿಣುಕು ಹುಳು"
         - "ಹುಳು"
@@ -148,52 +319,195 @@ beats:
         - "ಗೂಬೆ"
         - "ಅಜ್ಜಿ"
         - "ಎರಡನೇ"
+    englishPatterns:
+      twi_friend:
+        - "twi"
+        - "firefly"
+        - "the firefly"
+        - "first"
+      owl_grandma:
+        - "owl"
+        - "grandma"
+        - "owl grandma"
+        - "second"
+    romanizedPatterns:
+      twi_friend:
+        - "tvi"
+        - "minuku hulu"
+        - "hulu"
+      owl_grandma:
+        - "gube"
+        - "ajji gube"
+        - "ajji"
 
+  # One extra interaction on each sharing branch, then both meet at the pond.
   share_twi_scene:
-    narration: "ಸಿಹಿ ಹಣ್ಣು ತಿಂದು ಟ್ವಿ ಇನ್ನೂ ಜೋರಾಗಿ ಹೊಳೆಯಿತು! ಅದರ ಬೆಳಕಿನಲ್ಲಿ ಕೊಳದ ತಾವರೆ ಹೂವಿನೊಳಗೆ ಒಂದು ಪುಟ್ಟ ನಕ್ಷತ್ರ ಕಂಡಿತು!"
+    narration: "ಚುಕ್ಕಿ ಹಣ್ಣು ತಿಂದು ಇನ್ನೂ ಜೋರಾಗಿ ಹೊಳೆಯಿತು! ಅದರ ಬೆಳಕಲ್ಲಿ ಕೊಳದ ತಾವರೆ ಕಾಣುತ್ತೆ."
+
+  twi_song:
+    prompt: "ಚುಕ್ಕಿ ಖುಷಿಯಿಂದ ಮಿನುಗುತ್ತೆ. ಜೊತೆಗೆ 'ಮಿನುಗು ಮಿನುಗು ಪುಟ್ಟ ನಕ್ಷತ್ರ' ಅಂತ ಹಾಡೋಣ!"
+    hint: "'ಮಿನುಗು' ಅಂತ ಅಥವಾ 'ಹಾಡೋಣ' ಅಂತ ಹೇಳು!"
+    choices:
+      sing_twinkle: "ಮಿನುಗು ಮಿನುಗು!"
+      sing_together: "ಹಾಡೋಣ!"
+    acceptedPatterns:
+      - "ಮಿನುಗು"
+      - "ಮಿನುಗು ಮಿನುಗು"
+      - "ಪುಟ್ಟ ನಕ್ಷತ್ರ"
+      - "ಟ್ವಿಂಕಲ್"
+      - "ಹಾಡು"
+      - "ಹಾಡೋಣ"
+    englishPatterns:
+      - "twinkle"
+      - "twinkle twinkle"
+      - "sing"
+      - "sing a song"
+    romanizedPatterns:
+      - "minugu"
+      - "twinkle"
+      - "hadu"
+      - "hadona"
+      - "minuku"
 
   share_owl_scene:
-    narration: "ಹಣ್ಣು ತಿಂದು ಖುಷಿಯಾದ ಅಜ್ಜಿ ಗೂಬೆ ರೆಕ್ಕೆ ಬೀಸಿ, ಕೊಳದ ತಾವರೆ ಹೂವಿನೊಳಗೆ ಅಡಗಿದ್ದ ಪುಟ್ಟ ನಕ್ಷತ್ರವನ್ನು ತೋರಿಸಿತು!"
+    narration: "ಹಣ್ಣು ತಿಂದು ಖುಷಿಯಾದ ಅಜ್ಜಿ ಗೂಬೆ ರೆಕ್ಕೆ ಬೀಸಿತು. 'ಕೊಳದಲ್ಲಿ ನೋಡು!' ಅಂತ ಹೇಳಿತು."
+
+  owl_hug:
+    prompt: "ಅಜ್ಜಿ ಗೂಬೆಗೆ ಮುದ್ದು ಕಳುಹಿಸೋಣ! ಮೂರು ಸಲ ಚಪ್ಪಾಳೆ ತಟ್ಟು!"
+    hint: "ಚಪ್ಪಾಳೆ, ಚಪ್ಪಾಳೆ, ಚಪ್ಪಾಳೆ! ಮೂರು ಸಲ ತಟ್ಟು."
+    acceptedPatterns:
+      - "ಚಪ್ಪಾಳೆ"
+      - "ಚಪ್ಪಾಳೆ ತಟ್ಟು"
+      - "ಮುದ್ದು"
+      - "ತಟ್ಟು"
+    englishPatterns:
+      - "clap"
+      - "clap clap"
+      - "hug"
+      - "hug the owl"
+    romanizedPatterns:
+      - "chappale"
+      - "muddu"
+      - "tattu"
+      - "chappale tattu"
+
+  # --- Act 6: the star in the lotus pond ----------------------------------
+  pond_find:
+    narration: "ಇಬ್ಬರೂ ಕೊಳದ ಹತ್ತಿರ ಬಂದರು. ತಾವರೆ ಹೂವಿನೊಳಗೆ ಏನೋ ಮಿಣುಕುತ್ತಿದೆ!"
 
   find_star_color_question:
-    prompt: "ನೋಡು! ತಾವರೆ ಹೂವಿನೊಳಗೆ ಕಳೆದುಹೋದ ನಕ್ಷತ್ರ ಮಿಣುಗುತ್ತಿದೆ! ಆ ನಕ್ಷತ್ರ ಯಾವ ಬಣ್ಣದಲ್ಲಿದೆ ಹೇಳುತ್ತೀಯಾ?"
-    hint: "ಅದು 'ಹಳದಿ' ಅಥವಾ 'ಚಿನ್ನದ ಬಣ್ಣ'ದಲ್ಲಿದೆ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ!"
+    prompt: "ನೋಡು! ತಾವರೆ ಹೂವಿನೊಳಗೆ ನಮ್ಮ ನಕ್ಷತ್ರ ಇದೆ! ಅದು ಯಾವ ಬಣ್ಣ?"
+    hint: "ಅದು 'ಹಳದಿ' ಬಣ್ಣ. ಚಿನ್ನದ ತರಹ ಹೊಳೆಯುತ್ತೆ!"
     choices:
-      yellow_gold: "ಹಳದಿ / ಚಿನ್ನದ ಬಣ್ಣ"
+      yellow_gold: "ಹಳದಿ ಚಿನ್ನದ ಬಣ್ಣ"
     acceptedPatterns:
       - "ಹಳದಿ"
+      - "ಹಳದಿ ಬಣ್ಣ"
       - "ಚಿನ್ನ"
       - "ಚಿನ್ನದ"
       - "ಬಂಗಾರ"
+      - "ಯೆಲ್ಲೋ"
+    englishPatterns:
       - "yellow"
-      - "yellow_gold"
+      - "gold"
+      - "golden"
+    romanizedPatterns:
+      - "haladi"
+      - "haladi banna"
+      - "bangara"
+      - "channa"
 
   star_warm_narration:
-    narration: "ಸರಿಯಾಗಿ ಹೇಳಿದಿ! ಹಳದಿ ಚಿನ್ನದ ಬಣ್ಣದ ನಕ್ಷತ್ರವನ್ನು ಮುನಿ ತನ್ನ ಮೃದುವಾದ ಸೊಂಡಿಲಿನಿಂದ ಪ್ರೀತಿಯಿಂದ ಎತ್ತಿಕೊಂಡಿತು."
+    narration: "ಸರಿ! ಹಳದಿ ಚಿನ್ನದ ಬಣ್ಣದ ನಕ್ಷತ್ರ. ಮುನಿ ಅದನ್ನು ಸೊಂಡಿಲಿನಿಂದ ಎತ್ತಿಕೊಂಡಿತು."
 
   star_color_help:
-    narration: "ಹಳದಿ ಚಿನ್ನದ ಬಣ್ಣದ ಆ ಪುಟ್ಟ ನಕ್ಷತ್ರವನ್ನು ಮುನಿ ತನ್ನ ಮೃದುವಾದ ಸೊಂಡಿಲಿನಿಂದ ಪ್ರೀತಿಯಿಂದ ಎತ್ತಿಕೊಂಡಿತು."
+    narration: "ಹಳದಿ ಚಿನ್ನದ ಬಣ್ಣದ ನಕ್ಷತ್ರ. ಮುನಿ ಅದನ್ನು ಸೊಂಡಿಲಿನಿಂದ ಎತ್ತಿಕೊಂಡಿತು."
 
+  pond_moonlight:
+    narration: "ಚಂದ್ರನ ಬೆಳಕು ಕೊಳದ ಮೇಲೆ ಬಿದ್ದಿದೆ. ನಕ್ಷತ್ರ ಮುನಿಯ ಸೊಂಡಿಲ ಮೇಲೆ ಮಿಣುಕುತ್ತೆ. ಈಗ ಮೇಲೆ ಹೋಗೋಣ!"
+
+  # --- Act 7: the star goes home ------------------------------------------
   star_whisper:
-    prompt: "ಈಗ ಪುಟ್ಟ ನಕ್ಷತ್ರವನ್ನು ಮನೆಗೆ ಕಳುಹಿಸೋಣ! ಅದನ್ನು ಆಕಾಶಕ್ಕೆ ಹಾರಿಸಲು ಪ್ರೀತಿಯಿಂದ 'ಹಾರು ನಕ್ಷತ್ರ' ಅಂತ ಜೋರಾಗಿ ಹೇಳು!"
+    prompt: "ನಕ್ಷತ್ರವನ್ನು ಮನೆಗೆ ಕಳುಹಿಸೋಣ! ಜೋರಾಗಿ 'ಹಾರು ನಕ್ಷತ್ರ' ಅಂತ ಹೇಳು!"
     hint: "'ಹಾರು ನಕ್ಷತ್ರ' ಅಂತ ಜೋರಾಗಿ ಹೇಳು ಪುಟ್ಟಾ!"
     choices:
       fly_star: "ಹಾರು ನಕ್ಷತ್ರ!"
-      twinkle_star: "ಟ್ವಿಂಕಲ್ ನಕ್ಷತ್ರ!"
+      twinkle_star: "ಮಿನುಗು ನಕ್ಷತ್ರ!"
     acceptedPatterns:
       - "ಹಾರು"
       - "ಹಾರು ನಕ್ಷತ್ರ"
       - "ನಕ್ಷತ್ರ"
+      - "ಮಿನುಗು"
+      - "ಮಿನುಗು ನಕ್ಷತ್ರ"
       - "ಟ್ವಿಂಕಲ್"
-      - "ಟ್ವಿಂಕಲ್ ನಕ್ಷತ್ರ"
       - "ಮೇಲೆ"
       - "ಹೋಗು"
-      - "ಹೌದು"
-      - "fly_star"
-      - "twinkle_star"
+    englishPatterns:
+      - "fly"
+      - "fly star"
+      - "twinkle"
+      - "go up"
+      - "up"
+    romanizedPatterns:
+      - "haru"
+      - "haru nakshatra"
+      - "nakshatra"
+      - "mele"
+      - "hogu"
+      - "twinkle nakshatra"
 
   star_flies_scene:
-    narration: "ಶುಂಯ್! ನಿನಗಾಗಿ ನಕ್ಷತ್ರ ಮೇಲೇರಿ ಹಾರಿತು! ಚಂದ್ರಮಾಮನ ಪಕ್ಕದಲ್ಲಿ ಕುಳಿತು ಖುಷಿಯಿಂದ ಕಣ್ಣು ಮಿಟುಕಿಸಿತು!"
+    narration: "ಶುಂಯ್! ನಕ್ಷತ್ರ ಮೇಲೆ ಹಾರಿತು. ಚಂದ್ರನ ಪಕ್ಕ ಕೂತು ಕಣ್ಣು ಮಿಟುಕಿಸಿತು!"
+
+  # --- Act 8: goodbye ------------------------------------------------------
+  goodbye_meet:
+    narration: "ಚುಕ್ಕಿ ಮತ್ತು ಅಜ್ಜಿ ಗೂಬೆ ಹಾರಿ ಬಂದರು. 'ನೀನು ನಮಗೆ ಸಹಾಯ ಮಾಡಿದಿ!' ಅಂತ ಹೇಳಿದರು."
+
+  goodbye_message_choice:
+    prompt: "ನೀನು ಅವರಿಗೆ ಏನು ಹೇಳ್ತೀಯಾ? ಧನ್ಯವಾದ ಹೇಳೋಣ್ವಾ, ಅಥವಾ ಶುಭ ರಾತ್ರಿ ಹೇಳೋಣ್ವಾ?"
+    hint: "'ಧನ್ಯವಾದ' ಅಥವಾ 'ಶುಭ ರಾತ್ರಿ' ಅಂತ ಹೇಳು!"
+    options:
+      thank_you: "ಧನ್ಯವಾದ!"
+      goodnight: "ಶುಭ ರಾತ್ರಿ!"
+    acceptedPatterns:
+      thank_you:
+        - "ಧನ್ಯವಾದ"
+        - "ಧನ್ಯವಾದಗಳು"
+        - "ಥ್ಯಾಂಕ್ಸ್"
+      goodnight:
+        - "ಶುಭ ರಾತ್ರಿ"
+        - "ಸುಖ ನಿದ್ದೆ"
+        - "ನಿದ್ದೆ"
+        - "ಗುಡ್ ನೈಟ್"
+    englishPatterns:
+      thank_you:
+        - "thank you"
+        - "thanks"
+        - "thankyou"
+      goodnight:
+        - "good night"
+        - "goodnight"
+        - "sleep well"
+        - "sweet dreams"
+    romanizedPatterns:
+      thank_you:
+        - "dhanyavada"
+        - "dhanyavadagalu"
+        - "thanks"
+      goodnight:
+        - "sukha nidde"
+        - "nidde"
+        - "good night"
+        - "shubha ratri"
+
+  goodbye_thanks:
+    narration: "ಧನ್ಯವಾದ! ಚುಕ್ಕಿ ಮಿಣುಕಿತು, ಅಜ್ಜಿ ಗೂಬೆ ನಕ್ಕಿತು. ಎಲ್ಲರಿಗೂ ಖುಷಿ!"
+
+  goodbye_goodnight:
+    narration: "ಶುಭ ರಾತ್ರಿ! ಚುಕ್ಕಿ ಕಣ್ಣು ಮಿಟುಕಿಸಿತು, ಅಜ್ಜಿ ಗೂಬೆ ನಕ್ಕಿತು. ಮುನಿ ಕೈ ಬೀಸಿತು!"
+
+  goodbye_hearts:
+    narration: "ಚುಕ್ಕಿ, ಅಜ್ಜಿ ಗೂಬೆ, ಮುನಿ — ಎಲ್ಲರೂ ನಿನಗೆ ಮುದ್ದು ಮಾಡಿದರು. ನೀನು ಒಳ್ಳೆಯ ಗೆಳೆಯ!"
 
   ending:
-    narration: "ಅದ್ಭುತ! ನಿನ್ನ ಮತ್ತು ಮುನಿಯ ಸಹಾಯದಿಂದ ಚಿಕ್ಕ ನಕ್ಷತ್ರ ಮತ್ತೆ ಆಕಾಶಕ್ಕೆ ಸೇರಿಕೊಂಡಿತು. ಟ್ವಿ, ಅಜ್ಜಿ ಗೂಬೆ ಮತ್ತು ಮುನಿ ಎಲ್ಲರೂ ನಿನಗೆ ಧನ್ಯವಾದ ಹೇಳುತ್ತಿದ್ದಾರೆ. ಇಂದು ನೀನು ನಿಜವಾದ ನಕ್ಷತ್ರ ಗೆಳೆಯ! ಶುಭರಾತ್ರಿ ಪುಟ್ಟಾ!"
+    narration: "ನೀನು ಸಹಾಯ ಮಾಡಿದಿ. ಪುಟ್ಟ ನಕ್ಷತ್ರ ಮತ್ತೆ ಆಕಾಶದಲ್ಲಿ ಮಿಣುಕುತ್ತೆ! ಮುನಿ, ಚುಕ್ಕಿ, ಗೂಬೆ ಎಲ್ಲರೂ ಸಂತೋಷದಿಂದ ಇದ್ದಾರೆ. ಶುಭ ರಾತ್ರಿ ಪುಟ್ಟಾ!"

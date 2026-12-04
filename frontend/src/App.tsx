@@ -16,6 +16,7 @@ const DEFAULT_PREFS: KidPreferences = {
   trailingSilenceMs: 1100,
   ttsSpeed: 0.9,
   ttsEngine: "mms-tts-kan",
+  voiceGender: "female",
   micSensitivity: 0.18,
   calmMode: true
 };
@@ -187,6 +188,9 @@ export function App() {
               runAction(() => storyApi.submitTouch(activeTurn.session.sessionId, targetId, value))
             }
             onRequestHint={() => runAction(() => storyApi.requestHint(activeTurn.session.sessionId))}
+            onVoiceChange={(voice) =>
+              runAction(() => storyApi.setSessionVoice(activeTurn.session.sessionId, voice))
+            }
             onPause={() => runAction(() => storyApi.pause(activeTurn.session.sessionId))}
             onResume={() => runAction(() => storyApi.resume(activeTurn.session.sessionId))}
             onSafetyEscalate={() => runAction(() => storyApi.escalateSafety(activeTurn.session.sessionId))}

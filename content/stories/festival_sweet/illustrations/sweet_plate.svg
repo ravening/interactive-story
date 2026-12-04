@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ತಟ್ಟೆಯಲ್ಲಿ ನಾಲ್ಕು ಸಿಹಿ ಲಡ್ಡು">
+  <defs>
+    <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBEFD9"/>
+      <stop offset="100%" stop-color="#F0D9B4"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6E2BF"/>
+      <stop offset="100%" stop-color="#EBCF9F"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FAFC"/>
+      <stop offset="100%" stop-color="#CDD8DF"/>
+    </linearGradient>
+    <radialGradient id="sweetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD98A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFC964" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#wallWarm)"/>
+
+  <!-- soft festive dots on the wall -->
+  <g fill="#E8B98A" opacity="0.5">
+    <circle cx="96" cy="86" r="8"/>
+    <circle cx="166" cy="60" r="5"/>
+    <circle cx="700" cy="78" r="9"/>
+    <circle cx="742" cy="132" r="5"/>
+    <circle cx="60" cy="176" r="6"/>
+    <circle cx="640" cy="150" r="6"/>
+  </g>
+
+  <!-- table cloth -->
+  <path d="M0 236 L800 236 L800 480 L0 480 Z" fill="url(#cloth)"/>
+  <g stroke="#DFBE8C" stroke-width="4" opacity="0.7">
+    <line x1="0" y1="288" x2="800" y2="288"/>
+    <line x1="0" y1="342" x2="800" y2="342"/>
+    <line x1="0" y1="396" x2="800" y2="396"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+  </g>
+
+  <!-- glow and shadow under the plate -->
+  <ellipse cx="400" cy="336" rx="290" ry="120" fill="url(#sweetGlow)">
+    <animate attributeName="opacity" values="0.6;0.95;0.6" dur="3.8s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="404" cy="378" rx="248" ry="40" fill="#D6B27A" opacity="0.55"/>
+
+  <!-- steel plate -->
+  <ellipse cx="400" cy="344" rx="256" ry="96" fill="url(#steel)"/>
+  <ellipse cx="400" cy="338" rx="238" ry="86" fill="#E7EEF2"/>
+  <ellipse cx="400" cy="334" rx="198" ry="67" fill="#F8FBFC"/>
+  <ellipse cx="400" cy="331" rx="182" ry="58" fill="#EDF3F6"/>
+  <ellipse cx="400" cy="331" rx="182" ry="58" fill="none" stroke="#D3DFE7" stroke-width="4"/>
+
+  <!-- sweet one, back left -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="3.4s" repeatCount="indefinite"/>
+    <circle cx="296" cy="310" r="46" fill="#E9A94A"/>
+    <circle cx="290" cy="303" r="37" fill="#F2B963"/>
+    <circle cx="283" cy="292" r="6" fill="#C07E24"/>
+    <circle cx="307" cy="299" r="5" fill="#C07E24"/>
+    <circle cx="288" cy="318" r="5" fill="#C07E24"/>
+    <circle cx="311" cy="320" r="4" fill="#C07E24"/>
+    <circle cx="296" cy="310" r="46" fill="none" stroke="#D18C2F" stroke-width="3"/>
+    <circle cx="281" cy="294" r="7" fill="#FBDCA0" opacity="0.85"/>
+  </g>
+
+  <!-- sweet two, back right -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,-5;0,0;0,-5" dur="3.8s" repeatCount="indefinite"/>
+    <circle cx="504" cy="310" r="46" fill="#E9A94A"/>
+    <circle cx="498" cy="303" r="37" fill="#F2B963"/>
+    <circle cx="491" cy="292" r="6" fill="#C07E24"/>
+    <circle cx="515" cy="299" r="5" fill="#C07E24"/>
+    <circle cx="496" cy="318" r="5" fill="#C07E24"/>
+    <circle cx="519" cy="320" r="4" fill="#C07E24"/>
+    <circle cx="504" cy="310" r="46" fill="none" stroke="#D18C2F" stroke-width="3"/>
+    <circle cx="489" cy="294" r="7" fill="#FBDCA0" opacity="0.85"/>
+  </g>
+
+  <!-- sweet three, top middle -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="4.2s" repeatCount="indefinite"/>
+    <circle cx="400" cy="272" r="46" fill="#E9A94A"/>
+    <circle cx="394" cy="265" r="37" fill="#F2B963"/>
+    <circle cx="387" cy="254" r="6" fill="#C07E24"/>
+    <circle cx="411" cy="261" r="5" fill="#C07E24"/>
+    <circle cx="392" cy="280" r="5" fill="#C07E24"/>
+    <circle cx="415" cy="282" r="4" fill="#C07E24"/>
+    <circle cx="400" cy="272" r="46" fill="none" stroke="#D18C2F" stroke-width="3"/>
+    <circle cx="385" cy="256" r="7" fill="#FBDCA0" opacity="0.85"/>
+  </g>
+
+  <!-- sweet four, front middle -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,-4;0,0;0,-4" dur="3.1s" repeatCount="indefinite"/>
+    <circle cx="400" cy="356" r="46" fill="#E9A94A"/>
+    <circle cx="394" cy="349" r="37" fill="#F2B963"/>
+    <circle cx="387" cy="338" r="6" fill="#C07E24"/>
+    <circle cx="411" cy="345" r="5" fill="#C07E24"/>
+    <circle cx="392" cy="364" r="5" fill="#C07E24"/>
+    <circle cx="415" cy="366" r="4" fill="#C07E24"/>
+    <circle cx="400" cy="356" r="46" fill="none" stroke="#D18C2F" stroke-width="3"/>
+    <circle cx="385" cy="340" r="7" fill="#FBDCA0" opacity="0.85"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFF6D2">
+    <circle cx="196" cy="250" r="6">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="612" cy="242" r="7">
+      <animate attributeName="opacity" values="1;0.25;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="356" r="5">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="146" cy="366" r="5">
+      <animate attributeName="opacity" values="1;0.3;1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

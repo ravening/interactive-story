@@ -130,8 +130,9 @@ export async function playKannadaNarration(
     }
   }
 
-  // 2. Synthesize on demand via local Python Kannada TTS (mms-tts-kan)
-  if (ttsEngine === "mms-tts-kan" && token === playbackToken) {
+  // 2. Synthesize on demand via the local Python TTS (svara, or the mms fallback).
+  //    "browser" skips this and goes straight to the OS voice.
+  if (ttsEngine !== "browser" && token === playbackToken) {
     try {
       const res = await storyApi.synthesizeTts(text, ttsSpeed);
       if (token === playbackToken && res.audioUrl) {

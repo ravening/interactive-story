@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ಬೆಳಗ್ಗೆ ಸೂರ್ಯನ ಬೆಳಕಿನಲ್ಲಿ ಮನೆಯಲ್ಲಿ ಮಲಗಿರುವ ನಾಯಿಮರಿ ಡಾಲಿ ಮತ್ತು ಅಮ್ಮ ನಾಯಿ">
+  <defs>
+    <linearGradient id="morning5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDC9"/>
+      <stop offset="55%" stop-color="#FFDCA6"/>
+      <stop offset="100%" stop-color="#FFC98F"/>
+    </linearGradient>
+    <linearGradient id="grass5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FB877"/>
+      <stop offset="100%" stop-color="#5C8A55"/>
+    </linearGradient>
+    <linearGradient id="wood5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B98055"/>
+      <stop offset="100%" stop-color="#8B5A3C"/>
+    </linearGradient>
+    <radialGradient id="sun5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF1B8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#morning5)"/>
+
+  <!-- Morning sun -->
+  <circle cx="652" cy="96" r="118" fill="url(#sun5)">
+    <animate attributeName="r" values="106;126;106" dur="7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="652" cy="96" r="46" fill="#FFD166"/>
+  <g stroke="#FFE08A" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <animate attributeName="opacity" values="0.45;0.8;0.45" dur="6s" repeatCount="indefinite"/>
+    <line x1="652" y1="20" x2="652" y2="2"/>
+    <line x1="716" y1="46" x2="736" y2="34"/>
+    <line x1="744" y1="98" x2="766" y2="98"/>
+    <line x1="712" y1="152" x2="730" y2="166"/>
+    <line x1="590" y1="150" x2="574" y2="164"/>
+    <line x1="562" y1="96" x2="540" y2="96"/>
+    <line x1="592" y1="44" x2="574" y2="30"/>
+  </g>
+
+  <!-- Soft morning clouds -->
+  <g fill="#FFF3DC" opacity="0.9">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;12,0;0,0" dur="20s" repeatCount="indefinite"/>
+      <path d="M108 108 Q140 74 190 86 Q232 64 268 94 Q312 100 312 126 Q272 152 180 144 Q120 138 108 108 Z"/>
+    </g>
+  </g>
+  <g fill="#FFEBCB" opacity="0.8">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-10,0;0,0" dur="24s" repeatCount="indefinite"/>
+      <path d="M420 78 Q444 54 480 64 Q508 46 532 68 Q560 72 560 92 Q532 112 476 106 Q432 102 420 78 Z"/>
+    </g>
+  </g>
+
+  <!-- Two little birds -->
+  <g stroke="#8C6A4E" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;40,-12;82,-2;40,-12;0,0" dur="18s" repeatCount="indefinite"/>
+      <path d="M496 168 Q506 156 516 168 Q526 156 536 168"/>
+      <path d="M556 196 Q564 186 572 196 Q580 186 588 196"/>
+    </g>
+  </g>
+
+  <!-- Grassy ground -->
+  <path d="M0 340 Q200 320 420 332 Q620 342 800 324 L800 480 L0 480 Z" fill="url(#grass5)"/>
+  <path d="M0 416 Q220 400 440 410 Q640 420 800 402 L800 480 L0 480 Z" fill="#6B9A5E" opacity="0.8"/>
+
+  <!-- Stepping stones to the kennel -->
+  <ellipse cx="470" cy="440" rx="34" ry="10" fill="#C9B89A"/>
+  <ellipse cx="534" cy="456" rx="28" ry="9" fill="#BFAE90"/>
+  <ellipse cx="410" cy="462" rx="26" ry="8" fill="#BFAE90"/>
+
+  <!-- Kennel -->
+  <path d="M92 268 L266 180 L440 268 Q412 282 266 282 Q120 282 92 268 Z" fill="#8B5A3C"/>
+  <path d="M110 264 L266 190 L422 264 Q400 272 266 272 Q132 272 110 264 Z" fill="#A9744B"/>
+  <rect x="132" y="262" width="268" height="140" rx="8" fill="url(#wood5)"/>
+  <g stroke="#6E442B" stroke-width="3" opacity="0.6">
+    <line x1="176" y1="266" x2="176" y2="402"/>
+    <line x1="220" y1="266" x2="220" y2="402"/>
+    <line x1="312" y1="266" x2="312" y2="402"/>
+    <line x1="356" y1="266" x2="356" y2="402"/>
+  </g>
+
+  <!-- Round doorway with warm light inside -->
+  <circle cx="266" cy="342" r="66" fill="#6B4429"/>
+  <circle cx="266" cy="342" r="56" fill="#F6C878"/>
+  <circle cx="266" cy="342" r="56" fill="#FFE6A7" opacity="0.6">
+    <animate attributeName="opacity" values="0.45;0.8;0.45" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Mother dog asleep inside -->
+  <g>
+    <ellipse cx="316" cy="378" rx="42" ry="28" fill="#C4946A"/>
+    <circle cx="300" cy="332" r="30" fill="#D3A075"/>
+    <ellipse cx="322" cy="336" rx="10" ry="17" fill="#B8835A"/>
+    <ellipse cx="274" cy="346" rx="17" ry="11" fill="#F0D9BC"/>
+    <ellipse cx="274" cy="339" rx="5" ry="3.6" fill="#3B2A22"/>
+    <path d="M292 316 Q299 309 306 316" stroke="#5B4230" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M282 344 Q288 338 295 344" stroke="#5B4230" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Dolly curled up warm inside -->
+  <g transform="translate(252,374)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="4.4s" repeatCount="indefinite"/>
+      <ellipse cx="0" cy="0" rx="38" ry="22" fill="#EBC49B"/>
+      <circle cx="-22" cy="-12" r="20" fill="#F0CDA4"/>
+      <ellipse cx="-34" cy="-2" rx="7" ry="13" fill="#C99062"/>
+      <ellipse cx="-12" cy="-29" rx="7" ry="11" fill="#C99062"/>
+      <ellipse cx="-26" cy="-2" rx="11" ry="8" fill="#F9E9D5"/>
+      <ellipse cx="-26" cy="-6" rx="3.6" ry="2.8" fill="#3B2A22"/>
+      <path d="M-36 -16 Q-30 -10 -24 -16" stroke="#5B4230" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M30 6 Q54 12 46 28" stroke="#EBC49B" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Door frame ring on top -->
+  <circle cx="266" cy="342" r="66" fill="none" stroke="#7A5033" stroke-width="10"/>
+
+  <!-- Last raindrops from the roof edge -->
+  <g fill="#BFDCEA">
+    <ellipse cx="118" cy="278" rx="3.4" ry="5">
+      <animate attributeName="cy" values="278;308;278" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0;0.9" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="414" cy="276" rx="3" ry="4.6">
+      <animate attributeName="cy" values="276;304;276" dur="6.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0;0.85" dur="6.4s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- Flowers in the grass -->
+  <g>
+    <circle cx="92" cy="430" r="7" fill="#FFD166"/>
+    <circle cx="92" cy="418" r="7" fill="#FFF6E4"/>
+    <circle cx="80" cy="424" r="7" fill="#FFF6E4"/>
+    <circle cx="104" cy="424" r="7" fill="#FFF6E4"/>
+    <circle cx="92" cy="424" r="6" fill="#F4A259"/>
+    <path d="M92 434 L92 458" stroke="#4F7A48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="588" cy="428" r="6" fill="#FFD166"/>
+    <circle cx="588" cy="417" r="6" fill="#FFF6E4"/>
+    <circle cx="577" cy="423" r="6" fill="#FFF6E4"/>
+    <circle cx="599" cy="423" r="6" fill="#FFF6E4"/>
+    <circle cx="588" cy="423" r="5" fill="#F4A259"/>
+    <path d="M588 432 L588 454" stroke="#4F7A48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="700" cy="440" r="6" fill="#FFD166"/>
+    <circle cx="700" cy="429" r="6" fill="#FFF6E4"/>
+    <circle cx="689" cy="435" r="6" fill="#FFF6E4"/>
+    <circle cx="711" cy="435" r="6" fill="#FFF6E4"/>
+    <circle cx="700" cy="435" r="5" fill="#F4A259"/>
+    <path d="M700 444 L700 466" stroke="#4F7A48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Grass tufts -->
+  <path d="M520 480 Q534 448 548 480 Z" fill="#4F7A48"/>
+  <path d="M566 480 Q578 452 592 480 Z" fill="#4F7A48"/>
+  <path d="M150 480 Q162 452 176 480 Z" fill="#4F7A48"/>
+</svg>

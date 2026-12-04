@@ -1,0 +1,384 @@
+storyId: crow_and_the_pot
+defaultLanguage: kn-IN
+supportedLanguages:
+  - kn-IN
+ageRange:
+  - 4
+  - 7
+estimatedDurationMinutes: 9
+characters:
+  - id: crow
+    nameKey: characters.crow
+  - id: sparrow
+    nameKey: characters.sparrow
+startBeatId: intro
+
+# Five illustrations carry thirty-one beats: cover, pot_scene, sparrow_tree,
+# pebbles and ending. Art is reused on purpose so the child tracks one place.
+beats:
+  - id: intro
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.intro.narration
+    audioKey: audio/kn-IN/intro.wav
+    sfx: sparkle
+    transitions:
+      next: search_water
+
+  - id: search_water
+    type: narration
+    illustration: illustrations/cover.svg
+    textKey: beats.search_water.narration
+    audioKey: audio/kn-IN/search_water.wav
+    sfx: twinkle
+    transitions:
+      next: find_pot
+
+  - id: find_pot
+    type: narration
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.find_pot.narration
+    audioKey: audio/kn-IN/find_pot.wav
+    sfx: twinkle
+    transitions:
+      next: what_inside
+
+  - id: what_inside
+    type: speech_question
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.what_inside.prompt
+    hintKey: beats.what_inside.hint
+    audioKey: audio/kn-IN/what_inside.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: say_water
+          labelKey: beats.what_inside.choices.say_water
+    transitions:
+      onSuccess: see_water
+      onMaxAttempts: see_water
+
+  - id: see_water
+    type: narration
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.see_water.narration
+    audioKey: audio/kn-IN/see_water.wav
+    sfx: twinkle
+    transitions:
+      next: beak_try
+
+  - id: beak_try
+    type: narration
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.beak_try.narration
+    audioKey: audio/kn-IN/beak_try.wav
+    transitions:
+      next: tip_pot
+
+  - id: tip_pot
+    type: narration
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.tip_pot.narration
+    audioKey: audio/kn-IN/tip_pot.wav
+    transitions:
+      next: meet_sparrow
+
+  - id: meet_sparrow
+    type: narration
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.meet_sparrow.narration
+    audioKey: audio/kn-IN/meet_sparrow.wav
+    sfx: twinkle
+    transitions:
+      next: what_to_do
+
+  - id: what_to_do
+    type: choice
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.what_to_do.prompt
+    hintKey: beats.what_to_do.hint
+    audioKey: audio/kn-IN/what_to_do.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: pebbles
+          labelKey: beats.what_to_do.options.pebbles
+          illustration: illustrations/pebbles.svg
+          setVariable:
+            route: pebbles
+        - id: break_pot
+          labelKey: beats.what_to_do.options.break_pot
+          illustration: illustrations/pot_scene.svg
+          setVariable:
+            route: break_pot
+    transitions:
+      branches:
+        pebbles: pebbles_idea
+        break_pot: pot_cracks
+      onMaxAttempts: pebbles_idea
+
+  - id: pebbles_idea
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.pebbles_idea.narration
+    audioKey: audio/kn-IN/pebbles_idea.wav
+    sfx: twinkle
+    transitions:
+      next: first_pebble
+
+  - id: pot_cracks
+    type: narration
+    illustration: illustrations/pot_scene.svg
+    textKey: beats.pot_cracks.narration
+    audioKey: audio/kn-IN/pot_cracks.wav
+    transitions:
+      next: sparrow_idea
+
+  - id: sparrow_idea
+    type: narration
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.sparrow_idea.narration
+    audioKey: audio/kn-IN/sparrow_idea.wav
+    sfx: twinkle
+    transitions:
+      next: pebbles_idea
+
+  - id: first_pebble
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.first_pebble.narration
+    audioKey: audio/kn-IN/first_pebble.wav
+    sfx: stomp
+    transitions:
+      next: count_pebbles
+
+  - id: count_pebbles
+    type: counting
+    illustration: illustrations/pebbles.svg
+    textKey: beats.count_pebbles.prompt
+    hintKey: beats.count_pebbles.hint
+    audioKey: audio/kn-IN/count_pebbles.wav
+    interaction:
+      mode: speech
+      expectedNumber: 4
+      maxAttempts: 3
+      quickChoices:
+        - id: count_three
+          labelKey: beats.count_pebbles.choices.three
+          value: "3"
+        - id: count_four
+          labelKey: beats.count_pebbles.choices.four
+          value: "4"
+        - id: count_five
+          labelKey: beats.count_pebbles.choices.five
+          value: "5"
+    transitions:
+      onSuccess: drop_pebble
+      onMaxAttempts: count_help
+
+  - id: count_help
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.count_help.narration
+    audioKey: audio/kn-IN/count_help.wav
+    transitions:
+      next: drop_pebble
+
+  - id: drop_pebble
+    type: sound_prompt
+    illustration: illustrations/pebbles.svg
+    textKey: beats.drop_pebble.prompt
+    hintKey: beats.drop_pebble.hint
+    audioKey: audio/kn-IN/drop_pebble.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: tap_sound
+          labelKey: beats.drop_pebble.choices.tap_sound
+        - id: clap_action
+          labelKey: beats.drop_pebble.choices.clap_action
+    transitions:
+      onSuccess: water_rises
+      onMaxAttempts: pebble_help
+
+  - id: pebble_help
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.pebble_help.narration
+    audioKey: audio/kn-IN/pebble_help.wav
+    sfx: stomp
+    transitions:
+      next: water_rises
+
+  - id: water_rises
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.water_rises.narration
+    audioKey: audio/kn-IN/water_rises.wav
+    sfx: twinkle
+    transitions:
+      next: sparrow_cheer
+
+  - id: sparrow_cheer
+    type: narration
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.sparrow_cheer.narration
+    audioKey: audio/kn-IN/sparrow_cheer.wav
+    sfx: twinkle
+    transitions:
+      next: flap_wings
+
+  - id: flap_wings
+    type: movement_prompt
+    illustration: illustrations/pebbles.svg
+    textKey: beats.flap_wings.prompt
+    hintKey: beats.flap_wings.hint
+    audioKey: audio/kn-IN/flap_wings.wav
+    sfx: twinkle
+    interaction:
+      mode: sound_or_speech
+      targetId: flap_wings
+      requiredTaps: 3
+      maxAttempts: 3
+    transitions:
+      onSuccess: last_stones
+      onMaxAttempts: last_stones
+
+  - id: last_stones
+    type: narration
+    illustration: illustrations/pebbles.svg
+    textKey: beats.last_stones.narration
+    audioKey: audio/kn-IN/last_stones.wav
+    sfx: stomp
+    transitions:
+      next: water_full
+
+  - id: water_full
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.water_full.narration
+    audioKey: audio/kn-IN/water_full.wav
+    sfx: sparkle
+    transitions:
+      next: how_drink
+
+  - id: how_drink
+    type: speech_question
+    illustration: illustrations/ending.svg
+    textKey: beats.how_drink.prompt
+    hintKey: beats.how_drink.hint
+    audioKey: audio/kn-IN/how_drink.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      quickChoices:
+        - id: beak_drink
+          labelKey: beats.how_drink.choices.beak_drink
+    transitions:
+      onSuccess: sip_water
+      onMaxAttempts: drink_help
+
+  - id: drink_help
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.drink_help.narration
+    audioKey: audio/kn-IN/drink_help.wav
+    transitions:
+      next: sip_water
+
+  - id: sip_water
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.sip_water.narration
+    audioKey: audio/kn-IN/sip_water.wav
+    sfx: twinkle
+    transitions:
+      next: share_or_alone
+
+  - id: share_or_alone
+    type: choice
+    illustration: illustrations/ending.svg
+    textKey: beats.share_or_alone.prompt
+    hintKey: beats.share_or_alone.hint
+    audioKey: audio/kn-IN/share_or_alone.wav
+    interaction:
+      mode: speech
+      maxAttempts: 3
+      options:
+        - id: drink_alone
+          labelKey: beats.share_or_alone.options.drink_alone
+          illustration: illustrations/ending.svg
+          setVariable:
+            shared: "no"
+        - id: share_sparrow
+          labelKey: beats.share_or_alone.options.share_sparrow
+          illustration: illustrations/sparrow_tree.svg
+          setVariable:
+            shared: "yes"
+    transitions:
+      branches:
+        drink_alone: alone_sip
+        share_sparrow: call_sparrow
+      onMaxAttempts: alone_sip
+
+  - id: call_sparrow
+    type: sound_prompt
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.call_sparrow.prompt
+    hintKey: beats.call_sparrow.hint
+    audioKey: audio/kn-IN/call_sparrow.wav
+    interaction:
+      mode: sound_or_speech
+      expectedSoundEvent: clap
+      minSoundCount: 1
+      maxAttempts: 3
+      quickChoices:
+        - id: call_gubbi
+          labelKey: beats.call_sparrow.choices.call_gubbi
+        - id: clap_call
+          labelKey: beats.call_sparrow.choices.clap_call
+    transitions:
+      onSuccess: sparrow_comes
+      onMaxAttempts: sparrow_comes
+
+  - id: sparrow_comes
+    type: narration
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.sparrow_comes.narration
+    audioKey: audio/kn-IN/sparrow_comes.wav
+    sfx: twinkle
+    transitions:
+      next: two_friends
+
+  - id: alone_sip
+    type: narration
+    illustration: illustrations/sparrow_tree.svg
+    textKey: beats.alone_sip.narration
+    audioKey: audio/kn-IN/alone_sip.wav
+    transitions:
+      next: two_friends
+
+  - id: two_friends
+    type: narration
+    illustration: illustrations/ending.svg
+    textKey: beats.two_friends.narration
+    audioKey: audio/kn-IN/two_friends.wav
+    sfx: sparkle
+    transitions:
+      next: ending
+
+  - id: ending
+    type: ending
+    illustration: illustrations/ending.svg
+    textKey: beats.ending.narration
+    audioKey: audio/kn-IN/ending.wav
+    sfx: celebration
+    reward:
+      id: clever_friend_badge
+      titleKey: rewards.clever_friend_badge.title
+      descriptionKey: rewards.clever_friend_badge.description

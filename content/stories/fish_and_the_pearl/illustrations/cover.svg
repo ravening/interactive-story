@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="ತಿಳಿ ಹೊಳೆಯಲ್ಲಿ ಈಜುವ ಪುಟ್ಟ ಮೀನು ಮೀನಾ">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD9EE"/>
+      <stop offset="55%" stop-color="#46A8CB"/>
+      <stop offset="100%" stop-color="#27708F"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF7CE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#water)"/>
+  <!-- Sunlight falling through the water -->
+  <g fill="#FFFBDF" opacity="0.32">
+    <polygon points="120,0 200,0 300,480 180,480"/>
+    <polygon points="360,0 420,0 500,480 400,480"/>
+    <polygon points="590,0 650,0 730,480 640,480"/>
+  </g>
+  <circle cx="665" cy="62" r="120" fill="url(#sunGlow)"/>
+  <!-- Sandy river bed -->
+  <path d="M0 388 Q200 356 400 384 T800 372 L800 480 L0 480 Z" fill="#E9D9A9"/>
+  <path d="M0 430 Q220 404 420 428 T800 418 L800 480 L0 480 Z" fill="#D8C48C"/>
+  <!-- Green stones -->
+  <ellipse cx="150" cy="392" rx="78" ry="34" fill="#4E9E6E"/>
+  <ellipse cx="150" cy="386" rx="62" ry="22" fill="#66B684"/>
+  <ellipse cx="360" cy="408" rx="58" ry="26" fill="#3B7A57"/>
+  <ellipse cx="360" cy="403" rx="44" ry="16" fill="#57A075"/>
+  <ellipse cx="640" cy="398" rx="86" ry="32" fill="#4E9E6E"/>
+  <ellipse cx="640" cy="392" rx="68" ry="21" fill="#6FBE8C"/>
+  <ellipse cx="730" cy="440" rx="34" ry="16" fill="#3B7A57"/>
+  <!-- Water plants, swaying gently -->
+  <g fill="#2F7D5B">
+    <animateTransform attributeName="transform" type="rotate" values="-2 500 470;2 500 470;-2 500 470" dur="5s" repeatCount="indefinite"/>
+    <path d="M500 470 Q486 400 500 336 Q514 400 500 470 Z"/>
+    <path d="M528 470 Q518 414 530 362 Q542 414 528 470 Z"/>
+  </g>
+  <g fill="#3F9169">
+    <animateTransform attributeName="transform" type="rotate" values="2 78 470;-2 78 470;2 78 470" dur="6s" repeatCount="indefinite"/>
+    <path d="M78 470 Q64 408 78 350 Q92 408 78 470 Z"/>
+  </g>
+  <!-- Meena the little fish, bobbing happily -->
+  <g transform="translate(360,238)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-9;0,0;0,9;0,0" dur="4.4s" repeatCount="indefinite"/>
+      <path d="M-52 0 L-98 -26 L-92 0 L-98 26 Z" fill="#E06A2B"/>
+      <path d="M-4 -34 L12 -60 L28 -30 Z" fill="#E06A2B"/>
+      <ellipse cx="4" cy="0" rx="62" ry="38" fill="#F2833A"/>
+      <ellipse cx="12" cy="12" rx="40" ry="20" fill="#FFD9B0"/>
+      <circle cx="34" cy="-8" r="8" fill="#22303A"/>
+      <circle cx="37" cy="-11" r="2.6" fill="#FFFFFF"/>
+      <path d="M30 0 Q36 6 44 0" stroke="#C24E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M2 -22 Q16 -18 24 -24" stroke="#E06A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Rising bubbles -->
+  <g fill="#F2FCFF">
+    <circle cx="470" cy="196" r="7">
+      <animate attributeName="cy" values="210;120;210" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="242" r="5">
+      <animate attributeName="cy" values="250;170;250" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.15;0.7" dur="7.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="238" cy="300" r="6">
+      <animate attributeName="cy" values="308;222;308" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

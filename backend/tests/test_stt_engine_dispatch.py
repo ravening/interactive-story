@@ -1,6 +1,8 @@
 """Vaani Kannada Whisper is the configured recognizer, and MLX Whisper is the safety net."""
 
 from pathlib import Path
+import sys
+import types
 
 import numpy as np
 import pytest
@@ -59,6 +61,28 @@ def test_vaani_runs_routes_are_wired(tmp_path):
     assert hasattr(settings, "sttEngine")
 
 
+def test_warmup_loads_the_configured_checkpoint(service, monkeypatch):
+    """A parent who points at checkpoint B must not warm up the default checkpoint A."""
+    warmed: list[str | None] = []
+
+    def fake_transcribe(samples, language=None, initial_prompt=None):
+        warmed.append(service._vaani.model_path)
+        raise VaaniUnavailable("not in this test")
+
+    def fake_mlx_transcribe(_samples, **_kwargs):
+        return {"text": "", "language": "kn"}
+
+    monkeypatch.setattr(service, "_ensure_tts_loaded", lambda: None)
+    monkeypatch.setattr(service._vaani, "transcribe", fake_transcribe)
+    monkeypatch.setitem(
+        sys.modules, "mlx_whisper", types.SimpleNamespace(transcribe=fake_mlx_transcribe)
+    )
+
+    service.warmup_models(stt_model_path="/weights/checkpoint-b")
+
+    assert warmed == ["/weights/checkpoint-b"]
+
+
 def test_vaani_is_used_when_the_checkpoint_is_present(service, calls):
     calls.install(service, available=True)
 
@@ -87,13 +111,23 @@ def test_a_failure_mid_turn_still_answers(service, calls):
     assert result.transcript == "ಚುಕ್ಕಿ"
 
 
-def test_the_retry_passes_stay_on_the_same_engine(service, calls):
+def test_the_english_retry_uses_stock_whisper(service, calls):
+    """Vaani is a Kannada fine-tune: forcing an English pass through it only burns a pass."""
     calls.install(service, available=True)
 
     service.transcribe_bilingual(audio_bytes=b"x", evaluate=lambda text: (False, 0.0))
 
-    assert calls.used == ["vaani", "vaani", "vaani"], "auto, forced-Kannada, forced-English"
-    assert "mlx" not in calls.used
+    assert calls.used == ["vaani", "vaani", "mlx"], "auto, forced-Kannada, then MLX for English"
+
+
+def test_a_forced_kannada_first_pass_is_not_run_twice(service, calls):
+    calls.install(service, available=True)
+
+    service.transcribe_bilingual(
+        audio_bytes=b"x", language_mode="kn", evaluate=lambda text: (False, 0.0)
+    )
+
+    assert calls.used == ["vaani", "mlx"], "the first pass already forced Kannada"
 
 
 def test_an_explicit_mlx_choice_never_touches_vaani(service, calls):

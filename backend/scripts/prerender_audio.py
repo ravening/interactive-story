@@ -28,12 +28,11 @@ if str(BACKEND_ROOT) not in sys.path:
 
 from app.models.story import BeatDefinition, LocaleBundle, StoryDefinition
 from app.services.audio_paths import beat_audio_path
-from app.services.speech_service import LocalKannadaSpeechService
+from app.services.speech_service import MIN_CLIP_BYTES, LocalKannadaSpeechService
 from app.services.story_repository import StoryRepository
 
 VOICES = ("female", "male")
 DEFAULT_SPEED = 0.90
-MIN_CLIP_BYTES = 1024
 
 
 @dataclass(frozen=True)
@@ -142,9 +141,6 @@ def main(argv: list[str] | None = None) -> int:
 
         beat, locale = beat_lookup[(plan.story_id, plan.beat_id)]
         text = locale.resolve_key(beat.textKey)
-        if args.force and plan.path.exists():
-            # synthesize_kannada_wav keeps an existing output file, so --force has to clear it first.
-            plan.path.unlink()
         try:
             speech.synthesize_kannada_wav(
                 text=text,
@@ -153,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
                 story_lexicon=locale.tts_lexicon(),
                 output_path=plan.path,
                 engine=args.engine,
+                force=args.force,
             )
         except Exception as exc:  # keep going: one bad clip must not stop the run
             failures.append(f"{plan.story_id}/{plan.beat_id} [{plan.voice}]: {exc}")

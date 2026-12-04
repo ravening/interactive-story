@@ -117,7 +117,62 @@ def test_silence_short_circuits_before_whisper(tmp_path: Path, monkeypatch):
 
     assert result.is_silence is True
     assert result.transcript == ""
+    assert result.language_probability == 0.0
     assert calls == []
+
+
+def test_language_probability_is_not_fabricated(tmp_path: Path, monkeypatch):
+    """Neither recognizer reports one, and 1.0 would read as certainty in the parent lab."""
+    install_fake_whisper(monkeypatch, [("yellow", "en")])
+    svc = multiplier_service(tmp_path)
+
+    result = svc.transcribe_kannada_audio(
+        audio_bytes=wav_bytes(), filename_hint="utterance.wav"
+    )
+
+    assert result.language_probability is None
+
+
+def test_a_word_that_ends_in_the_last_partial_window_is_kept(tmp_path: Path):
+    """The final window is usually partial; trimming must not drop speech that lives only there."""
+    svc = multiplier_service(tmp_path)
+    speech = np.full(400, 0.25, dtype=np.float32)
+    samples = np.concatenate([np.zeros(16400, dtype=np.float32), speech])
+
+    trimmed, peak_rms = svc._trim_active_speech(samples, 16000)
+
+    assert peak_rms > 0.10
+    assert trimmed.size >= speech.size
+    assert np.allclose(trimmed[-speech.size :], speech)
+
+
+def test_a_prompt_echo_is_not_taken_as_an_answer(tmp_path: Path, monkeypatch):
+    prompt = "ಕನ್ನಡ ಮಕ್ಕಳ ಕಥೆ. ಉತ್ತರಗಳು: ನಾಲ್ಕು, ಮೂರು."
+    install_fake_whisper(monkeypatch, [(prompt, "kn")])
+    svc = multiplier_service(tmp_path)
+
+    result = svc.transcribe_bilingual(
+        audio_bytes=wav_bytes(),
+        filename_hint="utterance.wav",
+        initial_prompt=prompt,
+        evaluate=lambda text: (True, 1.0),
+    )
+
+    assert result.transcript == ""
+    assert result.is_silence is True
+
+
+def test_a_looping_phrase_is_not_taken_as_an_answer(tmp_path: Path, monkeypatch):
+    calls = install_fake_whisper(monkeypatch, [("ಹೌದು ಹೌದು ಹೌದು ಹೌದು", "kn")])
+    svc = multiplier_service(tmp_path)
+
+    result = svc.transcribe_kannada_audio(
+        audio_bytes=wav_bytes(), filename_hint="utterance.wav"
+    )
+
+    assert calls == [None], "the first pass is enough to recognise a loop"
+    assert result.transcript == ""
+    assert result.is_silence is True
 
 
 def test_unknown_answers_are_replaced_only_by_a_better_score(tmp_path: Path, monkeypatch):

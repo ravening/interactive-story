@@ -135,7 +135,7 @@ export interface SttTestResult {
   isSilence: boolean;
   durationSec: number;
   rmsEnergy: number;
-  languageProbability: number;
+  languageProbability: number | null;
   intent?: {
     intent: string;
     matched: boolean;

@@ -20,7 +20,7 @@ class ParentSettings(BaseModel):
     # CER against turbo's 0.105, and picked the right branch 12/15 times against 9/15.
     # mlx-whisper is the built-in fallback, so an unplugged drive never breaks a turn.
     sttEngine: Literal["vaani-whisper", "mlx-whisper"] = "vaani-whisper"
-    # Empty means KATHE_VAANI_DIR, or /Volumes/T7 1/story-sprout/models/vaani-whisper-kannada.
+    # Empty means KATHE_VAANI_DIR, or ~/.cache/story-sprout/models/vaani-whisper-kannada.
     sttModelPath: str = ""
     sttLanguageMode: Literal["auto", "kn"] = "auto"
     micSensitivity: float = Field(default=0.18, ge=0.05, le=0.60)

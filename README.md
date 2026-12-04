@@ -12,8 +12,10 @@ built for Apple Silicon (MacBook Pro M1).
 - **Kannada-tuned recognition:** answers are read by Vaani Kannada Whisper (a Whisper-medium
   fine-tune, MIT) by default, with stock MLX Whisper as a built-in fallback. On this project's own
   clips it made about half the errors (0.059 vs 0.105 consonant CER) and picked the right branch
-  12/15 times against 9/15. The weights are 2.9 GB and live outside the repo; set
-  `KATHE_VAANI_DIR` to move them, and unplug the drive and the app quietly falls back.
+  12/15 times against 9/15. The weights are 2.9 GB and live outside the repo: they are looked for
+  in `~/.cache/story-sprout/models/vaani-whisper-kannada`, and `KATHE_VAANI_DIR` points at another
+  folder (this laptop keeps them on an external drive). Unplug the drive and the app quietly falls
+  back to MLX Whisper.
 - **Two voices:** `facebook/mms-tts-kan` is the single speaker; the male voice is the same model
   pitched down with `ffmpeg` (`asetrate` + `aresample` + inverse `atempo`) so clip length is
   preserved. Default is **female**. Parents pick the baseline in the dashboard; a child can switch
@@ -57,6 +59,16 @@ New stories appear for an existing family automatically: startup reconciliation 
 id the family has never seen and leaves a story the parent disabled switched off.
 
 ## Run locally on Apple Silicon (MacBook Pro M1)
+
+### 0. Prerequisites
+
+- macOS on Apple Silicon, Python 3.12, [`uv`](https://docs.astral.sh/uv/), Node 20+.
+- **`ffmpeg` on the `PATH`** (`brew install ffmpeg`). It decodes the browser's recording, applies
+  the male pitch treatment and the speaking speed, and re-renders story audio. Without it,
+  recognition cannot start and pitched or slowed narration is not written to the cache.
+- Optional: the 2.9 GB Vaani checkpoint. Keep it anywhere and point `KATHE_VAANI_DIR` at the folder
+  in `.env` (copy `.env.example` to `.env`); the file is read at startup, and a real environment
+  variable still wins. Without the checkpoint the app uses MLX Whisper.
 
 ### 1. Start the Python FastAPI backend
 

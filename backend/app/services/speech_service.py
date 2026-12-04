@@ -1,7 +1,9 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 import hashlib
+import json
 import logging
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,19 +19,33 @@ from app.engine.kannada_pronunciation import prepare_kannada_for_tts
 from app.models.story import LocaleBundle, StoryDefinition
 from app.services.audio_paths import beat_audio_path
 from app.services.svara_tts import SvaraTtsEngine, SvaraUnavailable, svara_available
-from app.services.vaani_stt import VaaniUnavailable, VaaniWhisperEngine, vaani_available
+from app.services.vaani_stt import (
+    VaaniUnavailable,
+    VaaniWhisperEngine,
+    looks_hallucinated,
+    vaani_available,
+)
 
 logger = logging.getLogger(__name__)
 
 _LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
 _KANNADA_LETTER_RE = re.compile(r"[\u0C80-\u0CFF]")
+_UNSAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_.-]")
+
+# A clip this small is a truncated write, not audio (~20 ms at 24 kHz).
+MIN_CLIP_BYTES = 1024
+# Part of every cache key: bump it when the audio pipeline changes (resampling, filters), so a clip
+# rendered by the previous pipeline is re-rendered instead of served.
+RENDER_PIPELINE_VERSION = 2
+PRERENDER_MANIFEST_VERSION = 1
 
 
 @dataclass(frozen=True)
 class SttResult:
     transcript: str
     is_silence: bool
-    language_probability: float
+    # None when the recognizer does not report one: an unmeasured probability is not a certainty.
+    language_probability: float | None
     duration_sec: float
     rms_energy: float
     detected_language: str = "kn"
@@ -60,6 +76,19 @@ class VoiceProfile:
         ]
 
 
+@dataclass(frozen=True)
+class RenderedClip:
+    """What a render actually produced: the file, the engine that ran, and its fingerprint."""
+
+    path: Path
+    engine: str
+    fingerprint: str
+
+
+class VoiceRenderError(RuntimeError):
+    """ffmpeg could not apply the voice profile or the speaking speed."""
+
+
 # mms measured clearer than svara on real story lines and runs ~15x faster, so it stays the
 # default; svara is available when a parent picks it.
 DEFAULT_TTS_ENGINE = "mms-tts-kan"
@@ -67,6 +96,9 @@ DEFAULT_TTS_ENGINE = "mms-tts-kan"
 DEFAULT_STT_MODEL = "mlx-community/whisper-large-v3-turbo"
 # Vaani Kannada Whisper measured about half the errors of turbo on this project's audio.
 DEFAULT_STT_ENGINE = "vaani-whisper"
+# The English retry goes to stock Whisper: Vaani is a Kannada fine-tune and cannot read an English
+# pass, so forcing "en" into it only spends a pass.
+ENGLISH_RETRY_ENGINE = "mlx-whisper"
 
 VOICE_PROFILES: dict[str, VoiceProfile] = {
     "female": VoiceProfile(name="female", pitch_ratio=1.0),
@@ -78,10 +110,29 @@ def get_voice_profile(voice: str) -> VoiceProfile:
     return VOICE_PROFILES.get(voice, VOICE_PROFILES["female"])
 
 
+def _temp_beside(target_path: Path, suffix: str) -> Path:
+    """A unique temp path inside the target's own directory.
+
+    Publishing is then a same-directory rename: atomic for a reader, and never the cross-device
+    `EXDEV` failure a rename out of the OS temp directory raises when the target is on another
+    volume (an external drive holding the model or the content).
+    """
+    handle, name = tempfile.mkstemp(
+        dir=target_path.parent, prefix=f".{target_path.name}.", suffix=suffix
+    )
+    os.close(handle)
+    return Path(name)
+
+
+def _clip_is_complete(path: Path) -> bool:
+    return path.exists() and path.stat().st_size > MIN_CLIP_BYTES
+
+
 class LocalKannadaSpeechService:
     """
-    100% local Kannada speech: Svara TTS (with mms-tts-kan as fallback) and MLX Whisper
-    large-v3, plus ffmpeg pacing, active-speech trimming, and disk audio caching.
+    100% local Kannada speech: mms-tts-kan by default with Svara as the selectable engine, Vaani
+    Kannada Whisper with stock MLX Whisper as its fallback, plus ffmpeg pacing, active-speech
+    trimming, and disk audio caching.
     """
 
     def __init__(self, cache_dir: Path, content_dir: Path) -> None:
@@ -109,6 +160,8 @@ class LocalKannadaSpeechService:
         except Exception as exc:
             logger.warning("TTS warmup skipped: %s", exc)
         if stt_engine == "vaani-whisper":
+            # Warm the checkpoint the parent configured, not whichever one the default finds.
+            self._vaani.model_path = stt_model_path
             try:
                 dummy = np.zeros(16000, dtype=np.float32)
                 self._vaani.transcribe(dummy, language="kn")
@@ -140,6 +193,51 @@ class LocalKannadaSpeechService:
             self._tts_model = VitsModel.from_pretrained("facebook/mms-tts-kan", local_files_only=True)
             self._tts_model.eval()
 
+    def _prepared(
+        self,
+        text: str,
+        pronunciation_overrides: dict[str, str] | None = None,
+        story_lexicon: dict[str, str] | None = None,
+    ) -> str:
+        return prepare_kannada_for_tts(
+            ensure_kannada_only(text), pronunciation_overrides, story_lexicon
+        )
+
+    def _fingerprint(self, prepared: str, speed: float, voice: str, engine: str) -> str:
+        return hashlib.sha256(
+            f"{RENDER_PIPELINE_VERSION}|{prepared}|{speed:.2f}|{voice}|{engine}".encode("utf-8")
+        ).hexdigest()[:24]
+
+    def _resolved_engine(self, engine: str | None) -> str:
+        """The engine that can actually run here, decided before the cache key is computed."""
+        requested = (engine or DEFAULT_TTS_ENGINE).lower()
+        if requested == "svara" and not svara_available():
+            logger.debug("Svara TTS is not installed here; rendering with %s", DEFAULT_TTS_ENGINE)
+            return DEFAULT_TTS_ENGINE
+        return requested
+
+    def render_fingerprint(
+        self,
+        text: str,
+        speed: float = 0.90,
+        voice: str = "female",
+        engine: str | None = None,
+        pronunciation_overrides: dict[str, str] | None = None,
+        story_lexicon: dict[str, str] | None = None,
+    ) -> str:
+        """Everything that changes what a child hears, as one hash.
+
+        `pre_render_story_audio` records this per clip, so changing the engine, the voice, the
+        speed, a pronunciation override or the story lexicon re-renders the clip instead of
+        playing yesterday's audio.
+        """
+        return self._fingerprint(
+            self._prepared(text, pronunciation_overrides, story_lexicon),
+            speed,
+            get_voice_profile(voice).name,
+            self._resolved_engine(engine),
+        )
+
     def synthesize_kannada_wav(
         self,
         text: str,
@@ -149,32 +247,70 @@ class LocalKannadaSpeechService:
         story_lexicon: dict[str, str] | None = None,
         output_path: Path | None = None,
         engine: str | None = None,
+        force: bool = False,
     ) -> Path:
-        """Synthesize Kannada text to a local WAV file, caching by text, speed, voice and engine."""
-        safe_text = ensure_kannada_only(text)
-        prepared = prepare_kannada_for_tts(safe_text, pronunciation_overrides, story_lexicon)
-        profile = get_voice_profile(voice)
-        chosen_engine = (engine or DEFAULT_TTS_ENGINE).lower()
-        cache_key = hashlib.sha256(
-            f"{prepared}|{speed:.2f}|{profile.name}|{chosen_engine}".encode("utf-8")
-        ).hexdigest()[:24]
-        target_path = output_path or (self.cache_dir / f"{cache_key}.wav")
+        """Synthesize Kannada text to a local WAV file, caching by text, speed, voice and engine.
 
-        if target_path.exists() and target_path.stat().st_size > 1024:
-            return target_path
+        `force` re-renders over an existing clip instead of returning it, atomically, so a failed
+        render leaves the previous clip in place.
+        """
+        return self._synthesize_line(
+            text=text,
+            speed=speed,
+            voice=voice,
+            pronunciation_overrides=pronunciation_overrides,
+            story_lexicon=story_lexicon,
+            output_path=output_path,
+            engine=engine,
+            use_cache=not force,
+        ).path
+
+    def _synthesize_line(
+        self,
+        text: str,
+        speed: float = 0.90,
+        voice: str = "female",
+        pronunciation_overrides: dict[str, str] | None = None,
+        story_lexicon: dict[str, str] | None = None,
+        output_path: Path | None = None,
+        engine: str | None = None,
+        use_cache: bool = True,
+    ) -> RenderedClip:
+        """Render one line into a staging file, then publish it with a single rename."""
+        prepared = self._prepared(text, pronunciation_overrides, story_lexicon)
+        profile = get_voice_profile(voice)
+        chosen_engine = self._resolved_engine(engine)
+        fingerprint = self._fingerprint(prepared, speed, profile.name, chosen_engine)
+        target_path = output_path or (self.cache_dir / f"{fingerprint}.wav")
+
+        if use_cache and _clip_is_complete(target_path):
+            return RenderedClip(target_path, chosen_engine, fingerprint)
 
         target_path.parent.mkdir(parents=True, exist_ok=True)
-
-        if chosen_engine == "svara" and svara_available():
+        staged = _temp_beside(target_path, ".part.wav")
+        try:
+            rendered_by = chosen_engine
             try:
-                self._render_svara(prepared, voice, speed, target_path)
-                return target_path
+                if chosen_engine == "svara":
+                    self._render_svara(prepared, voice, speed, staged)
+                else:
+                    self._render_mms(prepared, speed, profile, staged)
             except SvaraUnavailable as exc:
-                # A story turn must never fail because a large model did not load.
-                logger.warning("Svara TTS unavailable, using mms instead: %s", exc)
+                # A story turn must never fail because a large model did not load. The mms clip is
+                # published under mms's own key, so restoring Svara later renders again instead of
+                # serving an mms clip from Svara's cache entry.
+                logger.warning("Svara TTS unavailable, using %s instead: %s", DEFAULT_TTS_ENGINE, exc)
+                rendered_by = DEFAULT_TTS_ENGINE
+                self._render_mms(prepared, speed, profile, staged)
 
-        self._render_mms(prepared, speed, profile, target_path)
-        return target_path
+            rendered_fingerprint = self._fingerprint(prepared, speed, profile.name, rendered_by)
+            publish_to = target_path
+            if output_path is None and rendered_by != chosen_engine:
+                publish_to = self.cache_dir / f"{rendered_fingerprint}.wav"
+            os.replace(staged, publish_to)
+            return RenderedClip(publish_to, rendered_by, rendered_fingerprint)
+        finally:
+            staged.unlink(missing_ok=True)
 
     def _render_svara(self, prepared: str, voice: str, speed: float, target_path: Path) -> None:
         """Render one line with Svara; the voice is a real Kannada speaker, no pitch shifting."""
@@ -183,8 +319,7 @@ class LocalKannadaSpeechService:
         audio = audio / max(peak, 1e-5) * 0.88
         pcm16 = (audio * 32767.0).astype(np.int16)
 
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_raw:
-            raw_path = Path(tmp_raw.name)
+        raw_path = _temp_beside(target_path, ".raw.wav")
         try:
             wavfile.write(str(raw_path), sample_rate, pcm16)
             # Neutral profile: Svara already has a female and a male speaker, so only speed is applied.
@@ -199,7 +334,9 @@ class LocalKannadaSpeechService:
 
         assert self._tts_tokenizer is not None and self._tts_model is not None
         inputs = self._tts_tokenizer(prepared, return_tensors="pt")
-        with torch.no_grad():
+        # The lock covers inference, not just loading: two narration lines on the Metal backend at
+        # the same time spike memory and slow each other down.
+        with self._tts_lock, torch.no_grad():
             waveform = self._tts_model(**inputs).waveform.squeeze().cpu().numpy()
 
         peak = float(np.max(np.abs(waveform))) if waveform.size > 0 else 1.0
@@ -208,15 +345,12 @@ class LocalKannadaSpeechService:
         pcm16 = (waveform * 32767.0).astype(np.int16)
         sample_rate = int(self._tts_model.config.sampling_rate)
 
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_raw:
-            raw_path = Path(tmp_raw.name)
-        wavfile.write(str(raw_path), sample_rate, pcm16)
-
+        raw_path = _temp_beside(target_path, ".raw.wav")
         try:
+            wavfile.write(str(raw_path), sample_rate, pcm16)
             self.render_voice_clip(raw_path, target_path, profile, speed, sample_rate)
         finally:
-            if raw_path.exists():
-                raw_path.unlink(missing_ok=True)
+            raw_path.unlink(missing_ok=True)
 
     def render_voice_clip(
         self,
@@ -227,10 +361,12 @@ class LocalKannadaSpeechService:
         sample_rate: int,
     ) -> None:
         """
-        Apply voice profile and speaking speed to a raw TTS clip.
+        Apply voice profile and speaking speed to a raw TTS clip, publishing it atomically.
 
-        ffmpeg failures degrade to the unprocessed clip so a story turn never fails
-        because of an audio filter problem.
+        The clip is written beside the target and renamed into place, so a concurrent reader never
+        sees half a WAV. ffmpeg failures raise `VoiceRenderError` and leave the target untouched: a
+        half-processed clip must not be cached forever under a key that promises the voice and the
+        speed that failed.
         """
         filters = profile.pitch_filters(sample_rate)
         if abs(speed - 1.0) >= 0.03:
@@ -238,9 +374,10 @@ class LocalKannadaSpeechService:
             filters.append(f"atempo={clamped:.2f}")
 
         if not filters:
-            raw_path.replace(target_path)
+            os.replace(raw_path, target_path)
             return
 
+        rendered = _temp_beside(target_path, ".ffmpeg.wav")
         try:
             subprocess.run(
                 [
@@ -252,15 +389,61 @@ class LocalKannadaSpeechService:
                     ",".join(filters),
                     "-ar",
                     "24000",
-                    str(target_path),
+                    str(rendered),
                 ],
                 check=True,
                 stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                text=True,
             )
+            os.replace(rendered, target_path)
         except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-            logger.warning("Voice rendering failed for profile '%s': %s", profile.name, exc)
-            raw_path.replace(target_path)
+            detail = str(exc)
+            if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
+                detail = exc.stderr.strip().splitlines()[-1]
+            logger.warning("Voice rendering failed for profile '%s': %s", profile.name, detail)
+            raise VoiceRenderError(f"ffmpeg could not render {raw_path.name}: {detail}") from exc
+        finally:
+            rendered.unlink(missing_ok=True)
+
+    def _prerender_manifest_path(self, story_id: str, voice: str) -> Path:
+        story = _UNSAFE_FILENAME_RE.sub("_", story_id)
+        voiced = _UNSAFE_FILENAME_RE.sub("_", voice)
+        return self.cache_dir / "prerender" / f"{story}.{voiced}.json"
+
+    def _load_prerender_manifest(self, story_id: str, voice: str) -> dict[str, str]:
+        """Fingerprint recorded for each clip the last time this story and voice were rendered."""
+        path = self._prerender_manifest_path(story_id, voice)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        clips = payload.get("clips") if isinstance(payload, dict) else None
+        if not isinstance(clips, dict):
+            return {}
+        return {str(name): str(value) for name, value in clips.items()}
+
+    def _save_prerender_manifest(self, story_id: str, voice: str, clips: dict[str, str]) -> None:
+        path = self._prerender_manifest_path(story_id, voice)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        staged = _temp_beside(path, ".tmp")
+        try:
+            staged.write_text(
+                json.dumps(
+                    {
+                        "version": PRERENDER_MANIFEST_VERSION,
+                        "storyId": story_id,
+                        "voice": voice,
+                        "clips": clips,
+                    },
+                    ensure_ascii=False,
+                    indent=1,
+                ),
+                encoding="utf-8",
+            )
+            os.replace(staged, path)
+        finally:
+            staged.unlink(missing_ok=True)
 
     def pre_render_story_audio(
         self,
@@ -272,26 +455,40 @@ class LocalKannadaSpeechService:
         force: bool = False,
         engine: str | None = None,
     ) -> list[str]:
-        """Pre-render all Kannada story beat audio clips for one voice onto local disk."""
+        """Pre-render all Kannada story beat audio clips for one voice onto local disk.
+
+        A clip is rendered when `force` is set, when it is missing, or when the fingerprint recorded
+        last time no longer matches the text, engine, voice, speed or lexicon of this call. Existing
+        clips are replaced atomically, so a failed render never leaves a story without audio.
+        """
         generated: list[str] = []
         story_root = self.content_dir / "stories" / story.storyId
+        lexicon = locale.tts_lexicon()
+        rendered = self._load_prerender_manifest(story.storyId, voice)
         for beat in story.beats:
             audio_rel = beat_audio_path(beat, voice)
             if not audio_rel:
                 continue
             out_path = story_root / audio_rel
-            if force and out_path.exists():
-                out_path.unlink()
             text = locale.resolve_key(beat.textKey)
-            self.synthesize_kannada_wav(
+            wanted = self.render_fingerprint(
+                text, speed, voice, engine, pronunciation_overrides, lexicon
+            )
+            if not force and out_path.exists() and rendered.get(audio_rel) == wanted:
+                generated.append(audio_rel)
+                continue
+            clip = self._synthesize_line(
                 text=text,
                 speed=speed,
                 voice=voice,
                 pronunciation_overrides=pronunciation_overrides,
-                story_lexicon=locale.tts_lexicon(),
+                story_lexicon=lexicon,
                 output_path=out_path,
                 engine=engine,
+                use_cache=False,
             )
+            rendered[audio_rel] = clip.fingerprint
+            self._save_prerender_manifest(story.storyId, voice, rendered)
             generated.append(audio_rel)
         return generated
 
@@ -305,19 +502,21 @@ class LocalKannadaSpeechService:
             rms = float(np.sqrt(np.mean(np.square(samples)))) if samples.size > 0 else 0.0
             return samples, rms
 
-        num_windows = samples.size // win
-        trimmed = samples[: num_windows * win].reshape(num_windows, win)
-        win_rms = np.sqrt(np.mean(np.square(trimmed), axis=1))
+        # Windows start every 100 ms and the last one is usually partial. It still counts: a quiet
+        # one-word answer that ends 40 ms before the upload stops lives only there.
+        starts = np.arange(0, samples.size, win)
+        win_rms = np.array(
+            [float(np.sqrt(np.mean(np.square(samples[start : start + win])))) for start in starts]
+        )
         peak_rms = float(np.max(win_rms))
         active_thresh = max(0.010, peak_rms * 0.18)
         active_idx = np.where(win_rms >= active_thresh)[0]
         if active_idx.size == 0:
             return samples, peak_rms
 
-        start_win = max(0, int(active_idx[0]) - 2)
-        end_win = min(num_windows, int(active_idx[-1]) + 3)
-        sliced = samples[start_win * win : end_win * win]
-        return sliced, peak_rms
+        start = max(0, int(starts[active_idx[0]]) - 2 * win)
+        end = min(samples.size, int(starts[active_idx[-1]]) + 3 * win)
+        return samples[start:end], peak_rms
 
     def _decode_audio(self, audio_bytes: bytes, filename_hint: str) -> tuple[np.ndarray, int, float, float]:
         """Convert browser audio to 16kHz mono and return active samples plus timing/energy."""
@@ -389,7 +588,7 @@ class LocalKannadaSpeechService:
         initial_prompt: str | None,
         model_path: str | None,
     ) -> tuple[str, str]:
-        self._vaani.model_path = model_path or self._vaani.model_path
+        self._vaani.model_path = model_path
         try:
             transcript, detected = self._vaani.transcribe(samples, language, initial_prompt)
             self._stt_warmed = True
@@ -417,13 +616,23 @@ class LocalKannadaSpeechService:
                 pass
         return self._run_whisper(samples, model_name, language, initial_prompt)
 
+    @staticmethod
+    def _clean_transcript(transcript: str, initial_prompt: str | None) -> str:
+        """Drop a prompt echo or a looping phrase before the branch evaluator can match it."""
+        reason = looks_hallucinated(transcript, initial_prompt)
+        if reason:
+            # The text itself is a child's speech: log the failure mode, not the words.
+            logger.info("Discarding a %s transcript (%d characters)", reason, len(transcript))
+            return ""
+        return transcript
+
     def _build_stt_result(
         self,
         transcript: str,
         detected_language: str,
         duration_sec: float,
         rms_energy: float,
-        language_probability: float = 1.0,
+        language_probability: float | None = None,
     ) -> SttResult:
         return SttResult(
             transcript=transcript,
@@ -485,6 +694,7 @@ class LocalKannadaSpeechService:
         transcript, detected = self._run_recognizer(
             active_samples, engine, model_name, model_path, primary_language, initial_prompt
         )
+        transcript = self._clean_transcript(transcript, initial_prompt)
         best = self._build_stt_result(transcript, detected, duration_sec, peak_rms)
 
         if evaluate is None or not best.transcript:
@@ -495,11 +705,20 @@ class LocalKannadaSpeechService:
             return best
 
         best_score = confidence
-        for forced_language in ("kn", "en"):
+        # Skip a pass that repeats the language the first one already forced, and send the English
+        # pass to stock Whisper: Vaani is a Kannada fine-tune and returns Kannada script for English.
+        for forced_language, pass_engine in (("kn", engine), ("en", ENGLISH_RETRY_ENGINE)):
+            if forced_language == primary_language:
+                continue
             candidate_text, candidate_detected = self._run_recognizer(
-                active_samples, engine, model_name, model_path, forced_language, initial_prompt
+                active_samples, pass_engine, model_name, model_path, forced_language, initial_prompt
             )
-            candidate = self._build_stt_result(candidate_text, candidate_detected, duration_sec, peak_rms)
+            candidate = self._build_stt_result(
+                self._clean_transcript(candidate_text, initial_prompt),
+                candidate_detected,
+                duration_sec,
+                peak_rms,
+            )
             if not candidate.transcript:
                 continue
             candidate_matched, candidate_confidence = evaluate(candidate.transcript)

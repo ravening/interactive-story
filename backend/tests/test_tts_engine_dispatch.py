@@ -90,3 +90,14 @@ def test_engine_is_part_of_the_cache_key(service, recorder):
     assert svara_path != mms_path, "an mms clip must never be served as a svara clip"
     assert cached_path == svara_path
     assert recorder.engines == ["svara", "mms"], "the second svara render must come from cache"
+
+
+def test_a_svara_fallback_is_not_stored_under_the_svara_cache_key(service, recorder):
+    """Restoring Svara later must render again instead of serving the fallback clip."""
+    recorder.install(service, fail_svara=True)
+
+    path = service.synthesize_kannada_wav(text=KANNADA_LINE, engine="svara")
+
+    prepared = service._prepared(KANNADA_LINE)
+    assert path.stem == service._fingerprint(prepared, 0.90, "female", "mms-tts-kan")
+    assert path.stem != service._fingerprint(prepared, 0.90, "female", "svara")

@@ -1,19 +1,24 @@
 from pathlib import Path
 import subprocess
+import threading
 import wave
 
 import numpy as np
 import pytest
 
+import app.services.speech_service as speech_service
 from app.services.story_repository import StoryRepository
 from app.services.speech_service import (
     VOICE_PROFILES,
     LocalKannadaSpeechService,
+    RenderedClip,
+    VoiceRenderError,
     get_voice_profile,
 )
 
 CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
 SAMPLE_RATE = 16000
+KANNADA_LINE = "ಮುನಿ ಮತ್ತು ಟ್ವಿಂಕಲ್ ಒಳ್ಳೆಯ ಗೆಳೆಯರು"
 
 
 def write_tone(path: Path, seconds: float = 1.0, freq: float = 220.0) -> None:
@@ -32,6 +37,10 @@ def wav_info(path: Path) -> tuple[int, int, float]:
         channels = wf.getnchannels()
         duration = wf.getnframes() / float(rate)
     return rate, channels, duration
+
+
+def staging_files(directory: Path) -> list[Path]:
+    return [path for path in directory.iterdir() if path.name.startswith(".")]
 
 
 def test_unknown_voice_falls_back_to_female_profile():
@@ -67,7 +76,8 @@ def test_female_neutral_leaves_clip_untouched(tmp_path: Path):
     assert wav_info(out)[2] == pytest.approx(0.5, rel=0.02)
 
 
-def test_ffmpeg_failure_degrades_to_unprocessed_clip(tmp_path: Path, monkeypatch):
+def test_ffmpeg_failure_never_publishes_a_clip(tmp_path: Path, monkeypatch):
+    """An unprocessed clip under a cache key that promises a male, slowed voice is permanent."""
     svc = LocalKannadaSpeechService(tmp_path / "cache", CONTENT_DIR)
     raw = tmp_path / "raw.wav"
     out = tmp_path / "degraded.wav"
@@ -77,10 +87,101 @@ def test_ffmpeg_failure_degrades_to_unprocessed_clip(tmp_path: Path, monkeypatch
         raise FileNotFoundError("ffmpeg missing")
 
     monkeypatch.setattr(subprocess, "run", boom)
+
+    with pytest.raises(VoiceRenderError):
+        svc.render_voice_clip(raw, out, VOICE_PROFILES["male"], speed=0.90, sample_rate=SAMPLE_RATE)
+
+    assert not out.exists(), "a failed render must not occupy the cache key"
+    assert raw.exists(), "the raw clip is left for the caller"
+    assert staging_files(tmp_path) == [], "no ffmpeg staging file is left behind"
+
+
+def test_a_failed_render_keeps_the_previous_clip(tmp_path: Path, monkeypatch):
+    svc = LocalKannadaSpeechService(tmp_path / "cache", CONTENT_DIR)
+    raw = tmp_path / "raw.wav"
+    out = tmp_path / "existing.wav"
+    write_tone(raw, seconds=0.4)
+    out.write_bytes(b"old-but-complete")
+
+    def boom(*_args, **_kwargs):
+        raise subprocess.CalledProcessError(1, "ffmpeg", stderr="Invalid argument")
+
+    monkeypatch.setattr(subprocess, "run", boom)
+
+    with pytest.raises(VoiceRenderError):
+        svc.render_voice_clip(raw, out, VOICE_PROFILES["male"], speed=0.90, sample_rate=SAMPLE_RATE)
+
+    assert out.read_bytes() == b"old-but-complete", "publishing is atomic, so the old clip survives"
+
+
+def test_ffmpeg_writes_beside_the_target_not_in_the_temp_dir(tmp_path: Path, monkeypatch):
+    """A rename out of the OS temp dir fails with EXDEV when the target is another volume."""
+    svc = LocalKannadaSpeechService(tmp_path / "cache", CONTENT_DIR)
+    raw = tmp_path / "raw.wav"
+    out_dir = tmp_path / "content" / "audio"
+    out_dir.mkdir(parents=True)
+    out = out_dir / "line.wav"
+    write_tone(raw, seconds=0.4)
+
+    seen: list[list[str]] = []
+
+    def capture(argv, **_kwargs):
+        seen.append([str(part) for part in argv])
+        Path(argv[-1]).write_bytes(b"ffmpeg output")
+
+    monkeypatch.setattr(subprocess, "run", capture)
     svc.render_voice_clip(raw, out, VOICE_PROFILES["male"], speed=0.90, sample_rate=SAMPLE_RATE)
 
-    assert out.exists()
-    assert wav_info(out)[2] == pytest.approx(0.4, rel=0.02)
+    ffmpeg_output = Path(seen[0][-1])
+    assert ffmpeg_output.parent == out.parent, "same directory, so the publish is a same-volume rename"
+    assert out.read_bytes() == b"ffmpeg output"
+
+
+def test_a_render_that_fails_leaves_no_cache_entry(tmp_path: Path, monkeypatch):
+    svc = LocalKannadaSpeechService(tmp_path / "cache", CONTENT_DIR)
+
+    def failing_mms(prepared: str, speed: float, profile, target_path: Path) -> None:
+        target_path.write_bytes(b"0" * 4096)
+        raise VoiceRenderError("ffmpeg could not apply the male pitch filter")
+
+    monkeypatch.setattr(svc, "_render_mms", failing_mms)
+
+    with pytest.raises(VoiceRenderError):
+        svc.synthesize_kannada_wav(text=KANNADA_LINE, voice="male")
+
+    assert list(svc.cache_dir.glob("*.wav")) == []
+    assert staging_files(svc.cache_dir) == [], "the staging file is cleaned up"
+
+
+def test_concurrent_renders_publish_one_complete_clip(tmp_path: Path, monkeypatch):
+    """Two requests for the same uncached line must never serve a half-written WAV."""
+    svc = LocalKannadaSpeechService(tmp_path / "cache", CONTENT_DIR)
+    payload = b"RIFF" + b"0" * 8192
+    barrier = threading.Barrier(4)
+
+    def slow_mms(prepared: str, speed: float, profile, target_path: Path) -> None:
+        barrier.wait(timeout=5)
+        target_path.write_bytes(payload)
+
+    monkeypatch.setattr(svc, "_render_mms", slow_mms)
+    paths: list[Path] = []
+    lock = threading.Lock()
+
+    def render() -> None:
+        path = svc.synthesize_kannada_wav(text=KANNADA_LINE)
+        with lock:
+            paths.append(path)
+
+    threads = [threading.Thread(target=render) for _ in range(4)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=10)
+
+    assert len(paths) == 4
+    assert len(set(paths)) == 1, "one cache entry for one line"
+    assert paths[0].read_bytes() == payload
+    assert staging_files(svc.cache_dir) == []
 
 
 def test_profile_filters_match_voice():
@@ -91,20 +192,39 @@ def test_profile_filters_match_voice():
     assert male_filters[2].startswith("atempo=1.16")
 
 
-def test_pre_render_writes_voice_specific_directories(tmp_path: Path, monkeypatch):
+def _muni_story():
     repo = StoryRepository(CONTENT_DIR)
-    story, locale = repo.get_story("muni_and_the_lost_star", "kn-IN")
-    svc = LocalKannadaSpeechService(tmp_path / "cache", tmp_path)
+    return repo.get_story("muni_and_the_lost_star", "kn-IN")
 
-    calls: list[tuple[str, Path]] = []
 
-    def fake_synth(text, speed=0.90, voice="female", pronunciation_overrides=None, story_lexicon=None, output_path=None, engine=None):
-        calls.append((voice, output_path))
+def _pre_render_service(tmp_path: Path, monkeypatch, calls: list[tuple[str, Path]]):
+    """A service whose renderer writes a stand-in file and records what pre-render asked for."""
+    svc = LocalKannadaSpeechService(cache_dir=tmp_path / "cache", content_dir=tmp_path)
+
+    def fake_synthesize(**kwargs):
+        output_path = kwargs["output_path"]
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_bytes(b"0" * 2048)
-        return output_path
+        calls.append((kwargs["voice"], output_path))
+        fingerprint = svc.render_fingerprint(
+            kwargs["text"],
+            kwargs["speed"],
+            kwargs["voice"],
+            kwargs["engine"],
+            kwargs["pronunciation_overrides"],
+            kwargs["story_lexicon"],
+        )
+        return RenderedClip(output_path, "mms-tts-kan", fingerprint)
 
-    monkeypatch.setattr(svc, "synthesize_kannada_wav", fake_synth)
+    monkeypatch.setattr(svc, "_synthesize_line", fake_synthesize)
+    return svc
+
+
+def test_pre_render_writes_voice_specific_directories(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+
     files = svc.pre_render_story_audio(story, locale, voice="male")
 
     expected = sum(1 for beat in story.beats if beat.audioKey)
@@ -112,3 +232,88 @@ def test_pre_render_writes_voice_specific_directories(tmp_path: Path, monkeypatc
     assert all(path.startswith("audio/kn-IN/male/") for path in files)
     assert all(voice == "male" for voice, _ in calls)
     assert all("audio/kn-IN/male/" in str(path) for _, path in calls)
+
+
+def test_pre_render_skips_clips_whose_fingerprint_still_matches(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+
+    first = svc.pre_render_story_audio(story, locale, voice="male")
+    calls.clear()
+    second = svc.pre_render_story_audio(story, locale, voice="male")
+
+    assert calls == [], "unchanged text, engine, voice and speed must not re-render"
+    assert first == second
+
+
+def test_pre_render_re_renders_when_the_engine_changes(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+    monkeypatch.setattr(speech_service, "svara_available", lambda: True)
+
+    svc.pre_render_story_audio(story, locale, voice="male", engine="mms-tts-kan")
+    calls.clear()
+    svc.pre_render_story_audio(story, locale, voice="male", engine="svara")
+
+    expected = sum(1 for beat in story.beats if beat.audioKey)
+    assert len(calls) == expected, "switching engines must not serve mms audio as svara"
+
+
+def test_pre_render_re_renders_when_the_speed_changes(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+
+    svc.pre_render_story_audio(story, locale, voice="male", speed=0.90)
+    calls.clear()
+    svc.pre_render_story_audio(story, locale, voice="male", speed=0.80)
+
+    assert calls, "a different speaking speed is a different clip"
+
+
+def test_force_counts_every_clip_even_when_the_fingerprint_matches(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+
+    svc.pre_render_story_audio(story, locale, voice="male")
+    calls.clear()
+    svc.pre_render_story_audio(story, locale, voice="male", force=True)
+
+    assert len(calls) == sum(1 for beat in story.beats if beat.audioKey)
+
+
+def test_restoring_svara_after_a_fallback_re_renders(tmp_path: Path, monkeypatch):
+    """The mms fallback clip must not be recorded as if Svara had rendered it."""
+    story, locale = _muni_story()
+    calls: list[tuple[str, Path]] = []
+    svc = _pre_render_service(tmp_path, monkeypatch, calls)
+    monkeypatch.setattr(speech_service, "svara_available", lambda: False)
+
+    svc.pre_render_story_audio(story, locale, voice="male", engine="svara")
+    calls.clear()
+    monkeypatch.setattr(speech_service, "svara_available", lambda: True)
+    svc.pre_render_story_audio(story, locale, voice="male", engine="svara")
+
+    assert calls, "Svara is back, so its own clips have to be rendered"
+
+
+def test_a_failed_pre_render_keeps_the_committed_clip(tmp_path: Path, monkeypatch):
+    story, locale = _muni_story()
+    svc = LocalKannadaSpeechService(cache_dir=tmp_path / "cache", content_dir=tmp_path)
+    beat = next(beat for beat in story.beats if beat.audioKey)
+    committed = tmp_path / "stories" / story.storyId / beat.audioKey
+    committed.parent.mkdir(parents=True)
+    committed.write_bytes(b"the clip that already shipped")
+
+    def failing_synthesize(**_kwargs):
+        raise VoiceRenderError("ffmpeg is not installed")
+
+    monkeypatch.setattr(svc, "_synthesize_line", failing_synthesize)
+
+    with pytest.raises(VoiceRenderError):
+        svc.pre_render_story_audio(story, locale, voice="male", force=True)
+
+    assert committed.read_bytes() == b"the clip that already shipped"

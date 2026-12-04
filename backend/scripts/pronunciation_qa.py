@@ -197,9 +197,10 @@ def check_line(
     voice: str,
     engine: str,
     lexicon: dict[str, str] | None,
+    stt_model: str = STT_MODEL,
 ) -> tuple[str, list[WordVerdict]]:
     audio = render_line(speech, text, voice, engine, lexicon)
-    heard = transcribe(audio)
+    heard = transcribe(audio, stt_model)
     return heard, align_words(kannada_words(text), kannada_words(heard))
 
 
@@ -210,13 +211,14 @@ def tune_word(
     voice: str,
     engine: str,
     candidates: list[str] | None = None,
+    stt_model: str = STT_MODEL,
 ) -> list[tuple[str, float, str]]:
     """Try every respelling candidate in the sentence and say which one the engine actually says."""
     measured: list[tuple[str, float, str]] = []
     for candidate in [word, *(candidates if candidates is not None else pronunciation_candidates(word))]:
         prepared = prepare_kannada_for_tts(sentence, story_lexicon={word: candidate})
         audio = render_line(speech, sentence, voice, engine, {word: candidate})
-        heard = transcribe(audio)
+        heard = transcribe(audio, stt_model)
         verdict = next(
             (v for v in align_words(kannada_words(prepared), kannada_words(heard)) if v.intended == candidate),
             None,
@@ -232,6 +234,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--story", action="append", help="Story id (repeatable); default all stories")
     parser.add_argument("--voice", choices=("female", "male"), default="female")
     parser.add_argument("--engine", choices=("mms-tts-kan", "svara"), default="mms-tts-kan")
+    parser.add_argument(
+        "--stt-model",
+        default=STT_MODEL,
+        help="MLX Whisper checkpoint that listens back; compare recognizers on the same clips",
+    )
     parser.add_argument("--limit", type=int, default=6, help="Lines to check per story")
     parser.add_argument("--tune", help="Word to respell and measure")
     parser.add_argument("--tune-sentence", help="Sentence carrying the word for --tune")
@@ -261,7 +268,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         print(f"tuning {args.tune!r} in: {sentence}")
         chosen = [part.strip() for part in args.candidates.split(",") if part.strip()] if args.candidates else None
-        rows = tune_word(speech, sentence, args.tune, args.voice, args.engine, chosen)
+        rows = tune_word(
+            speech, sentence, args.tune, args.voice, args.engine, chosen, args.stt_model
+        )
         for candidate, score, heard in rows:
             print(f"  {score:.3f}  {candidate}   (heard: {heard})")
         best, score, _ = rows[0]
@@ -281,7 +290,9 @@ def main(argv: list[str] | None = None) -> int:
         sampled = narrated[::step][: args.limit]
         for beat in sampled:
             text = locale.resolve_key(beat.textKey)
-            heard, verdicts = check_line(speech, text, args.voice, args.engine, locale.tts_lexicon())
+            heard, verdicts = check_line(
+                speech, text, args.voice, args.engine, locale.tts_lexicon(), args.stt_model
+            )
             wrong = [v for v in verdicts if v.wrong]
             score = skeleton_cer(text, heard)
             for verdict in wrong:

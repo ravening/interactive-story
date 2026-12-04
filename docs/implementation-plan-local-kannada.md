@@ -17,11 +17,13 @@
     female (≈212 Hz) and male (≈110 Hz) speaker and needs no pitch shifting. It costs ~30-45 s per
     line instead of ~2 s, so the CLI can still pre-render it.
   - STT: `vaani-whisper` (ARTPARK-IISc `whisper-medium-vaani-kannada`, MIT) is the default. It is
-    PyTorch on MPS, loaded from a local folder (`KATHE_VAANI_DIR`, default
-    `/Volumes/T7 1/story-sprout/models/vaani-whisper-kannada`), and falls back to MLX Whisper
-    whenever those weights are absent or fail to load.
+    PyTorch on MPS (float32 on CPU, where half precision has no kernel), loaded from a local folder
+    (`KATHE_VAANI_DIR`, default `~/.cache/story-sprout/models/vaani-whisper-kannada`), and falls
+    back to MLX Whisper whenever those weights are absent or fail to load. Changing
+    `sttModelPath` in the dashboard reloads the new checkpoint in the same process.
   - STT fallback: `mlx-whisper` (`mlx-community/whisper-large-v3-turbo`) with language auto-detect,
-    then a forced-Kannada / forced-English second pass only after a miss.
+    then a forced-Kannada / forced-English second pass only after a miss. The English retry always
+    runs on stock Whisper, because Vaani is a Kannada fine-tune.
     `mlx-community/whisper-large-v3-mlx` is interchangeable and selectable.
   - Clips live at `content/stories/<id>/audio/kn-IN/<voice>/`. Female clips are committed and male
     clips are generated locally and gitignored.

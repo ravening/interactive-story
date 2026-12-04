@@ -7,6 +7,7 @@ import yaml
 
 from app.engine.story_engine import StoryEngine
 from app.models.story import BeatDefinition, BeatType, RewardDef, StoryDefinition, TransitionConfig
+from app.services.speech_service import VoiceRenderError
 from app.services.story_repository import StoryRepository
 from scripts.prerender_audio import main
 
@@ -67,8 +68,8 @@ def test_an_ending_reward_still_unlocks_once():
     assert session.unlockedRewards.count("star_friend_badge") == 1
 
 
-def test_force_deletes_the_existing_clip_before_rendering(tmp_path: Path, monkeypatch):
-    """synthesize_kannada_wav keeps an existing output file, so --force must clear it first."""
+def _probe_story_content(tmp_path: Path) -> tuple[Path, Path]:
+    """A one-clip copy of the template story, with an existing female intro clip."""
     stories = tmp_path / "content" / "stories"
     stories.mkdir(parents=True)
     story_dir = stories / "probe_story"
@@ -83,16 +84,22 @@ def test_force_deletes_the_existing_clip_before_rendering(tmp_path: Path, monkey
     clip = story_dir / "audio" / "kn-IN" / "female" / "intro.wav"
     clip.parent.mkdir(parents=True)
     clip.write_bytes(b"stale clip bytes" * 100)
+    return tmp_path / "content", clip
 
-    rendered: list[Path] = []
+
+def test_force_re_renders_over_the_existing_clip(tmp_path: Path, monkeypatch):
+    """The service replaces the clip atomically, so the CLI only has to ask for a fresh render."""
+    content_dir, clip = _probe_story_content(tmp_path)
+    rendered: list[tuple[Path, bool]] = []
 
     class FakeSpeech:
         def __init__(self, **kwargs) -> None:
             pass
 
-        def synthesize_kannada_wav(self, text, speed, voice, story_lexicon, output_path, engine=None):
-            rendered.append(output_path)
-            output_path.parent.mkdir(parents=True, exist_ok=True)
+        def synthesize_kannada_wav(
+            self, text, speed, voice, story_lexicon, output_path, engine=None, force=False
+        ):
+            rendered.append((output_path, force))
             with wave.open(str(output_path), "wb") as handle:
                 handle.setnchannels(1)
                 handle.setsampwidth(2)
@@ -102,7 +109,24 @@ def test_force_deletes_the_existing_clip_before_rendering(tmp_path: Path, monkey
 
     monkeypatch.setattr("scripts.prerender_audio.LocalKannadaSpeechService", FakeSpeech)
 
-    assert main(["--content-dir", str(tmp_path / "content"), "--story", "probe_story", "--voice", "female", "--force"]) == 0
-    assert rendered == [clip]
+    assert main(["--content-dir", str(content_dir), "--story", "probe_story", "--voice", "female", "--force"]) == 0
+    assert rendered == [(clip, True)]
     with wave.open(str(clip)) as handle:
         assert handle.getnframes() == 24000
+
+
+def test_a_failed_forced_render_keeps_the_existing_clip(tmp_path: Path, monkeypatch):
+    content_dir, clip = _probe_story_content(tmp_path)
+    before = clip.read_bytes()
+
+    class FailingSpeech:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def synthesize_kannada_wav(self, **kwargs):
+            raise VoiceRenderError("ffmpeg is not installed")
+
+    monkeypatch.setattr("scripts.prerender_audio.LocalKannadaSpeechService", FailingSpeech)
+
+    assert main(["--content-dir", str(content_dir), "--story", "probe_story", "--voice", "female", "--force"]) == 1
+    assert clip.read_bytes() == before, "a failed render must not delete the clip that already shipped"

@@ -83,10 +83,13 @@ class SvaraTtsEngine:
             raise SvaraUnavailable(f"unknown voice '{voice}'")
         model = self._load()
         try:
-            chunks = [
-                np.asarray(result.audio, dtype=np.float32)
-                for result in model.generate(text=text, voice=speaker, **GENERATION_SETTINGS)
-            ]
+            # One generation at a time: the model is autoregressive on the Metal backend, and two
+            # overlapping calls (a parent preview during a kid session) spike unified memory.
+            with self._lock:
+                chunks = [
+                    np.asarray(result.audio, dtype=np.float32)
+                    for result in model.generate(text=text, voice=speaker, **GENERATION_SETTINGS)
+                ]
         except Exception as exc:
             raise SvaraUnavailable(f"generation failed: {exc}") from exc
 

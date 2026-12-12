@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ArrowRight,
   Footprints,
+  Hand,
   HelpCircle,
   Lock,
   Mic,
@@ -142,10 +143,15 @@ export function StoryPlayer({
           audioUrl: turn.praiseAudioUrl,
           ttsEngine: preferences.ttsEngine,
           ttsSpeed: preferences.ttsSpeed,
+          voice: activeVoice,
           onSpeakingChange: (speaking) => {
             if (active) setIsSpeaking(speaking);
           }
         });
+        if (!active) return;
+        // A breath between "you did it" and the next scene, so the praise
+        // lands before the story moves on instead of running straight into it.
+        await new Promise((resolve) => window.setTimeout(resolve, 300));
         if (!active) return;
       }
 
@@ -158,6 +164,7 @@ export function StoryPlayer({
         audioUrl,
         ttsEngine: preferences.ttsEngine,
         ttsSpeed: preferences.ttsSpeed,
+        voice: activeVoice,
         onSpeakingChange: (speaking) => {
           if (active) setIsSpeaking(speaking);
         }
@@ -203,6 +210,7 @@ export function StoryPlayer({
       audioUrl: currentBeat.audioUrl,
       ttsEngine: preferences.ttsEngine,
       ttsSpeed: preferences.ttsSpeed,
+      voice: activeVoice,
       onSpeakingChange: setIsSpeaking
     }).then(() => {
       if (canUseVoice && preferences.autoListenAfterQuestion && isInteractiveBeat) {
@@ -289,8 +297,67 @@ export function StoryPlayer({
       </div>
 
       {/* Scene illustration */}
-      <div className="scene-frame" key={currentBeat.id}>
+      <div
+        className={`scene-frame${isSpeaking ? " is-speaking" : ""}${
+          voicePhase === "waiting_for_speech" || voicePhase === "hearing_speech" ? " is-listening" : ""
+        }${praiseBanner ? " has-praise" : ""}`}
+        key={currentBeat.id}
+      >
         <img src={currentBeat.illustrationUrl} alt={currentBeat.text} />
+
+        {/* Praise burst: stars fly out when the answer is celebrated */}
+        {praiseBanner && (
+          <div className="praise-burst" aria-hidden="true" key={turnSequence}>
+            {Array.from({ length: 10 }, (_, i) => {
+              const angle = (i / 10) * Math.PI * 2;
+              const dist = 70 + ((i * 37) % 60);
+              return (
+                <span
+                  key={i}
+                  className="praise-star"
+                  style={
+                    {
+                      "--tx": `${Math.round(Math.cos(angle) * dist)}px`,
+                      "--ty": `${Math.round(Math.sin(angle) * dist - 30)}px`,
+                      "--rot": `${(i * 53) % 260 - 130}deg`,
+                      animationDelay: `${(i % 3) * 70}ms`
+                    } as React.CSSProperties
+                  }
+                >
+                  <Star size={20} fill="#F59E0B" color="#D97706" />
+                </span>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Counting beats: the objects pop in one by one as they are counted */}
+        {currentBeat.type === "counting" && currentBeat.expectedNumber != null && (
+          <div className="count-pops" aria-hidden="true">
+            {Array.from({ length: Math.min(currentBeat.expectedNumber, 10) }, (_, i) => (
+              <span key={i} className="count-pop" style={{ animationDelay: `${600 + i * 650}ms` }}>
+                <Star size={30} fill="#FDE047" color="#B45309" />
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Movement beats: filled dots show taps still needed */}
+        {currentBeat.type === "movement_prompt" && (
+          <div className="tap-dots" aria-hidden="true">
+            {Array.from({ length: Math.max(1, currentBeat.requiredTaps) }, (_, i) => (
+              <span key={i} className={`tap-dot${i < session.tapProgress ? " filled" : ""}`} />
+            ))}
+          </div>
+        )}
+
+        {/* Sound beats: expanding rings while the mic is open */}
+        {currentBeat.type === "sound_prompt" &&
+          (voicePhase === "waiting_for_speech" || voicePhase === "hearing_speech") && (
+            <div className="sound-rings" aria-hidden="true">
+              <span /><span /><span />
+            </div>
+          )}
         <div
           style={{
             position: "absolute",
@@ -461,9 +528,13 @@ export function StoryPlayer({
           {/* Visual Choice Cards: display-only in Voice mode, clickable ONLY if parent enabled Touch-Only mode */}
           {currentBeat.type === "choice" && (
             <div className="choice-grid">
-              {currentBeat.options.map((opt) =>
+              {currentBeat.options.map((opt, idx) =>
                 canUseVoice ? (
-                  <div key={opt.id} className="choice-card" style={{ cursor: "default" }}>
+                  <div
+                    key={opt.id}
+                    className="choice-card choice-pop"
+                    style={{ cursor: "default", animationDelay: `${idx * 110}ms` }}
+                  >
                     {opt.illustrationUrl && <img src={opt.illustrationUrl} alt={opt.label} />}
                     <span lang="kn">{opt.label}</span>
                   </div>
@@ -471,7 +542,8 @@ export function StoryPlayer({
                   <button
                     key={opt.id}
                     type="button"
-                    className="choice-card"
+                    className="choice-card choice-pop"
+                    style={{ animationDelay: `${idx * 110}ms` }}
                     disabled={!canAnswer}
                     onClick={() => void onChoice(opt.id)}
                   >
@@ -492,11 +564,11 @@ export function StoryPlayer({
                 disabled={!canAnswer}
                 onClick={() => {
                   playSfx("stomp");
-                  void onSubmitTouch("stomp_drum");
+                  void onSubmitTouch(currentBeat.targetId ?? "stomp_drum");
                 }}
               >
-                <Footprints size={34} />
-                <span>Tap to Stomp! ({session.tapProgress} / {currentBeat.requiredTaps})</span>
+                {(currentBeat.targetId ?? "").includes("stomp") ? <Footprints size={34} /> : <Hand size={34} />}
+                <span lang="kn">ತಟ್ಟು! ({session.tapProgress} / {currentBeat.requiredTaps})</span>
               </button>
             </div>
           )}

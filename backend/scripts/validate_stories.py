@@ -162,6 +162,45 @@ def _check_graph(report: StoryReport, story: StoryDefinition) -> None:
             report.error("beat is unreachable from startBeatId", beat.id)
 
 
+INTERACTIVE_TYPES = {
+    BeatType.CHOICE,
+    BeatType.SOUND_PROMPT,
+    BeatType.MOVEMENT_PROMPT,
+    BeatType.COUNTING,
+    BeatType.SPEECH_QUESTION,
+}
+
+
+def _check_engagement(report: StoryReport, story: StoryDefinition) -> None:
+    """Warnings for stories a child mostly watches instead of joining.
+
+    These never fail validation (older titles predate the standard), but a new
+    story that trips them is a sign the beats need more doing and less telling.
+    """
+    total = len(story.beats)
+    if total < 15:
+        return
+    interactive = sum(1 for b in story.beats if b.type in INTERACTIVE_TYPES)
+    if interactive / total < 0.30:
+        report.warn(
+            f"only {interactive} of {total} beats are interactive; aim for at least about a third"
+        )
+    run = longest = 0
+    for beat in story.beats:
+        run = run + 1 if beat.type == BeatType.NARRATION else 0
+        longest = max(longest, run)
+    if longest > 3:
+        report.warn(f"{longest} narration beats in a row; break the run with something to do")
+    from collections import Counter
+
+    reused = Counter(b.illustration for b in story.beats)
+    for illustration, count in reused.items():
+        if count > max(6, total // 4):
+            report.warn(
+                f"illustration '{illustration}' carries {count} beats; give busy scenes their own art"
+            )
+
+
 def _check_patterns(
     report: StoryReport,
     beat: BeatDefinition,
@@ -383,6 +422,7 @@ def validate_story_dir(story_dir: Path) -> StoryReport:
         report.error(f"defaultLanguage '{story.defaultLanguage}' is not in supportedLanguages")
 
     _check_graph(report, story)
+    _check_engagement(report, story)
 
     for language in story.supportedLanguages:
         locale = _check_locale(report, story, story_dir, language)

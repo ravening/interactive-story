@@ -1,0 +1,447 @@
+storyId: seed_story
+defaultLanguage: kn-IN
+supportedLanguages:
+- kn-IN
+ageRange:
+- 4
+- 7
+estimatedDurationMinutes: 10
+characters:
+- id: meera
+  nameKey: characters.meera
+- id: ajji
+  nameKey: characters.ajji
+startBeatId: intro
+beats:
+- id: intro
+  type: narration
+  illustration: illustrations/garden_seed.svg
+  textKey: beats.intro.narration
+  audioKey: audio/kn-IN/intro.wav
+  sfx: sparkle
+  transitions:
+    next: greet_ajji
+- id: greet_ajji
+  type: speech_question
+  illustration: illustrations/garden_seed.svg
+  textKey: beats.greet_ajji.prompt
+  hintKey: beats.greet_ajji.hint
+  audioKey: audio/kn-IN/greet_ajji.wav
+  transitions:
+    onSuccess: seed_find
+    onMaxAttempts: seed_find
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_namaskara
+      labelKey: beats.greet_ajji.choices.say_namaskara
+      value: ನಮಸ್ಕಾರ
+- id: seed_find
+  type: narration
+  illustration: illustrations/seed_hand.svg
+  textKey: beats.seed_find.narration
+  audioKey: audio/kn-IN/seed_find.wav
+  transitions:
+    next: seed_question
+- id: seed_question
+  type: speech_question
+  illustration: illustrations/seed_hand.svg
+  textKey: beats.seed_question.prompt
+  hintKey: beats.seed_question.hint
+  audioKey: audio/kn-IN/seed_question.wav
+  transitions:
+    onSuccess: dig_move
+    onMaxAttempts: dig_move
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_small
+      labelKey: beats.seed_question.choices.say_small
+      value: ಸಣ್ಣದು
+- id: dig_move
+  type: movement_prompt
+  illustration: illustrations/digging_soil.svg
+  textKey: beats.dig_move.prompt
+  hintKey: beats.dig_move.hint
+  audioKey: audio/kn-IN/dig_move.wav
+  transitions:
+    onSuccess: pot_ready
+    onMaxAttempts: pot_ready
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: dig_soil
+    requiredTaps: 3
+    quickChoices:
+    - id: dig_action
+      labelKey: beats.dig_move.choices.dig_action
+      value: ತೋಡು
+- id: pot_ready
+  type: narration
+  illustration: illustrations/garden_pot.svg
+  textKey: beats.pot_ready.narration
+  audioKey: audio/kn-IN/pot_ready.wav
+  transitions:
+    next: pot_choice
+- id: pot_choice
+  type: choice
+  illustration: illustrations/pot_window.svg
+  textKey: beats.pot_choice.prompt
+  hintKey: beats.pot_choice.hint
+  audioKey: audio/kn-IN/pot_choice.wav
+  transitions:
+    branches:
+      window: window_1
+      garden: garden_1
+    onMaxAttempts: garden_1
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: window
+      labelKey: beats.pot_choice.options.window
+      setVariable:
+        place: window
+    - id: garden
+      labelKey: beats.pot_choice.options.garden
+      setVariable:
+        place: garden
+- id: window_1
+  type: narration
+  illustration: illustrations/pot_window.svg
+  textKey: beats.window_1.narration
+  audioKey: audio/kn-IN/window_1.wav
+  transitions:
+    next: water_intro
+- id: garden_1
+  type: narration
+  illustration: illustrations/garden_pot.svg
+  textKey: beats.garden_1.narration
+  audioKey: audio/kn-IN/garden_1.wav
+  transitions:
+    next: water_intro
+- id: water_intro
+  type: narration
+  illustration: illustrations/watering_drops.svg
+  textKey: beats.water_intro.narration
+  audioKey: audio/kn-IN/water_intro.wav
+  transitions:
+    next: water_move
+- id: water_move
+  type: movement_prompt
+  illustration: illustrations/watering_drops.svg
+  textKey: beats.water_move.prompt
+  hintKey: beats.water_move.hint
+  audioKey: audio/kn-IN/water_move.wav
+  transitions:
+    onSuccess: rain_sound
+    onMaxAttempts: rain_sound
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: pour_water
+    requiredTaps: 3
+    quickChoices:
+    - id: pour_action
+      labelKey: beats.water_move.choices.pour_action
+      value: ನೀರು
+- id: rain_sound
+  type: sound_prompt
+  illustration: illustrations/watering_drops.svg
+  textKey: beats.rain_sound.prompt
+  hintKey: beats.rain_sound.hint
+  audioKey: audio/kn-IN/rain_sound.wav
+  transitions:
+    onSuccess: wait_narr
+    onMaxAttempts: wait_narr
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_chita
+      labelKey: beats.rain_sound.choices.say_chita
+      value: ಚಿಟ ಚಿಟ
+- id: wait_narr
+  type: narration
+  illustration: illustrations/sprout_days.svg
+  textKey: beats.wait_narr.narration
+  audioKey: audio/kn-IN/wait_narr.wav
+  transitions:
+    next: day_count
+- id: day_count
+  type: counting
+  illustration: illustrations/sprout_days.svg
+  textKey: beats.day_count.prompt
+  hintKey: beats.day_count.hint
+  audioKey: audio/kn-IN/day_count.wav
+  transitions:
+    onSuccess: sprout_reveal
+    onMaxAttempts: sprout_reveal
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 3
+    quickChoices:
+    - id: count_2
+      labelKey: beats.day_count.choices.count_2
+      value: '2'
+    - id: count_3
+      labelKey: beats.day_count.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.day_count.choices.count_4
+      value: '4'
+- id: sprout_reveal
+  type: narration
+  illustration: illustrations/sprout_days.svg
+  textKey: beats.sprout_reveal.narration
+  audioKey: audio/kn-IN/sprout_reveal.wav
+  sfx: sparkle
+  transitions:
+    next: sprout_question
+- id: sprout_question
+  type: speech_question
+  illustration: illustrations/sprout_days.svg
+  textKey: beats.sprout_question.prompt
+  hintKey: beats.sprout_question.hint
+  audioKey: audio/kn-IN/sprout_question.wav
+  transitions:
+    onSuccess: care_choice
+    onMaxAttempts: care_choice
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_sprout
+      labelKey: beats.sprout_question.choices.say_sprout
+      value: ಚಿಗುರು
+- id: care_choice
+  type: choice
+  illustration: illustrations/sunny_flower.svg
+  textKey: beats.care_choice.prompt
+  hintKey: beats.care_choice.hint
+  audioKey: audio/kn-IN/care_choice.wav
+  transitions:
+    branches:
+      sun: sun_1
+      shade: shade_1
+    onMaxAttempts: sun_1
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: sun
+      labelKey: beats.care_choice.options.sun
+      setVariable:
+        care: sun
+    - id: shade
+      labelKey: beats.care_choice.options.shade
+      setVariable:
+        care: shade
+- id: sun_1
+  type: narration
+  illustration: illustrations/sunny_flower.svg
+  textKey: beats.sun_1.narration
+  audioKey: audio/kn-IN/sun_1.wav
+  sfx: twinkle
+  transitions:
+    next: sun_question
+- id: sun_question
+  type: speech_question
+  illustration: illustrations/sunny_flower.svg
+  textKey: beats.sun_question.prompt
+  hintKey: beats.sun_question.hint
+  audioKey: audio/kn-IN/sun_question.wav
+  transitions:
+    onSuccess: leaves_count
+    onMaxAttempts: leaves_count
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_warm
+      labelKey: beats.sun_question.choices.say_warm
+      value: ಬೆಚ್ಚಗೆ
+- id: shade_1
+  type: narration
+  illustration: illustrations/droopy_shade.svg
+  textKey: beats.shade_1.narration
+  audioKey: audio/kn-IN/shade_1.wav
+  transitions:
+    next: shade_help
+- id: shade_help
+  type: narration
+  illustration: illustrations/droopy_shade.svg
+  textKey: beats.shade_help.narration
+  audioKey: audio/kn-IN/shade_help.wav
+  transitions:
+    next: leaves_count
+- id: leaves_count
+  type: counting
+  illustration: illustrations/leaves_count.svg
+  textKey: beats.leaves_count.prompt
+  hintKey: beats.leaves_count.hint
+  audioKey: audio/kn-IN/leaves_count.wav
+  transitions:
+    onSuccess: leaf_colour
+    onMaxAttempts: leaf_colour
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 4
+    quickChoices:
+    - id: count_3
+      labelKey: beats.leaves_count.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.leaves_count.choices.count_4
+      value: '4'
+    - id: count_5
+      labelKey: beats.leaves_count.choices.count_5
+      value: '5'
+- id: leaf_colour
+  type: speech_question
+  illustration: illustrations/leaves_count.svg
+  textKey: beats.leaf_colour.prompt
+  hintKey: beats.leaf_colour.hint
+  audioKey: audio/kn-IN/leaf_colour.wav
+  transitions:
+    onSuccess: bud_intro
+    onMaxAttempts: bud_intro
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_green
+      labelKey: beats.leaf_colour.choices.say_green
+      value: ಹಸಿರು
+- id: bud_intro
+  type: narration
+  illustration: illustrations/sunny_flower.svg
+  textKey: beats.bud_intro.narration
+  audioKey: audio/kn-IN/bud_intro.wav
+  transitions:
+    next: bee_sound
+- id: bee_sound
+  type: sound_prompt
+  illustration: illustrations/bee_butterfly.svg
+  textKey: beats.bee_sound.prompt
+  hintKey: beats.bee_sound.hint
+  audioKey: audio/kn-IN/bee_sound.wav
+  transitions:
+    onSuccess: butterfly_colour
+    onMaxAttempts: butterfly_colour
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_jhum
+      labelKey: beats.bee_sound.choices.say_jhum
+      value: ಝುಂ ಝುಂ
+- id: butterfly_colour
+  type: speech_question
+  illustration: illustrations/bee_butterfly.svg
+  textKey: beats.butterfly_colour.prompt
+  hintKey: beats.butterfly_colour.hint
+  audioKey: audio/kn-IN/butterfly_colour.wav
+  transitions:
+    onSuccess: flower_open
+    onMaxAttempts: flower_open
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_yellow
+      labelKey: beats.butterfly_colour.choices.say_yellow
+      value: ಹಳದಿ
+- id: flower_open
+  type: narration
+  illustration: illustrations/flower_open.svg
+  textKey: beats.flower_open.narration
+  audioKey: audio/kn-IN/flower_open.wav
+  sfx: celebration
+  reward:
+    id: blooming_badge
+    titleKey: rewards.blooming_badge.title
+    descriptionKey: rewards.blooming_badge.description
+  transitions:
+    next: smell_flower
+- id: smell_flower
+  type: speech_question
+  illustration: illustrations/flower_open.svg
+  textKey: beats.smell_flower.prompt
+  hintKey: beats.smell_flower.hint
+  audioKey: audio/kn-IN/smell_flower.wav
+  transitions:
+    onSuccess: petal_count
+    onMaxAttempts: petal_count
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_ghama
+      labelKey: beats.smell_flower.choices.say_ghama
+      value: ಘಮ
+- id: petal_count
+  type: counting
+  illustration: illustrations/flower_open.svg
+  textKey: beats.petal_count.prompt
+  hintKey: beats.petal_count.hint
+  audioKey: audio/kn-IN/petal_count.wav
+  transitions:
+    onSuccess: finale_sing
+    onMaxAttempts: finale_sing
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 5
+    quickChoices:
+    - id: count_4
+      labelKey: beats.petal_count.choices.count_4
+      value: '4'
+    - id: count_5
+      labelKey: beats.petal_count.choices.count_5
+      value: '5'
+    - id: count_6
+      labelKey: beats.petal_count.choices.count_6
+      value: '6'
+- id: finale_sing
+  type: sound_prompt
+  illustration: illustrations/flower_open.svg
+  textKey: beats.finale_sing.prompt
+  hintKey: beats.finale_sing.hint
+  audioKey: audio/kn-IN/finale_sing.wav
+  transitions:
+    onSuccess: ajji_gift
+    onMaxAttempts: ajji_gift
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: sing_la
+      labelKey: beats.finale_sing.choices.sing_la
+      value: ಲಾ ಲಾ
+- id: ajji_gift
+  type: narration
+  illustration: illustrations/ending_flower.svg
+  textKey: beats.ajji_gift.narration
+  audioKey: audio/kn-IN/ajji_gift.wav
+  transitions:
+    next: ending
+- id: ending
+  type: ending
+  illustration: illustrations/ending_flower.svg
+  textKey: beats.ending.narration
+  audioKey: audio/kn-IN/ending.wav
+  reward:
+    id: gardener_badge
+    titleKey: rewards.gardener_badge.title
+    descriptionKey: rewards.gardener_badge.description

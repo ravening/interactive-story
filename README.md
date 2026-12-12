@@ -5,7 +5,7 @@ built for Apple Silicon (MacBook Pro M1).
 
 ## Key Features
 
-- **Six Kannada stories, one folder each:** add a story by dropping a folder into
+- **Nine Kannada stories, one folder each:** add a story by dropping a folder into
   `content/stories/` — no code change. See [`docs/story-authoring.md`](docs/story-authoring.md).
 - **Bilingual answers:** the child can answer in Kannada script, romanized Kannada (`hakki`) or
   English (`bird`). Every interactive beat carries all three pattern sets.
@@ -25,6 +25,10 @@ built for Apple Silicon (MacBook Pro M1).
   away for anyone who prefers its voice. `ttsEngine` in parent settings picks one; the measured
   comparison lives in
   [`docs/implementation-plan-local-kannada.md`](docs/implementation-plan-local-kannada.md#why-these-speech-models-measurements-not-preferences).
+- **Clear sentence pauses:** multi-sentence lines render sentence by sentence and are joined
+  with fixed silences (~450ms between sentences, ~800ms at `...`), because the TTS model's own
+  pause at `.` is sampled and sometimes almost zero. Story art carries SMIL animation, and the
+  player adds a speaking zoom, praise star-burst, counting pop-ins, movement dots and sound rings.
 - **Praise on correct answers:** `praise` / `praiseAfterRetry` / `praiseBilingual` templates are
   rendered locally and played before the next scene, so a right answer is celebrated out loud.
 - **Mute-to-think button:** a child can silence the story, think or ask a grown-up, then unmute to
@@ -54,6 +58,9 @@ built for Apple Silicon (MacBook Pro M1).
 | `rainy_night` | ಮಳೆ ಬಂದ ರಾತ್ರಿ | 4–6 | the puppy and the thunder |
 | `festival_sweet` | ಹಬ್ಬದ ಸಿಹಿ | 5–8 | a brother, a sister and a sweet |
 | `fish_and_the_pearl` | ಮೀನು ಮತ್ತು ಮುತ್ತು | 4–6 | the fish and the pearl |
+| `who_is_hiding` | ಯಾರು ಬಚ್ಚಿಟ್ಟುಕೊಂಡಿದೆ? | 4–6 | listen, guess the animal, peekaboo reveal |
+| `little_train_journey` | ಪುಟ್ಟ ರೈಲು, ದೊಡ್ಡ ಪ್ರಯಾಣ | 4–7 | a little train, counting passengers, two routes |
+| `seed_story` | ಒಂದು ಬೀಜದ ಕತೆ | 4–7 | grow a seed into a flower for grandmother |
 
 New stories appear for an existing family automatically: startup reconciliation enables any story
 id the family has never seen and leaves a story the parent disabled switched off.

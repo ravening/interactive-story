@@ -1,0 +1,295 @@
+language: kn-IN
+title: ಯಾರು ಬಚ್ಚಿಟ್ಟುಕೊಂಡಿದೆ?
+subtitle: ಸದ್ದು ಕೇಳಿ ಊಹಿಸುವ ತಮಾಷೆ
+theme: ಆಟ ಮತ್ತು ಗೆಳೆತನ
+characters:
+  pilli: ಪುಟ್ಟ ಬೆಕ್ಕು ಪಿಲ್ಲಿ
+  cuckoo: ಕೋಗಿಲೆ
+  dog: ನಾಯಿ ಬಂಟು
+pronunciation:
+  tts:
+    ಪಿಲ್ಲಿ: ಪೀಲ್ಲೀ
+rewards:
+  first_friend_badge:
+    title: ಮೊದಲ ಗೆಳೆಯ
+    description: ನೀನು ಕೋಗಿಲೆಯನ್ನು ಕಂಡುಕೊಂಡೆ!
+  best_friend_badge:
+    title: ಒಳ್ಳೆಯ ಗೆಳೆಯ
+    description: ನೀನು ಎಲ್ಲ ಗೆಳೆಯರನ್ನು ಕಂಡುಕೊಂಡೆ!
+feedback:
+  retry:
+  - ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳು.
+  - ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ನಗುತ್ತಾ ಹೇಳು.
+  success:
+  - ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!
+  - ಶಭಾಷ್! ನೀನು ಮಾಡಿದ್ದು ಸರಿ!
+  praise:
+  - ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!
+  - ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!
+  praiseAfterRetry:
+  - ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!
+  - ಸೋಲಲಿಲ್ಲ! ಭಲೇ, {answer} ಸರಿ!
+  praiseBilingual:
+  - ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!
+  - ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳ್ತಾರೆ!
+  safetyPause: ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ.
+beats:
+  intro:
+    narration: ಬೆಳಗ್ಗೆ ಆಯ್ತು. ಪಿಲ್ಲಿ ತೋಟಕ್ಕೆ ಓಡಿತು.
+  garden_wander:
+    narration: ಪಿಲ್ಲಿ ಹೂವಿನ ಸುತ್ತ ಸುತ್ತಿತು. ಎಲೆ ಮೇಲೆ ನಡೆದಾಡಿತು.
+  birds_sound:
+    narration: ಪಕ್ಷಿಗಳು ಹಾಡ್ತಿವೆ. ಕೀಚು ಕೀಚು ಸದ್ದು ಬರ್ತಿದೆ!
+  birds_imitate:
+    prompt: ನೀನೂ ಕೀಚು ಕೀಚು ಅಂತ ಹೇಳು!
+    hint: ಕೀಚು ಕೀಚು ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_kichu: ಕೀಚು ಕೀಚು!
+    acceptedPatterns:
+    - ಕೀಚು ಕೀಚು
+    romanizedPatterns:
+    - kichu kichu
+    englishPatterns:
+    - tweet tweet
+    - chirp chirp
+  butterfly_intro:
+    narration: ಒಂದು ಹಳದಿ ಚಿಟ್ಟೆ ಹಾರಿ ಬಂತು. ಹೂವಿನ ಸುತ್ತ ಸುತ್ತಿತು!
+  butterfly_colour:
+    prompt: ಚಿಟ್ಟೆ ಯಾವ ಬಣ್ಣ? ಹಳದಿ ಅಂತ ಹೇಳು!
+    hint: ಹಳದಿ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_yellow: ಹಳದಿ!
+    acceptedPatterns:
+    - ಹಳದಿ
+    romanizedPatterns:
+    - haladi
+    englishPatterns:
+    - yellow
+  smell_flower:
+    prompt: ಹೂವು ಹೇಗಿದೆ ಪುಟ್ಟಾ? ಘಮ ಅಂತ ಹೇಳು!
+    hint: ಘಮ ಘಮ ಅಂತ ಹೇಳು.
+    choices:
+      say_ghama: ಘಮ!
+    acceptedPatterns:
+    - ಘಮ
+    - ಘಮ ಘಮ
+    romanizedPatterns:
+    - ghama
+    - ghama ghama
+    englishPatterns:
+    - smell
+    - nice smell
+  bush_sound:
+    narration: ಅಯ್ಯೋ! ಪೊದೆಯ ಹಿಂದೆ ಏನೋ ಸದ್ದು! ಕೂಕೂ... ಕೂಕೂ!
+  imitate_koo:
+    prompt: ಆ ಸದ್ದು ನೀನೂ ಮಾಡು! ಕೂಕೂ ಅಂತ ಹೇಳು!
+    hint: ಕೂಕೂ ಕೂಕೂ ಅಂತ ಹೇಳು.
+    choices:
+      say_koo: ಕೂಕೂ!
+    acceptedPatterns:
+    - ಕೂಕೂ
+    - ಕೂಕೂ ಕೂಕೂ
+    romanizedPatterns:
+    - koo koo
+    englishPatterns:
+    - cuckoo
+    - coo coo
+  guess_koo:
+    prompt: ಯಾರು ಇರಬಹುದು? ಕೋಳಿ ನಾ, ಕೋಗಿಲೆ ನಾ?
+    hint: ಸದ್ದು ಕೇಳು. ಕೂಕೂ ಅಂತ ಯಾರು ಹೇಳ್ತಾರೆ?
+    options:
+      hen: ಕೋಳಿ
+      cuckoo: ಕೋಗಿಲೆ
+    acceptedPatterns:
+      hen:
+      - ಕೋಳಿ
+      cuckoo:
+      - ಕೋಗಿಲೆ
+      - ಕೂಕೂ
+    romanizedPatterns:
+      hen:
+      - koli
+      cuckoo:
+      - kogile
+      - koo koo
+    englishPatterns:
+      hen:
+      - hen
+      - chicken
+      cuckoo:
+      - cuckoo
+      - koo koo
+  hen_wrong:
+    narration: ಕೋಳಿ ಅಲ್ಲ ಪುಟ್ಟಾ! ಮತ್ತೆ ಕೇಳು... ಕೂಕೂ!
+  reveal_koo:
+    narration: ಹೌದು! ಕೋಗಿಲೆ! ಅದು ಹಾಡ್ತಾ ಇದೆ. ಕೂಕೂ! ಕೂಕೂ!
+  cuckoo_friend:
+    narration: ಕೋಗಿಲೆ ನಮ್ಮ ಜೊತೆ ಬರ್ತದೆ. ಮುಂದೆ ಹೋಗೋಣ!
+  hop_1:
+    prompt: ಮುಂದಿನ ಮಡಕೆಗೆ ಮೊಲದಂತೆ ಜಿಗಿ! ಮೂರು ಸಲ ಜಿಗಿ!
+    hint: ಜಿಗಿ ಜಿಗಿ ಅಂತ ಹೇಳು, ಅಥವಾ ಮೂರು ಸಲ ಜಿಗಿ.
+    choices:
+      hop_action: ಜಿಗಿ!
+    acceptedPatterns:
+    - ಜಿಗಿ
+    - ಜಿಗಿ ಜಿಗಿ
+    romanizedPatterns:
+    - jigi
+    englishPatterns:
+    - hop
+    - jump
+  wind_sound:
+    narration: ಗಾಳಿ ಬಂತು. ಎಲೆಗಳು ಶ್ ಶ್ ಅಂತ ಸದ್ದು ಮಾಡ್ತಿವೆ!
+  wind_imitate:
+    prompt: ನೀನೂ ಶ್ ಶ್ ಅಂತ ಹೇಳು!
+    hint: ಶ್ ಶ್ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_sh: ಶ್ ಶ್!
+    acceptedPatterns:
+    - ಶ್ ಶ್
+    - ಶ್
+    romanizedPatterns:
+    - sh sh
+    englishPatterns:
+    - whoosh
+    - sh sh
+  pot_sound:
+    narration: ಮಡಕೆಯ ಹಿಂದೆ ಏನೋ ಇದೆ. ಭೊ ಭೊ! ಭೊ ಭೊ!
+  imitate_bho:
+    prompt: ಆ ಸದ್ದು ನೀನೂ ಮಾಡು! ಭೊ ಭೊ ಅಂತ ಹೇಳು!
+    hint: ಭೊ ಭೊ ಅಂತ ಹೇಳು.
+    choices:
+      say_bho: ಭೊ ಭೊ!
+    acceptedPatterns:
+    - ಭೊ ಭೊ
+    - ಭೊ
+    romanizedPatterns:
+    - bho bho
+    englishPatterns:
+    - woof woof
+    - woof
+  guess_bho:
+    prompt: ಯಾರು ಇರಬಹುದು? ಬೆಕ್ಕು ನಾ, ನಾಯಿ ನಾ?
+    hint: ಸದ್ದು ಕೇಳು. ಭೊ ಭೊ ಅಂತ ಯಾರು ಹೇಳ್ತಾರೆ?
+    options:
+      cat: ಬೆಕ್ಕು
+      dog: ನಾಯಿ
+    acceptedPatterns:
+      cat:
+      - ಬೆಕ್ಕು
+      dog:
+      - ನಾಯಿ
+    romanizedPatterns:
+      cat:
+      - bekku
+      dog:
+      - naayi
+    englishPatterns:
+      cat:
+      - cat
+      dog:
+      - dog
+  cat_wrong:
+    narration: ಬೆಕ್ಕು ಅಲ್ಲ! ಮತ್ತೆ ಕೇಳು... ಭೊ ಭೊ!
+  reveal_bho:
+    narration: ಹೌದು! ನಾಯಿ! ಅದು ಬಾಲ ಅಲ್ಲಾಡಿಸ್ತಿದೆ!
+  dog_friend:
+    narration: ನಾಯಿ ಕೂಡ ನಮ್ಮ ಜೊತೆ ಬರ್ತದೆ. ಮುಂದೆ ಹೋಗೋಣ!
+  hop_2:
+    prompt: ಹುಲ್ಲುಹಾಸಿಗೆ ಕುಪ್ಪಳಿಸಿ ಹೋಗೋಣ! ಮೂರು ಸಲ ಜಿಗಿ!
+    hint: ಮೂರು ಸಲ ಜಿಗಿ, ಅಥವಾ ಜಿಗಿ ಅಂತ ಹೇಳು.
+    choices:
+      hop_action: ಜಿಗಿ!
+    acceptedPatterns:
+    - ಜಿಗಿ
+    - ಕುಪ್ಪಳಿ
+    romanizedPatterns:
+    - jigi
+    - kuppli
+    englishPatterns:
+    - hop
+    - jump
+  grass_sound:
+    narration: ಹುಲ್ಲಿನ ಹಿಂದೆ ನೀರು ತುಂಬಿದೆ. ಕ್ವಾಕ್ ಕ್ವಾಕ್ ಸದ್ದು!
+  imitate_quack:
+    prompt: ಆ ಸದ್ದು ನೀನೂ ಮಾಡು! ಕ್ವಾಕ್ ಕ್ವಾಕ್ ಅಂತ ಹೇಳು!
+    hint: ಕ್ವಾಕ್ ಕ್ವಾಕ್ ಅಂತ ಹೇಳು.
+    choices:
+      say_quack: ಕ್ವಾಕ್ ಕ್ವಾಕ್!
+    acceptedPatterns:
+    - ಕ್ವಾಕ್ ಕ್ವಾಕ್
+    - ಕ್ವಾಕ್
+    romanizedPatterns:
+    - kwak kwak
+    englishPatterns:
+    - quack quack
+    - quack
+  guess_quack:
+    prompt: ಯಾರು ಇರಬಹುದು? ಬಾತುಕೋಳಿ ನಾ, ಕಪ್ಪೆ ನಾ?
+    hint: ಸದ್ದು ಕೇಳು. ಕ್ವಾಕ್ ಅಂತ ಯಾರು ಹೇಳ್ತಾರೆ?
+    options:
+      duck: ಬಾತುಕೋಳಿ
+      frog: ಕಪ್ಪೆ
+    acceptedPatterns:
+      duck:
+      - ಬಾತುಕೋಳಿ
+      frog:
+      - ಕಪ್ಪೆ
+    romanizedPatterns:
+      duck:
+      - batukoli
+      frog:
+      - kappe
+    englishPatterns:
+      duck:
+      - duck
+      frog:
+      - frog
+      - quack
+  duck_wrong:
+    narration: ಬಾತುಕೋಳಿ ಅಲ್ಲ! ಮತ್ತೆ ಕೇಳು... ಕ್ವಾಕ್ ಕ್ವಾಕ್!
+  reveal_quack:
+    narration: ಹೌದು! ಕಪ್ಪೆ! ಅದು ಜಿಗಿತಿದೆ. ಕ್ವಾಕ್ ಕ್ವಾಕ್!
+  frog_friend:
+    narration: ಕಪ್ಪೆ ಕೂಡ ಬಂತು. ಈಗ ಎಣಿಸೋಣ!
+  count_friends:
+    prompt: ಎಷ್ಟು ಗೆಳೆಯರು ಬಂದಿದ್ದಾರೆ? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು! ಎಷ್ಟು ಗೆಳೆಯರು?
+    choices:
+      count_2: ಎರಡು
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+    acceptedPatterns:
+    - ಮೂರು
+    - ಮೂರು ಗೆಳೆಯರು
+    romanizedPatterns:
+    - mooru
+    englishPatterns:
+    - three
+  count_help:
+    narration: ಒಂದು ಕೋಗಿಲೆ, ಎರಡು ನಾಯಿ, ಮೂರು ಕಪ್ಪೆ! ಮೂರು ಗೆಳೆಯರು!
+  finale_intro:
+    narration: ಕೋಗಿಲೆ ಹಾಡ್ತಿದೆ. ನಾಯಿ ಕುಣಿತಿದೆ. ಕಪ್ಪೆ ಜಿಗಿತಿದೆ!
+  finale_voice:
+    prompt: ಎಲ್ಲರೂ ಸದ್ದು ಮಾಡ್ತಾರೆ. ನಿನ್ನ ಇಷ್ಟದ ಸದ್ದು ಮಾಡು!
+    hint: ಭೊ ಭೊ, ಕೂಕೂ, ಅಥವಾ ಕ್ವಾಕ್ ಹೇಳು.
+    choices:
+      say_bho2: ಭೊ ಭೊ!
+      say_koo2: ಕೂಕೂ!
+      say_quack2: ಕ್ವಾಕ್!
+    acceptedPatterns:
+    - ಭೊ ಭೊ
+    - ಕೂಕೂ
+    - ಕ್ವಾಕ್ ಕ್ವಾಕ್
+    romanizedPatterns:
+    - bho bho
+    - koo koo
+    - kwak kwak
+    englishPatterns:
+    - woof
+    - coo
+    - quack
+  goodbye:
+    narration: ಪಿಲ್ಲಿ ಖುಷಿಯಿಂದ ನಗ್ತಾ ಇದೆ. ಚೆನ್ನಾಗಿ ಆಡಿದೆವು!
+  ending:
+    narration: ಕಥೆ ಮುಗಿಯಿತು. ನೀನು ಒಳ್ಳೆಯ ಗೆಳೆಯ! ಮತ್ತೆ ಆಡೋಣ್ವಾ!

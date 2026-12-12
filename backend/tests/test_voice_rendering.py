@@ -43,6 +43,36 @@ def staging_files(directory: Path) -> list[Path]:
     return [path for path in directory.iterdir() if path.name.startswith(".")]
 
 
+def test_multi_sentence_render_inserts_a_fixed_pause_between_sentences(tmp_path: Path, monkeypatch):
+    """The renderer must not trust VITS to pause at '.': it joins sentences itself."""
+    from types import SimpleNamespace
+
+    svc = LocalKannadaSpeechService(cache_dir=tmp_path / "cache", content_dir=CONTENT_DIR)
+    svc._tts_model = SimpleNamespace(config=SimpleNamespace(sampling_rate=SAMPLE_RATE))
+    svc._tts_tokenizer = object()
+    calls: list[str] = []
+
+    def fake_segment(text: str) -> np.ndarray:
+        calls.append(text)
+        return np.full(SAMPLE_RATE, 0.5, dtype=np.float32)  # 1s of tone per sentence
+
+    monkeypatch.setattr(svc, "_render_mms_segment", fake_segment)
+    out = svc.synthesize_kannada_wav(
+        text="ಸಂಜೆ ಆಯ್ತು. ಮುನಿ ಆಕಾಶ ನೋಡ್ತಾ ಇತ್ತು.",
+        speed=1.0,
+        voice="female",
+        force=True,
+    )
+    assert calls == ["ಸಂಜೆ ಆಯ್ತು.", "ಮುನಿ ಆಕಾಶ ನೋಡ್ತಾ ಇತ್ತು."]
+    _rate, _channels, duration = wav_info(out)
+    # 1s tone + 0.45s inserted pause + 1s tone (speed 1.0: no ffmpeg stage)
+    assert duration == pytest.approx(2.45, abs=0.05)
+    with wave.open(str(out), "rb") as wf:
+        samples = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16)
+    silent = np.where(samples == 0)[0]
+    assert silent.size > SAMPLE_RATE * 0.35  # a real silent gap, not a model artefact
+
+
 def test_unknown_voice_falls_back_to_female_profile():
     assert get_voice_profile("male").pitch_ratio < 1.0
     assert get_voice_profile("robot").name == "female"

@@ -1,0 +1,268 @@
+language: kn-IN
+title: ಪುಟ್ಟ ರೈಲು, ದೊಡ್ಡ ಪ್ರಯಾಣ
+subtitle: ಹಸು, ಕೋತಿ, ಮೇಕೆಯ ಜೊತೆ ರೈಲು ಸವಾರಿ
+theme: ಪ್ರಯಾಣ ಮತ್ತು ಬಣ್ಣಗಳು
+characters:
+  raju: ಚಾಲಕ ರಾಜು
+  train: ಪುಟ್ಟ ರೈಲು
+pronunciation:
+  tts: {}
+rewards:
+  train_friend_badge:
+    title: ರೈಲು ಗೆಳೆಯ
+    description: ನೀನು ರೈಲಿನಲ್ಲಿ ಗೆಳೆಯರನ್ನು ಕೂರಿಸಿದೆ!
+  journey_badge:
+    title: ಪ್ರಯಾಣ ವೀರ
+    description: ನೀನು ದೊಡ್ಡ ಪ್ರಯಾಣ ಮಾಡಿದೆ!
+feedback:
+  retry:
+  - ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳು.
+  - ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ನಗುತ್ತಾ ಹೇಳು.
+  success:
+  - ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!
+  - ಶಭಾಷ್! ನೀನು ಮಾಡಿದ್ದು ಸರಿ!
+  praise:
+  - ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!
+  - ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!
+  praiseAfterRetry:
+  - ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!
+  - ಸೋಲಲಿಲ್ಲ! ಭಲೇ, {answer} ಸರಿ!
+  praiseBilingual:
+  - ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!
+  - ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳ್ತಾರೆ!
+  safetyPause: ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ.
+beats:
+  intro:
+    narration: ಬೆಳಗ್ಗೆ ಆಯ್ತು. ಪುಟ್ಟ ರೈಲು ನಿಲ್ದಾಣದಲ್ಲಿ ನಿಂತಿದೆ.
+  driver_question:
+    prompt: ಚಾಲಕ ಯಾರು? ರಾಜು ಅಂತ ಹೇಳು!
+    hint: ರಾಜು ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_raju: ರಾಜು!
+    acceptedPatterns:
+    - ರಾಜು
+    romanizedPatterns:
+    - raju
+    englishPatterns:
+    - raju
+    - driver
+  whistle_narr:
+    narration: ರೈಲು ಕೂಗಿತು. ಪೂ ಪೂ! ಪೂ ಪೂ!
+  whistle_sound:
+    prompt: ನೀನೂ ಪೂ ಪೂ ಅಂತ ಕೂಗು!
+    hint: ಪೂ ಪೂ ಅಂತ ಹೇಳು.
+    choices:
+      say_poo: ಪೂ ಪೂ!
+    acceptedPatterns:
+    - ಪೂ ಪೂ
+    romanizedPatterns:
+    - poo poo
+    englishPatterns:
+    - toot toot
+    - choo choo
+  cow_intro:
+    narration: ಸ್ಟೇಷನ್ ಹತ್ತಿರ ಹಸು ನಿಂತಿದೆ. ಅಂಬಾ! ಅಂಬಾ! ಅಂತ ಕರೀತಿದೆ.
+  cow_sound:
+    prompt: ಹಸು ಏನ್ ಹೇಳುತ್ತೆ? ಅಂಬಾ ಅಂತ ಹೇಳು!
+    hint: ಅಂಬಾ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_amba: ಅಂಬಾ!
+    acceptedPatterns:
+    - ಅಂಬಾ
+    romanizedPatterns:
+    - amba
+    englishPatterns:
+    - moo
+  board_cow:
+    prompt: ಹಸು ರೈಲಿಗೆ ಹತ್ತಲಿ! ಎರಡು ಸಲ ಹೆಜ್ಜೆ ಹಾಕು!
+    hint: ಎರಡು ಸಲ ಹೆಜ್ಜೆ ಹಾಕು, ಅಥವಾ ಹೆಜ್ಜೆ ಅಂತ ಹೇಳು.
+    choices:
+      step_action: ಹೆಜ್ಜೆ!
+    acceptedPatterns:
+    - ಹೆಜ್ಜೆ
+    romanizedPatterns:
+    - hejje
+    englishPatterns:
+    - step
+    - climb
+  hills_narr:
+    narration: ರೈಲು ಚಲಿಸಿತು. ಹೊಲಗಳು ಹಿಂದೆ ಹೋಗ್ತಿವೆ!
+  wheels_clap:
+    prompt: ರೈಲು ಸದ್ದು ಮಾಡು! ಚಕ ಚಕ ಅಂತ ಹೇಳು!
+    hint: ಚಕ ಚಕ ಅಂತ ಹೇಳು, ಅಥವಾ ಚಪ್ಪಾಳೆ ತಟ್ಟು.
+    choices:
+      say_chaka: ಚಕ ಚಕ!
+    acceptedPatterns:
+    - ಚಕ ಚಕ
+    romanizedPatterns:
+    - chaka chaka
+    englishPatterns:
+    - clickety clack
+    - chaka chaka
+  junction:
+    prompt: ದಾರಿ ಎರಡು ಇದೆ. ಹೂವಿನ ಮೈದಾನಕ್ಕೋ, ನದಿ ದಡಕ್ಕೋ?
+    hint: ಯಾವ ದಾರಿ ಹೋಗೋಣ?
+    options:
+      meadow: ಹೂವಿನ ಮೈದಾನ
+      river: ನದಿ ದಡ
+    acceptedPatterns:
+      meadow:
+      - ಹೂವಿನ ಮೈದಾನ
+      - ಮೈದಾನ
+      river:
+      - ನದಿ ದಡ
+      - ನದಿ
+    romanizedPatterns:
+      meadow:
+      - hoovina maidana
+      - maidana
+      river:
+      - nadi dada
+      - nadi
+    englishPatterns:
+      meadow:
+      - meadow
+      - flowers
+      river:
+      - river
+      - river bank
+  meadow_1:
+    narration: ಮೈದಾನದಲ್ಲಿ ಹಳದಿ ಹೂವು ತುಂಬಿದೆ! ಚಿಟ್ಟೆ ಹಾರ್ತಿದೆ.
+  meadow_colour:
+    prompt: ಚಿಟ್ಟೆ ಯಾವ ಬಣ್ಣ? ಹಳದಿ ಅಂತ ಹೇಳು!
+    hint: ಹಳದಿ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_yellow: ಹಳದಿ!
+    acceptedPatterns:
+    - ಹಳದಿ
+    romanizedPatterns:
+    - haladi
+    englishPatterns:
+    - yellow
+  meadow_2:
+    narration: ಹೂವಿನ ಘಮ ಘಮ! ಗಾಳಿ ತಂಪಾಗಿದೆ.
+  river_1:
+    narration: ನದಿ ದಡಕ್ಕೆ ಬಂತು. ನೀರು ಹರಿಯುತ್ತಿದೆ. ಚುಬುಕ್ ಚುಬುಕ್!
+  river_count:
+    prompt: ಬಾತುಕೋಳಿ ಎಷ್ಟು ಈಜ್ತಾ ಇವೆ? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು! ಎಷ್ಟು ಬಾತುಕೋಳಿ?
+    choices:
+      count_2: ಎರಡು
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+    acceptedPatterns:
+    - ಮೂರು
+    - ಮೂರು ಬಾತುಕೋಳಿ
+    romanizedPatterns:
+    - mooru
+    englishPatterns:
+    - three
+  river_2:
+    narration: ಬಾತುಕೋಳಿ ನಕ್ಕಿತು! ಮುಂದೆ ಹೋಗೋಣ.
+  monkey_intro:
+    narration: ಮರದ ಕೆಳಗೆ ಕೋತಿ ಕುಳಿತಿದೆ. ಕಿಚಿ ಕಿಚಿ ಅಂತ ಕರೀತಿದೆ!
+  monkey_sound:
+    prompt: ಕೋತಿ ಏನ್ ಹೇಳುತ್ತೆ? ಕಿಚಿ ಕಿಚಿ ಅಂತ ಹೇಳು!
+    hint: ಕಿಚಿ ಕಿಚಿ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_kichi: ಕಿಚಿ ಕಿಚಿ!
+    acceptedPatterns:
+    - ಕಿಚಿ ಕಿಚಿ
+    - ಕಿಚಿ
+    romanizedPatterns:
+    - kichi kichi
+    englishPatterns:
+    - monkey sound
+    - eek eek
+  monkey_board:
+    prompt: ಕೋತಿಗೆ ಎಷ್ಟು ಬಾಳೆಹಣ್ಣು ಬೇಕು? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು ಬಾಳೆಹಣ್ಣು!
+    choices:
+      count_2: ಎರಡು
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+    acceptedPatterns:
+    - ಮೂರು
+    - ಮೂರು ಬಾಳೆಹಣ್ಣು
+    romanizedPatterns:
+    - mooru
+    englishPatterns:
+    - three
+  driver_wave:
+    narration: ರಾಜು ನಕ್ಕು ಕೈ ಬೀಸಿದನು. ಮುಂದೆ ಸಾಗೋಣ!
+  tunnel_intro:
+    narration: ಮುಂದೆ ಕತ್ತಲು! ರೈಲು ಗುಹೆಯೊಳಗೆ ಹೋಯ್ತು.
+  tunnel_sing:
+    prompt: ಕತ್ತಲಲ್ಲಿ ಹಾಡೋಣ! ಲಾ ಲಾ ಅಂತ ಹೇಳು!
+    hint: ಲಾ ಲಾ ಅಂತ ಹಾಡು ಪುಟ್ಟಾ.
+    choices:
+      sing_la: ಲಾ ಲಾ!
+    acceptedPatterns:
+    - ಲಾ ಲಾ
+    - ಲಾಲಾ
+    romanizedPatterns:
+    - la la
+    englishPatterns:
+    - la la
+    - sing
+  goat_intro:
+    narration: ಬೆಳಕು ಬಂತು! ಮೇಕೆ ಮರಿ ಮೇ ಮೇ ಅಂತ ಕರೀತಿದೆ.
+  goat_sound:
+    prompt: ಮೇಕೆ ಏನ್ ಹೇಳುತ್ತೆ? ಮೇ ಮೇ ಅಂತ ಹೇಳು!
+    hint: ಮೇ ಮೇ ಅಂತ ಹೇಳು.
+    choices:
+      say_mee: ಮೇ ಮೇ!
+    acceptedPatterns:
+    - ಮೇ ಮೇ
+    - ಮೇ
+    romanizedPatterns:
+    - mee mee
+    englishPatterns:
+    - baa baa
+    - baa
+  dance_move:
+    prompt: ಸ್ಟೇಷನ್ ಹತ್ತಿರ ಕುಣಿಯೋಣ! ನಾಲ್ಕು ಸಲ ಕುಣಿ!
+    hint: ನಾಲ್ಕು ಸಲ ಕುಣಿ, ಅಥವಾ ಕುಣಿ ಅಂತ ಹೇಳು.
+    choices:
+      dance_action: ಕುಣಿ!
+    acceptedPatterns:
+    - ಕುಣಿ
+    - ಕುಣಿ ಕುಣಿ
+    romanizedPatterns:
+    - kuni
+    englishPatterns:
+    - dance
+  mountain_view:
+    narration: ದೂರದಲ್ಲಿ ದೊಡ್ಡ ಬೆಟ್ಟ! ಸೂರ್ಯ ನಗ್ತಾ ಇದ್ದಾನೆ.
+  count_passengers:
+    prompt: ರೈಲಿನಲ್ಲಿ ಎಷ್ಟು ಗೆಳೆಯರು? ಎಣಿಸು!
+    hint: ಹಸು, ಕೋತಿ, ಮೇಕೆ! ಎಷ್ಟು ಗೆಳೆಯರು?
+    choices:
+      count_2: ಎರಡು
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+    acceptedPatterns:
+    - ಮೂರು
+    - ಮೂರು ಗೆಳೆಯರು
+    romanizedPatterns:
+    - mooru
+    englishPatterns:
+    - three
+  picnic_intro:
+    narration: ಬೆಟ್ಟದ ಮೇಲೆ ಚಿಕ್ಕ ಪಿಕ್ನಿಕ್! ಎಲ್ಲರೂ ನಕ್ಕರು!
+  finale_whistle:
+    prompt: ಎಲ್ಲರೂ ಸೇರಿ ಪೂ ಪೂ ಅಂತ ಕೂಗೋಣ!
+    hint: ಪೂ ಪೂ ಅಂತ ಕೂಗು ಪುಟ್ಟಾ.
+    choices:
+      say_poo2: ಪೂ ಪೂ!
+    acceptedPatterns:
+    - ಪೂ ಪೂ
+    romanizedPatterns:
+    - poo poo
+    englishPatterns:
+    - toot toot
+    - choo choo
+  goodbye:
+    narration: ರೈಲು ಮನೆಗೆ ಹೊರಟಿತು. ಚೆನ್ನಾಗಿ ಪ್ರಯಾಣ ಮಾಡಿದೆವು!
+  ending:
+    narration: ಕಥೆ ಮುಗಿಯಿತು. ನೀನು ರೈಲು ಗೆಳೆಯ! ಮತ್ತೆ ಪ್ರಯಾಣ ಮಾಡೋಣ್ವಾ!

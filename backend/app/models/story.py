@@ -145,5 +145,7 @@ class ResolvedBeatView(BaseModel):
     maxAttempts: int = 3
     requiredTaps: int = 1
     expectedSoundEvent: str | None = None
+    targetId: str | None = None
+    expectedNumber: int | None = None
     options: list[ResolvedOptionView] = Field(default_factory=list)
     reward: dict[str, str] | None = None

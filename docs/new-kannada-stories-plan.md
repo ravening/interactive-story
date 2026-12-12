@@ -210,3 +210,19 @@ cd frontend && npm run build
 - Browser interaction (mute, voice switch, lab previews) builds cleanly and is wired end to end, but no
   browser automation runs in this environment, so it has not been clicked through by a machine.
 - Male audio is reproducible but not committed; a fresh clone needs one `--voice male` run per story.
+
+### 13.6 Three more titles, deterministic pauses, player animation
+
+- `who_is_hiding` (35 beats), `little_train_journey` (31) and `seed_story` (32) shipped: guess-and-reveal,
+  a counting train journey with a two-route junction, and raising a seed to a flower. Each keeps
+  interactive beats at roughly a third or more, branches that last several beats, two badges, and
+  10–13 animated SVG scenes (10+ unique illustrations per title instead of five).
+- Narration rendering is sentence-segmented: each sentence renders separately and joins with a fixed
+  silence (450ms `.`, 500ms `!`/`?`, 800ms `...`, before the speed stage), because VITS samples its
+  own pause at `.` and sometimes produces almost none. `RENDER_PIPELINE_VERSION` is 3; all 300 clips
+  were re-rendered in both voices. The validator now also warns when a story is mostly narration,
+  runs narration beats in a row, or reuses one illustration for a large share of its beats.
+- The pronunciation lexicon reaches inflected forms (approved Kannada endings after the stem), and
+  `pronunciation_qa.py` resamples rendered 24kHz audio to 16kHz before transcribing.
+- The player animates with story state: speaking zoom, listening pulse, praise star-burst, counting
+  pop-ins, movement tap dots, and sound-prompt rings (all disabled under `prefers-reduced-motion`).

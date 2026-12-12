@@ -45,6 +45,8 @@ export interface ResolvedBeat {
   maxAttempts: number;
   requiredTaps: number;
   expectedSoundEvent?: string | null;
+  targetId?: string | null;
+  expectedNumber?: number | null;
   options: ResolvedOption[];
   reward?: {
     id: string;

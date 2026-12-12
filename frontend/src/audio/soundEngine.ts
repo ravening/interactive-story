@@ -110,12 +110,13 @@ export async function playKannadaNarration(
     audioUrl?: string | null;
     ttsEngine?: string;
     ttsSpeed?: number;
+    voice?: "female" | "male";
     onSpeakingChange?: (speaking: boolean) => void;
   }
 ): Promise<void> {
   stopNarrationAudio();
   const token = playbackToken;
-  const { audioUrl, ttsEngine = "mms-tts-kan", ttsSpeed = 0.9, onSpeakingChange } = options;
+  const { audioUrl, ttsEngine = "mms-tts-kan", ttsSpeed = 0.9, voice, onSpeakingChange } = options;
 
   // 1. Try pre-rendered story clip if present
   if (audioUrl) {
@@ -134,7 +135,7 @@ export async function playKannadaNarration(
   //    "browser" skips this and goes straight to the OS voice.
   if (ttsEngine !== "browser" && token === playbackToken) {
     try {
-      const res = await storyApi.synthesizeTts(text, ttsSpeed);
+      const res = await storyApi.synthesizeTts(text, ttsSpeed, voice);
       if (token === playbackToken && res.audioUrl) {
         const played = await playAudioUrl(res.audioUrl, token, onSpeakingChange);
         if (played) return;

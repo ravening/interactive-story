@@ -224,7 +224,7 @@ export function ParentDashboard({ pin, onExitToKidMode }: ParentDashboardProps) 
       trailingSilenceMs: settings.trailingSilenceMs,
       micSensitivity: settings.micSensitivity,
       onAudioCaptured: async (blob) => {
-        const res = await storyApi.testStt(blob, "muni_and_the_lost_star", selectedBeatId);
+        const res = await storyApi.testStt(blob, selectedStoryId, selectedBeatId);
         setSttResult(res);
       },
       onWaitTimeout: () => {

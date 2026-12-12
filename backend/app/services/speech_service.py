@@ -15,7 +15,12 @@ import numpy as np
 from scipy.io import wavfile
 
 from app.engine.kannada_guard import ensure_kannada_only
-from app.engine.kannada_pronunciation import prepare_kannada_for_tts
+from app.engine.kannada_pronunciation import (
+    SEGMENT_PAUSE_SECONDS,
+    SentenceSegment,
+    prepare_kannada_for_tts,
+    split_sentences,
+)
 from app.models.story import LocaleBundle, StoryDefinition
 from app.services.audio_paths import beat_audio_path
 from app.services.svara_tts import SvaraTtsEngine, SvaraUnavailable, svara_available
@@ -36,7 +41,7 @@ _UNSAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_.-]")
 MIN_CLIP_BYTES = 1024
 # Part of every cache key: bump it when the audio pipeline changes (resampling, filters), so a clip
 # rendered by the previous pipeline is re-rendered instead of served.
-RENDER_PIPELINE_VERSION = 2
+RENDER_PIPELINE_VERSION = 3
 PRERENDER_MANIFEST_VERSION = 1
 
 
@@ -312,12 +317,90 @@ class LocalKannadaSpeechService:
         finally:
             staged.unlink(missing_ok=True)
 
+    @staticmethod
+    def _pause_seconds_before_speed(segment: SentenceSegment, speed: float) -> float:
+        """Silence to insert after a segment, pre-compensated for the speed stage.
+
+        ``render_voice_clip`` stretches the joined clip by ``1/speed`` (atempo)
+        when a speed filter applies, so the inserted silence is shortened by
+        the same factor to land on the target output pause.
+        """
+        target = SEGMENT_PAUSE_SECONDS.get(segment.terminator, 0.0)
+        if target <= 0:
+            return 0.0
+        factor = max(0.70, min(1.30, speed)) if abs(speed - 1.0) >= 0.03 else 1.0
+        return target * factor
+
+    @staticmethod
+    def _trim_edges(waveform: np.ndarray, sample_rate: int) -> np.ndarray:
+        """Drop near-silent lead-in/out (30ms pad kept), so inserted pauses are exact.
+
+        Keeping the sentence terminator in the segment text preserves the
+        model's question/exclamation intonation, but the model also spends
+        its own variable pause on that token; trimming the silent edges
+        removes most of that while leaving the voiced contour intact.
+        """
+        samples = np.asarray(waveform, dtype=np.float32).reshape(-1)
+        if samples.size == 0:
+            return samples
+        win = max(1, int(sample_rate * 0.005))
+        peak = float(np.max(np.abs(samples))) if samples.size else 0.0
+        if peak <= 0:
+            return samples
+        threshold = max(0.004, peak * 0.03)
+        active = [
+            start
+            for start in range(0, samples.size, win)
+            if float(np.sqrt(np.mean(np.square(samples[start : start + win])))) >= threshold
+        ]
+        if not active:
+            return samples
+        pad = int(sample_rate * 0.03)
+        lo = max(0, active[0] - pad)
+        hi = min(samples.size, active[-1] + win + pad)
+        return samples[lo:hi]
+
+    def _join_segments(
+        self,
+        rendered: list[tuple[np.ndarray, SentenceSegment]],
+        sample_rate: int,
+        speed: float,
+    ) -> np.ndarray:
+        """Concatenate per-sentence waveforms with fixed silences between them."""
+        parts: list[np.ndarray] = []
+        for index, (waveform, segment) in enumerate(rendered):
+            if waveform.size:
+                parts.append(self._trim_edges(waveform, sample_rate))
+            if index < len(rendered) - 1:
+                pause = self._pause_seconds_before_speed(segment, speed)
+                if pause > 0:
+                    parts.append(np.zeros(int(round(sample_rate * pause)), dtype=np.float32))
+        if not parts:
+            return np.zeros(0, dtype=np.float32)
+        return np.concatenate(parts)
+
+    @staticmethod
+    def _normalize_pcm16(waveform: np.ndarray) -> np.ndarray:
+        peak = float(np.max(np.abs(waveform))) if waveform.size else 1.0
+        if peak > 0:
+            waveform = waveform / max(peak, 1e-5) * 0.88
+        return (waveform * 32767.0).astype(np.int16)
+
     def _render_svara(self, prepared: str, voice: str, speed: float, target_path: Path) -> None:
-        """Render one line with Svara; the voice is a real Kannada speaker, no pitch shifting."""
-        audio, sample_rate = self._svara.synthesize(prepared, voice)
-        peak = float(np.max(np.abs(audio))) if audio.size else 1.0
-        audio = audio / max(peak, 1e-5) * 0.88
-        pcm16 = (audio * 32767.0).astype(np.int16)
+        """Render one line with Svara; the voice is a real Kannada speaker, no pitch shifting.
+
+        Multi-sentence lines render sentence by sentence and are joined with
+        fixed silences, because neither engine places a reliable pause at "."
+        (VITS samples its duration, so the gap varies run to run).
+        """
+        segments = split_sentences(prepared) or [SentenceSegment(text=prepared)]
+        rendered: list[tuple[np.ndarray, SentenceSegment]] = []
+        sample_rate = 24000
+        for segment in segments:
+            audio, sample_rate = self._svara.synthesize(segment.text, voice)
+            rendered.append((audio, segment))
+        audio = self._join_segments(rendered, sample_rate, speed)
+        pcm16 = self._normalize_pcm16(audio)
 
         raw_path = _temp_beside(target_path, ".raw.wav")
         try:
@@ -327,23 +410,27 @@ class LocalKannadaSpeechService:
         finally:
             raw_path.unlink(missing_ok=True)
 
-    def _render_mms(self, prepared: str, speed: float, profile: VoiceProfile, target_path: Path) -> None:
-        """Small offline fallback: single-speaker VITS, male voice is the same speaker pitched down."""
-        self._ensure_tts_loaded()
+    def _render_mms_segment(self, segment_text: str) -> np.ndarray:
+        """One VITS inference for a single sentence; the lock covers the Metal backend."""
         import torch
 
         assert self._tts_tokenizer is not None and self._tts_model is not None
-        inputs = self._tts_tokenizer(prepared, return_tensors="pt")
+        inputs = self._tts_tokenizer(segment_text, return_tensors="pt")
         # The lock covers inference, not just loading: two narration lines on the Metal backend at
         # the same time spike memory and slow each other down.
         with self._tts_lock, torch.no_grad():
-            waveform = self._tts_model(**inputs).waveform.squeeze().cpu().numpy()
+            return self._tts_model(**inputs).waveform.squeeze().cpu().numpy()
 
-        peak = float(np.max(np.abs(waveform))) if waveform.size > 0 else 1.0
-        if peak > 0:
-            waveform = waveform / max(peak, 1e-5) * 0.88
-        pcm16 = (waveform * 32767.0).astype(np.int16)
+    def _render_mms(self, prepared: str, speed: float, profile: VoiceProfile, target_path: Path) -> None:
+        """Small offline fallback: single-speaker VITS, male voice is the same speaker pitched down."""
+        self._ensure_tts_loaded()
+
+        assert self._tts_tokenizer is not None and self._tts_model is not None
+        segments = split_sentences(prepared) or [SentenceSegment(text=prepared)]
+        rendered = [(self._render_mms_segment(segment.text), segment) for segment in segments]
         sample_rate = int(self._tts_model.config.sampling_rate)
+        waveform = self._join_segments(rendered, sample_rate, speed)
+        pcm16 = self._normalize_pcm16(waveform)
 
         raw_path = _temp_beside(target_path, ".raw.wav")
         try:
@@ -395,9 +482,10 @@ class LocalKannadaSpeechService:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE,
                 text=True,
+                timeout=120,
             )
             os.replace(rendered, target_path)
-        except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as exc:
             detail = str(exc)
             if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
                 detail = exc.stderr.strip().splitlines()[-1]
@@ -544,6 +632,7 @@ class LocalKannadaSpeechService:
                 check=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
+                timeout=60,
             )
 
             with wave.open(str(wav_path), "rb") as wf:

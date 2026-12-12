@@ -31,6 +31,7 @@ import tempfile
 import wave
 
 import numpy as np
+from scipy.signal import resample_poly
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
@@ -177,7 +178,16 @@ def render_line(
             output_path=target,
         )
         with wave.open(str(target), "rb") as wav:
-            return np.frombuffer(wav.readframes(wav.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+            sr = wav.getframerate() or 16000
+            samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+        if sr != 16000:
+            # Whisper features assume 16kHz; rendered clips are 24kHz. Feeding
+            # them raw pitches speech down by a third and garbles unrelated lines.
+            from math import gcd
+
+            divisor = gcd(16000, sr)
+            samples = resample_poly(samples, 16000 // divisor, sr // divisor).astype(np.float32)
+        return samples
     finally:
         target.unlink(missing_ok=True)
 

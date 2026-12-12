@@ -20,6 +20,7 @@ export function StoryComplete({ turn, preferences, onPlayAgain, onBackToLibrary 
       audioUrl: currentBeat.audioUrl,
       ttsEngine: preferences.ttsEngine,
       ttsSpeed: preferences.ttsSpeed,
+      voice: turn.session.voiceGender ?? preferences.voiceGender,
       onSpeakingChange: setIsSpeaking
     });
   };

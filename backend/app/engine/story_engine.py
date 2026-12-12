@@ -406,6 +406,8 @@ class StoryEngine:
             maxAttempts=beat.interaction.maxAttempts if beat.interaction else 3,
             requiredTaps=beat.interaction.requiredTaps if beat.interaction else 1,
             expectedSoundEvent=beat.interaction.expectedSoundEvent if beat.interaction else None,
+            targetId=beat.interaction.targetId if beat.interaction else None,
+            expectedNumber=beat.interaction.expectedNumber if beat.interaction else None,
             options=options,
             reward=reward_dict,
         )

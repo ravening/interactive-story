@@ -1,0 +1,453 @@
+storyId: who_is_hiding
+defaultLanguage: kn-IN
+supportedLanguages:
+- kn-IN
+ageRange:
+- 4
+- 6
+estimatedDurationMinutes: 10
+characters:
+- id: pilli
+  nameKey: characters.pilli
+- id: cuckoo
+  nameKey: characters.cuckoo
+- id: dog
+  nameKey: characters.dog
+startBeatId: intro
+beats:
+- id: intro
+  type: narration
+  illustration: illustrations/garden_morning.svg
+  textKey: beats.intro.narration
+  audioKey: audio/kn-IN/intro.wav
+  sfx: sparkle
+  transitions:
+    next: garden_wander
+- id: garden_wander
+  type: narration
+  illustration: illustrations/garden_morning.svg
+  textKey: beats.garden_wander.narration
+  audioKey: audio/kn-IN/garden_wander.wav
+  sfx: twinkle
+  transitions:
+    next: birds_sound
+- id: birds_sound
+  type: narration
+  illustration: illustrations/garden_morning.svg
+  textKey: beats.birds_sound.narration
+  audioKey: audio/kn-IN/birds_sound.wav
+  transitions:
+    next: birds_imitate
+- id: birds_imitate
+  type: sound_prompt
+  illustration: illustrations/butterfly_yellow.svg
+  textKey: beats.birds_imitate.prompt
+  hintKey: beats.birds_imitate.hint
+  audioKey: audio/kn-IN/birds_imitate.wav
+  transitions:
+    onSuccess: butterfly_intro
+    onMaxAttempts: butterfly_intro
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_kichu
+      labelKey: beats.birds_imitate.choices.say_kichu
+      value: ಕೀಚು ಕೀಚು
+- id: butterfly_intro
+  type: narration
+  illustration: illustrations/butterfly_yellow.svg
+  textKey: beats.butterfly_intro.narration
+  audioKey: audio/kn-IN/butterfly_intro.wav
+  sfx: twinkle
+  transitions:
+    next: butterfly_colour
+- id: butterfly_colour
+  type: speech_question
+  illustration: illustrations/butterfly_yellow.svg
+  textKey: beats.butterfly_colour.prompt
+  hintKey: beats.butterfly_colour.hint
+  audioKey: audio/kn-IN/butterfly_colour.wav
+  transitions:
+    onSuccess: smell_flower
+    onMaxAttempts: smell_flower
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_yellow
+      labelKey: beats.butterfly_colour.choices.say_yellow
+      value: ಹಳದಿ
+- id: smell_flower
+  type: speech_question
+  illustration: illustrations/smell_flower.svg
+  textKey: beats.smell_flower.prompt
+  hintKey: beats.smell_flower.hint
+  audioKey: audio/kn-IN/smell_flower.wav
+  transitions:
+    onSuccess: bush_sound
+    onMaxAttempts: bush_sound
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_ghama
+      labelKey: beats.smell_flower.choices.say_ghama
+      value: ಘಮ
+- id: bush_sound
+  type: narration
+  illustration: illustrations/bush_mystery.svg
+  textKey: beats.bush_sound.narration
+  audioKey: audio/kn-IN/bush_sound.wav
+  sfx: sparkle
+  transitions:
+    next: imitate_koo
+- id: imitate_koo
+  type: sound_prompt
+  illustration: illustrations/bush_mystery.svg
+  textKey: beats.imitate_koo.prompt
+  hintKey: beats.imitate_koo.hint
+  audioKey: audio/kn-IN/imitate_koo.wav
+  transitions:
+    onSuccess: guess_koo
+    onMaxAttempts: guess_koo
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_koo
+      labelKey: beats.imitate_koo.choices.say_koo
+      value: ಕೂಕೂ
+- id: guess_koo
+  type: choice
+  illustration: illustrations/bush_mystery.svg
+  textKey: beats.guess_koo.prompt
+  hintKey: beats.guess_koo.hint
+  audioKey: audio/kn-IN/guess_koo.wav
+  transitions:
+    branches:
+      hen: hen_wrong
+      cuckoo: reveal_koo
+    onMaxAttempts: reveal_koo
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: hen
+      labelKey: beats.guess_koo.options.hen
+      setVariable:
+        heard: hen
+    - id: cuckoo
+      labelKey: beats.guess_koo.options.cuckoo
+      setVariable:
+        heard: cuckoo
+- id: hen_wrong
+  type: narration
+  illustration: illustrations/bush_mystery.svg
+  textKey: beats.hen_wrong.narration
+  audioKey: audio/kn-IN/hen_wrong.wav
+  transitions:
+    next: reveal_koo
+- id: reveal_koo
+  type: narration
+  illustration: illustrations/cuckoo_reveal.svg
+  textKey: beats.reveal_koo.narration
+  audioKey: audio/kn-IN/reveal_koo.wav
+  sfx: sparkle
+  reward:
+    id: first_friend_badge
+    titleKey: rewards.first_friend_badge.title
+    descriptionKey: rewards.first_friend_badge.description
+  transitions:
+    next: cuckoo_friend
+- id: cuckoo_friend
+  type: narration
+  illustration: illustrations/cuckoo_reveal.svg
+  textKey: beats.cuckoo_friend.narration
+  audioKey: audio/kn-IN/cuckoo_friend.wav
+  transitions:
+    next: hop_1
+- id: hop_1
+  type: movement_prompt
+  illustration: illustrations/garden_path.svg
+  textKey: beats.hop_1.prompt
+  hintKey: beats.hop_1.hint
+  audioKey: audio/kn-IN/hop_1.wav
+  transitions:
+    onSuccess: wind_sound
+    onMaxAttempts: wind_sound
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: hop_feet
+    requiredTaps: 3
+    quickChoices:
+    - id: hop_action
+      labelKey: beats.hop_1.choices.hop_action
+      value: ಜಿಗಿ
+- id: wind_sound
+  type: narration
+  illustration: illustrations/garden_path.svg
+  textKey: beats.wind_sound.narration
+  audioKey: audio/kn-IN/wind_sound.wav
+  transitions:
+    next: wind_imitate
+- id: wind_imitate
+  type: sound_prompt
+  illustration: illustrations/garden_path.svg
+  textKey: beats.wind_imitate.prompt
+  hintKey: beats.wind_imitate.hint
+  audioKey: audio/kn-IN/wind_imitate.wav
+  transitions:
+    onSuccess: pot_sound
+    onMaxAttempts: pot_sound
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_sh
+      labelKey: beats.wind_imitate.choices.say_sh
+      value: ಶ್ ಶ್
+- id: pot_sound
+  type: narration
+  illustration: illustrations/pot_mystery.svg
+  textKey: beats.pot_sound.narration
+  audioKey: audio/kn-IN/pot_sound.wav
+  sfx: twinkle
+  transitions:
+    next: imitate_bho
+- id: imitate_bho
+  type: sound_prompt
+  illustration: illustrations/pot_mystery.svg
+  textKey: beats.imitate_bho.prompt
+  hintKey: beats.imitate_bho.hint
+  audioKey: audio/kn-IN/imitate_bho.wav
+  transitions:
+    onSuccess: guess_bho
+    onMaxAttempts: guess_bho
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_bho
+      labelKey: beats.imitate_bho.choices.say_bho
+      value: ಭೊ ಭೊ
+- id: guess_bho
+  type: choice
+  illustration: illustrations/pot_mystery.svg
+  textKey: beats.guess_bho.prompt
+  hintKey: beats.guess_bho.hint
+  audioKey: audio/kn-IN/guess_bho.wav
+  transitions:
+    branches:
+      cat: cat_wrong
+      dog: reveal_bho
+    onMaxAttempts: reveal_bho
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: cat
+      labelKey: beats.guess_bho.options.cat
+      setVariable:
+        heard: cat
+    - id: dog
+      labelKey: beats.guess_bho.options.dog
+      setVariable:
+        heard: dog
+- id: cat_wrong
+  type: narration
+  illustration: illustrations/pot_mystery.svg
+  textKey: beats.cat_wrong.narration
+  audioKey: audio/kn-IN/cat_wrong.wav
+  transitions:
+    next: reveal_bho
+- id: reveal_bho
+  type: narration
+  illustration: illustrations/dog_reveal.svg
+  textKey: beats.reveal_bho.narration
+  audioKey: audio/kn-IN/reveal_bho.wav
+  sfx: sparkle
+  transitions:
+    next: dog_friend
+- id: dog_friend
+  type: narration
+  illustration: illustrations/dog_reveal.svg
+  textKey: beats.dog_friend.narration
+  audioKey: audio/kn-IN/dog_friend.wav
+  transitions:
+    next: hop_2
+- id: hop_2
+  type: movement_prompt
+  illustration: illustrations/garden_path.svg
+  textKey: beats.hop_2.prompt
+  hintKey: beats.hop_2.hint
+  audioKey: audio/kn-IN/hop_2.wav
+  transitions:
+    onSuccess: grass_sound
+    onMaxAttempts: grass_sound
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: hop_feet
+    requiredTaps: 3
+    quickChoices:
+    - id: hop_action
+      labelKey: beats.hop_2.choices.hop_action
+      value: ಜಿಗಿ
+- id: grass_sound
+  type: narration
+  illustration: illustrations/grass_mystery.svg
+  textKey: beats.grass_sound.narration
+  audioKey: audio/kn-IN/grass_sound.wav
+  transitions:
+    next: imitate_quack
+- id: imitate_quack
+  type: sound_prompt
+  illustration: illustrations/grass_mystery.svg
+  textKey: beats.imitate_quack.prompt
+  hintKey: beats.imitate_quack.hint
+  audioKey: audio/kn-IN/imitate_quack.wav
+  transitions:
+    onSuccess: guess_quack
+    onMaxAttempts: guess_quack
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_quack
+      labelKey: beats.imitate_quack.choices.say_quack
+      value: ಕ್ವಾಕ್ ಕ್ವಾಕ್
+- id: guess_quack
+  type: choice
+  illustration: illustrations/grass_mystery.svg
+  textKey: beats.guess_quack.prompt
+  hintKey: beats.guess_quack.hint
+  audioKey: audio/kn-IN/guess_quack.wav
+  transitions:
+    branches:
+      duck: duck_wrong
+      frog: reveal_quack
+    onMaxAttempts: reveal_quack
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: duck
+      labelKey: beats.guess_quack.options.duck
+      setVariable:
+        heard: duck
+    - id: frog
+      labelKey: beats.guess_quack.options.frog
+      setVariable:
+        heard: frog
+- id: duck_wrong
+  type: narration
+  illustration: illustrations/grass_mystery.svg
+  textKey: beats.duck_wrong.narration
+  audioKey: audio/kn-IN/duck_wrong.wav
+  transitions:
+    next: reveal_quack
+- id: reveal_quack
+  type: narration
+  illustration: illustrations/frog_reveal.svg
+  textKey: beats.reveal_quack.narration
+  audioKey: audio/kn-IN/reveal_quack.wav
+  sfx: sparkle
+  transitions:
+    next: frog_friend
+- id: frog_friend
+  type: narration
+  illustration: illustrations/frog_reveal.svg
+  textKey: beats.frog_friend.narration
+  audioKey: audio/kn-IN/frog_friend.wav
+  transitions:
+    next: count_friends
+- id: count_friends
+  type: counting
+  illustration: illustrations/friends_parade.svg
+  textKey: beats.count_friends.prompt
+  hintKey: beats.count_friends.hint
+  audioKey: audio/kn-IN/count_friends.wav
+  transitions:
+    onSuccess: finale_intro
+    onMaxAttempts: count_help
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 3
+    quickChoices:
+    - id: count_2
+      labelKey: beats.count_friends.choices.count_2
+      value: '2'
+    - id: count_3
+      labelKey: beats.count_friends.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.count_friends.choices.count_4
+      value: '4'
+- id: count_help
+  type: narration
+  illustration: illustrations/friends_parade.svg
+  textKey: beats.count_help.narration
+  audioKey: audio/kn-IN/count_help.wav
+  transitions:
+    next: finale_intro
+- id: finale_intro
+  type: narration
+  illustration: illustrations/friends_parade.svg
+  textKey: beats.finale_intro.narration
+  audioKey: audio/kn-IN/finale_intro.wav
+  sfx: celebration
+  transitions:
+    next: finale_voice
+- id: finale_voice
+  type: sound_prompt
+  illustration: illustrations/friends_parade.svg
+  textKey: beats.finale_voice.prompt
+  hintKey: beats.finale_voice.hint
+  audioKey: audio/kn-IN/finale_voice.wav
+  transitions:
+    onSuccess: goodbye
+    onMaxAttempts: goodbye
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_bho2
+      labelKey: beats.finale_voice.choices.say_bho2
+      value: ಭೊ ಭೊ
+    - id: say_koo2
+      labelKey: beats.finale_voice.choices.say_koo2
+      value: ಕೂಕೂ
+    - id: say_quack2
+      labelKey: beats.finale_voice.choices.say_quack2
+      value: ಕ್ವಾಕ್ ಕ್ವಾಕ್
+- id: goodbye
+  type: narration
+  illustration: illustrations/friends_parade.svg
+  textKey: beats.goodbye.narration
+  audioKey: audio/kn-IN/goodbye.wav
+  transitions:
+    next: ending
+- id: ending
+  type: ending
+  illustration: illustrations/ending_garden.svg
+  textKey: beats.ending.narration
+  audioKey: audio/kn-IN/ending.wav
+  reward:
+    id: best_friend_badge
+    titleKey: rewards.best_friend_badge.title
+    descriptionKey: rewards.best_friend_badge.description

@@ -6,8 +6,8 @@ Run from ``backend/``:
     uv run python scripts/prerender_audio.py --story muni_and_the_lost_star --voice both
     uv run python scripts/prerender_audio.py --voice male --force
 
-``--engine svara`` (default) uses the Svara Kannada speakers; `--engine mms-tts-kan` falls back
-to the old single-speaker model.
+``--engine mms-tts-kan`` (default, the app's shipped default) uses the single-speaker
+model; `--engine svara` renders with the real Kannada female/male speakers instead.
 
 Female clips are committed to git; male clips are generated locally and stay gitignored.
 Existing clips are skipped unless ``--force`` is given, so a re-run only fills the gaps.
@@ -103,8 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--engine",
         choices=("svara", "mms-tts-kan"),
-        default="svara",
-        help="TTS engine to render with (default: svara, real Kannada speakers)",
+        default="mms-tts-kan",
+        help="TTS engine to render with (default: mms-tts-kan, the app default)",
     )
     parser.add_argument("--dry-run", action="store_true", help="List what would be rendered, write nothing")
     args = parser.parse_args(argv)

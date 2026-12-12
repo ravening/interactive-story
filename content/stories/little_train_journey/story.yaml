@@ -1,0 +1,424 @@
+storyId: little_train_journey
+defaultLanguage: kn-IN
+supportedLanguages:
+- kn-IN
+ageRange:
+- 4
+- 7
+estimatedDurationMinutes: 11
+characters:
+- id: raju
+  nameKey: characters.raju
+- id: train
+  nameKey: characters.train
+startBeatId: intro
+beats:
+- id: intro
+  type: narration
+  illustration: illustrations/station_morning.svg
+  textKey: beats.intro.narration
+  audioKey: audio/kn-IN/intro.wav
+  sfx: sparkle
+  transitions:
+    next: driver_question
+- id: driver_question
+  type: speech_question
+  illustration: illustrations/station_morning.svg
+  textKey: beats.driver_question.prompt
+  hintKey: beats.driver_question.hint
+  audioKey: audio/kn-IN/driver_question.wav
+  transitions:
+    onSuccess: whistle_narr
+    onMaxAttempts: whistle_narr
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_raju
+      labelKey: beats.driver_question.choices.say_raju
+      value: ರಾಜು
+- id: whistle_narr
+  type: narration
+  illustration: illustrations/station_morning.svg
+  textKey: beats.whistle_narr.narration
+  audioKey: audio/kn-IN/whistle_narr.wav
+  sfx: twinkle
+  transitions:
+    next: whistle_sound
+- id: whistle_sound
+  type: sound_prompt
+  illustration: illustrations/station_morning.svg
+  textKey: beats.whistle_sound.prompt
+  hintKey: beats.whistle_sound.hint
+  audioKey: audio/kn-IN/whistle_sound.wav
+  transitions:
+    onSuccess: cow_intro
+    onMaxAttempts: cow_intro
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_poo
+      labelKey: beats.whistle_sound.choices.say_poo
+      value: ಪೂ ಪೂ
+- id: cow_intro
+  type: narration
+  illustration: illustrations/cow_station.svg
+  textKey: beats.cow_intro.narration
+  audioKey: audio/kn-IN/cow_intro.wav
+  transitions:
+    next: cow_sound
+- id: cow_sound
+  type: speech_question
+  illustration: illustrations/cow_station.svg
+  textKey: beats.cow_sound.prompt
+  hintKey: beats.cow_sound.hint
+  audioKey: audio/kn-IN/cow_sound.wav
+  transitions:
+    onSuccess: board_cow
+    onMaxAttempts: board_cow
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_amba
+      labelKey: beats.cow_sound.choices.say_amba
+      value: ಅಂಬಾ
+- id: board_cow
+  type: movement_prompt
+  illustration: illustrations/cow_station.svg
+  textKey: beats.board_cow.prompt
+  hintKey: beats.board_cow.hint
+  audioKey: audio/kn-IN/board_cow.wav
+  transitions:
+    onSuccess: hills_narr
+    onMaxAttempts: hills_narr
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: step_feet
+    requiredTaps: 2
+    quickChoices:
+    - id: step_action
+      labelKey: beats.board_cow.choices.step_action
+      value: ಹೆಜ್ಜೆ
+- id: hills_narr
+  type: narration
+  illustration: illustrations/fields_travel.svg
+  textKey: beats.hills_narr.narration
+  audioKey: audio/kn-IN/hills_narr.wav
+  sfx: twinkle
+  transitions:
+    next: wheels_clap
+- id: wheels_clap
+  type: sound_prompt
+  illustration: illustrations/fields_travel.svg
+  textKey: beats.wheels_clap.prompt
+  hintKey: beats.wheels_clap.hint
+  audioKey: audio/kn-IN/wheels_clap.wav
+  transitions:
+    onSuccess: junction
+    onMaxAttempts: junction
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: clap
+    minSoundCount: 1
+    quickChoices:
+    - id: say_chaka
+      labelKey: beats.wheels_clap.choices.say_chaka
+      value: ಚಕ ಚಕ
+- id: junction
+  type: choice
+  illustration: illustrations/junction_signs.svg
+  textKey: beats.junction.prompt
+  hintKey: beats.junction.hint
+  audioKey: audio/kn-IN/junction.wav
+  transitions:
+    branches:
+      meadow: meadow_1
+      river: river_1
+    onMaxAttempts: meadow_1
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    options:
+    - id: meadow
+      labelKey: beats.junction.options.meadow
+      setVariable:
+        route: meadow
+    - id: river
+      labelKey: beats.junction.options.river
+      setVariable:
+        route: river
+- id: meadow_1
+  type: narration
+  illustration: illustrations/meadow_route.svg
+  textKey: beats.meadow_1.narration
+  audioKey: audio/kn-IN/meadow_1.wav
+  sfx: sparkle
+  transitions:
+    next: meadow_colour
+- id: meadow_colour
+  type: speech_question
+  illustration: illustrations/meadow_route.svg
+  textKey: beats.meadow_colour.prompt
+  hintKey: beats.meadow_colour.hint
+  audioKey: audio/kn-IN/meadow_colour.wav
+  transitions:
+    onSuccess: meadow_2
+    onMaxAttempts: meadow_2
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_yellow
+      labelKey: beats.meadow_colour.choices.say_yellow
+      value: ಹಳದಿ
+- id: meadow_2
+  type: narration
+  illustration: illustrations/meadow_route.svg
+  textKey: beats.meadow_2.narration
+  audioKey: audio/kn-IN/meadow_2.wav
+  transitions:
+    next: monkey_intro
+- id: river_1
+  type: narration
+  illustration: illustrations/river_route.svg
+  textKey: beats.river_1.narration
+  audioKey: audio/kn-IN/river_1.wav
+  sfx: twinkle
+  transitions:
+    next: river_count
+- id: river_count
+  type: counting
+  illustration: illustrations/ducks_river.svg
+  textKey: beats.river_count.prompt
+  hintKey: beats.river_count.hint
+  audioKey: audio/kn-IN/river_count.wav
+  transitions:
+    onSuccess: river_2
+    onMaxAttempts: river_2
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 3
+    quickChoices:
+    - id: count_2
+      labelKey: beats.river_count.choices.count_2
+      value: '2'
+    - id: count_3
+      labelKey: beats.river_count.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.river_count.choices.count_4
+      value: '4'
+- id: river_2
+  type: narration
+  illustration: illustrations/river_route.svg
+  textKey: beats.river_2.narration
+  audioKey: audio/kn-IN/river_2.wav
+  transitions:
+    next: monkey_intro
+- id: monkey_intro
+  type: narration
+  illustration: illustrations/monkey_station.svg
+  textKey: beats.monkey_intro.narration
+  audioKey: audio/kn-IN/monkey_intro.wav
+  transitions:
+    next: monkey_sound
+- id: monkey_sound
+  type: sound_prompt
+  illustration: illustrations/monkey_station.svg
+  textKey: beats.monkey_sound.prompt
+  hintKey: beats.monkey_sound.hint
+  audioKey: audio/kn-IN/monkey_sound.wav
+  transitions:
+    onSuccess: monkey_board
+    onMaxAttempts: monkey_board
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_kichi
+      labelKey: beats.monkey_sound.choices.say_kichi
+      value: ಕಿಚಿ ಕಿಚಿ
+- id: monkey_board
+  type: counting
+  illustration: illustrations/monkey_station.svg
+  textKey: beats.monkey_board.prompt
+  hintKey: beats.monkey_board.hint
+  audioKey: audio/kn-IN/monkey_board.wav
+  transitions:
+    onSuccess: driver_wave
+    onMaxAttempts: driver_wave
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 3
+    quickChoices:
+    - id: count_2
+      labelKey: beats.monkey_board.choices.count_2
+      value: '2'
+    - id: count_3
+      labelKey: beats.monkey_board.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.monkey_board.choices.count_4
+      value: '4'
+- id: driver_wave
+  type: narration
+  illustration: illustrations/monkey_station.svg
+  textKey: beats.driver_wave.narration
+  audioKey: audio/kn-IN/driver_wave.wav
+  sfx: sparkle
+  reward:
+    id: train_friend_badge
+    titleKey: rewards.train_friend_badge.title
+    descriptionKey: rewards.train_friend_badge.description
+  transitions:
+    next: tunnel_intro
+- id: tunnel_intro
+  type: narration
+  illustration: illustrations/tunnel_dark.svg
+  textKey: beats.tunnel_intro.narration
+  audioKey: audio/kn-IN/tunnel_intro.wav
+  transitions:
+    next: tunnel_sing
+- id: tunnel_sing
+  type: sound_prompt
+  illustration: illustrations/tunnel_dark.svg
+  textKey: beats.tunnel_sing.prompt
+  hintKey: beats.tunnel_sing.hint
+  audioKey: audio/kn-IN/tunnel_sing.wav
+  transitions:
+    onSuccess: goat_intro
+    onMaxAttempts: goat_intro
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: sing_la
+      labelKey: beats.tunnel_sing.choices.sing_la
+      value: ಲಾ ಲಾ
+- id: goat_intro
+  type: narration
+  illustration: illustrations/goat_station.svg
+  textKey: beats.goat_intro.narration
+  audioKey: audio/kn-IN/goat_intro.wav
+  sfx: twinkle
+  transitions:
+    next: goat_sound
+- id: goat_sound
+  type: speech_question
+  illustration: illustrations/goat_station.svg
+  textKey: beats.goat_sound.prompt
+  hintKey: beats.goat_sound.hint
+  audioKey: audio/kn-IN/goat_sound.wav
+  transitions:
+    onSuccess: dance_move
+    onMaxAttempts: dance_move
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    quickChoices:
+    - id: say_mee
+      labelKey: beats.goat_sound.choices.say_mee
+      value: ಮೇ ಮೇ
+- id: dance_move
+  type: movement_prompt
+  illustration: illustrations/station_picnic.svg
+  textKey: beats.dance_move.prompt
+  hintKey: beats.dance_move.hint
+  audioKey: audio/kn-IN/dance_move.wav
+  transitions:
+    onSuccess: mountain_view
+    onMaxAttempts: mountain_view
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    targetId: dance_feet
+    requiredTaps: 4
+    quickChoices:
+    - id: dance_action
+      labelKey: beats.dance_move.choices.dance_action
+      value: ಕುಣಿ
+- id: mountain_view
+  type: narration
+  illustration: illustrations/mountain_picnic.svg
+  textKey: beats.mountain_view.narration
+  audioKey: audio/kn-IN/mountain_view.wav
+  sfx: sparkle
+  transitions:
+    next: count_passengers
+- id: count_passengers
+  type: counting
+  illustration: illustrations/mountain_picnic.svg
+  textKey: beats.count_passengers.prompt
+  hintKey: beats.count_passengers.hint
+  audioKey: audio/kn-IN/count_passengers.wav
+  transitions:
+    onSuccess: picnic_intro
+    onMaxAttempts: picnic_intro
+  interaction:
+    mode: speech
+    maxAttempts: 3
+    expectedNumber: 3
+    quickChoices:
+    - id: count_2
+      labelKey: beats.count_passengers.choices.count_2
+      value: '2'
+    - id: count_3
+      labelKey: beats.count_passengers.choices.count_3
+      value: '3'
+    - id: count_4
+      labelKey: beats.count_passengers.choices.count_4
+      value: '4'
+- id: picnic_intro
+  type: narration
+  illustration: illustrations/mountain_picnic.svg
+  textKey: beats.picnic_intro.narration
+  audioKey: audio/kn-IN/picnic_intro.wav
+  sfx: celebration
+  transitions:
+    next: finale_whistle
+- id: finale_whistle
+  type: sound_prompt
+  illustration: illustrations/mountain_picnic.svg
+  textKey: beats.finale_whistle.prompt
+  hintKey: beats.finale_whistle.hint
+  audioKey: audio/kn-IN/finale_whistle.wav
+  transitions:
+    onSuccess: goodbye
+    onMaxAttempts: goodbye
+  interaction:
+    mode: sound_or_speech
+    maxAttempts: 3
+    expectedSoundEvent: voice_energy
+    minSoundCount: 1
+    quickChoices:
+    - id: say_poo2
+      labelKey: beats.finale_whistle.choices.say_poo2
+      value: ಪೂ ಪೂ
+- id: goodbye
+  type: narration
+  illustration: illustrations/station_picnic.svg
+  textKey: beats.goodbye.narration
+  audioKey: audio/kn-IN/goodbye.wav
+  transitions:
+    next: ending
+- id: ending
+  type: ending
+  illustration: illustrations/ending_station.svg
+  textKey: beats.ending.narration
+  audioKey: audio/kn-IN/ending.wav
+  reward:
+    id: journey_badge
+    titleKey: rewards.journey_badge.title
+    descriptionKey: rewards.journey_badge.description

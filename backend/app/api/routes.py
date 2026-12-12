@@ -1,5 +1,7 @@
 from collections import defaultdict
+import subprocess
 from typing import Literal
+import wave
 from fastapi import (
     APIRouter,
     Depends,
@@ -127,6 +129,33 @@ def _require_parent_pin(
         raise HTTPException(status_code=403, detail="Valid X-Parent-Pin header required")
 
 
+MAX_AUDIO_UPLOAD_BYTES = 10_000_000
+
+
+async def _read_audio_upload(audio: UploadFile) -> bytes:
+    raw = await audio.read()
+    if not raw:
+        raise HTTPException(status_code=400, detail="Audio upload is empty")
+    if len(raw) > MAX_AUDIO_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Audio upload is too large")
+    return raw
+
+
+def _transcribe_or_bad_request(write):
+    """Run a transcription, turning undecodable audio into a friendly 400.
+
+    ffmpeg failing on garbage bytes (or missing entirely) used to bubble up as
+    a bare 500 and strand the child on a generic error banner.
+    """
+    try:
+        return write()
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, FileNotFoundError, wave.Error, EOFError) as exc:
+        raise HTTPException(
+            status_code=400,
+            detail="Could not hear that recording. Please speak again.",
+        ) from exc
+
+
 def _load_session_context(
     session_id: str,
     repo: StoryRepository,
@@ -167,7 +196,7 @@ def _attach_turn_audio(
             # Never fail a story turn if local TTS cache generation hits a transient error
             return None
 
-    if result.outcome in {"retry", "hint", "progress", "safety_paused"}:
+    if result.outcome in {"retry", "hint", "progress", "safety_paused", "silence_wait"}:
         result.feedbackAudioUrl = render(result.feedbackText)
 
     if result.praiseText:
@@ -395,7 +424,7 @@ async def test_kannada_stt(
     speech_service: LocalKannadaSpeechService = Depends(get_speech_service),
 ):
     settings = settings_store.get_settings()
-    raw = await audio.read()
+    raw = await _read_audio_upload(audio)
     prompt = None
     story = None
     locale = None
@@ -404,17 +433,20 @@ async def test_kannada_stt(
             story, locale = repo.get_story(storyId, "kn-IN")
             prompt = engine.build_stt_prompt_for_beat(story, locale, beatId)
         except Exception:
-            pass
+            prompt = None
 
-    stt = speech_service.transcribe_kannada_audio(
-        audio_bytes=raw,
-        filename_hint=audio.filename or "audio.webm",
-        model_name=settings.sttModel,
-        initial_prompt=prompt,
-        language_mode=settings.sttLanguageMode,
-        engine=settings.sttEngine,
-        model_path=settings.sttModelPath or None,
-    )
+    def _run_test_stt():
+        return speech_service.transcribe_kannada_audio(
+            audio_bytes=raw,
+            filename_hint=audio.filename or "audio.webm",
+            model_name=settings.sttModel,
+            initial_prompt=prompt,
+            language_mode=settings.sttLanguageMode,
+            engine=settings.sttEngine,
+            model_path=settings.sttModelPath or None,
+        )
+
+    stt = _transcribe_or_bad_request(_run_test_stt)
 
     intent_summary = None
     if story and locale and beatId and not stt.is_silence:
@@ -584,23 +616,26 @@ async def submit_voice_turn(
     if not settings.voiceEnabled or settings.touchOnlyMode:
         raise HTTPException(status_code=403, detail="Voice input disabled by parent permissions")
 
-    raw = await audio.read()
+    raw = await _read_audio_upload(audio)
     beat = story.beat_map()[session.currentBeatId]
     prompt = engine.build_stt_prompt_for_beat(story, locale, session.currentBeatId)
     def evaluate_for_beat(transcript: str) -> tuple[bool, float]:
         intent = engine.intent_engine.classify_and_evaluate(beat, locale, transcript)
         return intent.matched, intent.confidence
 
-    stt = speech_service.transcribe_bilingual(
-        audio_bytes=raw,
-        filename_hint=audio.filename or "utterance.webm",
-        model_name=settings.sttModel,
-        initial_prompt=prompt,
-        language_mode=settings.sttLanguageMode,
-        evaluate=evaluate_for_beat,
-        engine=settings.sttEngine,
-        model_path=settings.sttModelPath or None,
-    )
+    def _run_voice_stt():
+        return speech_service.transcribe_bilingual(
+            audio_bytes=raw,
+            filename_hint=audio.filename or "utterance.webm",
+            model_name=settings.sttModel,
+            initial_prompt=prompt,
+            language_mode=settings.sttLanguageMode,
+            evaluate=evaluate_for_beat,
+            engine=settings.sttEngine,
+            model_path=settings.sttModelPath or None,
+        )
+
+    stt = _transcribe_or_bad_request(_run_voice_stt)
 
     if stt.is_silence and stt.rms_energy < 0.045:
         res = engine._build_result(

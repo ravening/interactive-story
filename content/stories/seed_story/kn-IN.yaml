@@ -1,0 +1,295 @@
+language: kn-IN
+title: ಒಂದು ಬೀಜದ ಕತೆ
+subtitle: ಬೀಜದಿಂದ ಹೂವಿನವರೆಗೆ ನೀರಿನ ಪಯಣ
+theme: ಬೆಳವಣಿಗೆ ಮತ್ತು ಕಾಳಜಿ
+characters:
+  meera: ಪುಟ್ಟ ಮೀರಾ
+  ajji: ಅಜ್ಜಿ
+pronunciation:
+  tts: {}
+rewards:
+  blooming_badge:
+    title: ಹೂವು ಗೆಳೆಯ
+    description: ನೀನು ಹೂವನ್ನು ಅರಳಿಸಿದೆ!
+  gardener_badge:
+    title: ತೋಟಗಾರ ಸ್ನೇಹಿತ
+    description: ನೀನು ಬೀಜದಿಂದ ಹೂವು ಬೆಳೆಸಿದೆ!
+feedback:
+  retry:
+  - ಪರವಾಗಿಲ್ಲ ಪುಟ್ಟಾ! ಇನ್ನೊಂದು ಸಲ ಹೇಳು.
+  - ಹತ್ತಿರ ಬಂದಿದಿ! ಮತ್ತೊಮ್ಮೆ ನಗುತ್ತಾ ಹೇಳು.
+  success:
+  - ಭಲೇ! ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದಿ!
+  - ಶಭಾಷ್! ನೀನು ಮಾಡಿದ್ದು ಸರಿ!
+  praise:
+  - ಭಲೇ! ಸರಿಯಾದ ಉತ್ತರ — {answer}!
+  - ಶಭಾಷ್! {answer} ಅಂತ ಸರಿಯಾಗಿ ಹೇಳಿದಿ!
+  praiseAfterRetry:
+  - ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿದಿ! ಈಗ ಸರಿ — {answer}!
+  - ಸೋಲಲಿಲ್ಲ! ಭಲೇ, {answer} ಸರಿ!
+  praiseBilingual:
+  - ಭಲೇ! ಸರಿ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಕರೀತಾರೆ!
+  - ಚೆನ್ನಾಗಿದೆ! ಕನ್ನಡದಲ್ಲಿ {answer} ಅಂತ ಹೇಳ್ತಾರೆ!
+  safetyPause: ಒಂದು ಕ್ಷಣ ನಿಲ್ಲೋಣ. ಅಮ್ಮ ಅಥವಾ ಅಪ್ಪನನ್ನು ಕರೆಯೋಣ.
+beats:
+  intro:
+    narration: ಬೆಳಗ್ಗೆ ಆಯ್ತು. ಮೀರಾ ಅಜ್ಜಿ ಜೊತೆ ತೋಟಕ್ಕೆ ಬಂದಳು.
+  greet_ajji:
+    prompt: ಅಜ್ಜಿಗೆ ನಮಸ್ಕಾರ ಹೇಳು!
+    hint: ನಮಸ್ಕಾರ ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_namaskara: ನಮಸ್ಕಾರ!
+    acceptedPatterns:
+    - ನಮಸ್ಕಾರ
+    romanizedPatterns:
+    - namaskara
+    englishPatterns:
+    - hello
+    - namaste
+  seed_find:
+    narration: ಮಣ್ಣಿನಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ ಬೀಜ ಸಿಕ್ಕಿತು! ಮೀರಾ ನಕ್ಕಿತು.
+  seed_question:
+    prompt: ಬೀಜ ಹೇಗಿದೆ? ಸಣ್ಣದು ಅಂತ ಹೇಳು!
+    hint: ಸಣ್ಣದು ಅಂತ ಹೇಳು.
+    choices:
+      say_small: ಸಣ್ಣದು!
+    acceptedPatterns:
+    - ಸಣ್ಣದು
+    - ಚಿಕ್ಕದು
+    romanizedPatterns:
+    - sannadu
+    englishPatterns:
+    - small
+    - little
+  dig_move:
+    prompt: ಮಣ್ಣು ತೋಡೋಣ! ಮೂರು ಸಲ ತಟ್ಟು!
+    hint: ಮೂರು ಸಲ ತಟ್ಟು, ಅಥವಾ ತೋಡು ಅಂತ ಹೇಳು.
+    choices:
+      dig_action: ತೋಡು!
+    acceptedPatterns:
+    - ತೋಡು
+    - ಮಣ್ಣು ತೋಡು
+    romanizedPatterns:
+    - thodu
+    englishPatterns:
+    - dig
+  pot_ready:
+    narration: ಮಡಕೆ ಸಿದ್ಧವಾಯಿತು. ಮಣ್ಣು ಮೆದುವಾಗಿದೆ.
+  pot_choice:
+    prompt: ಬೀಜ ಎಲ್ಲಿಡೋಣ? ಕಿಟಕಿಯಲ್ಲಾ, ತೋಟದಲ್ಲಾ?
+    hint: ಎಲ್ಲಿ ಇಡೋಣ ಪುಟ್ಟಾ?
+    options:
+      window: ಕಿಟಕಿ
+      garden: ತೋಟ
+    acceptedPatterns:
+      window:
+      - ಕಿಟಕಿ
+      garden:
+      - ತೋಟ
+    romanizedPatterns:
+      window:
+      - kitaki
+      garden:
+      - thota
+    englishPatterns:
+      window:
+      - window
+      garden:
+      - garden
+  window_1:
+    narration: ಕಿಟಕಿಯ ಮಡಕೆಯಲ್ಲಿ ಬೀಜ ಮಲಗಿತು. ಬೆಳಕು ಬಂತು.
+  garden_1:
+    narration: ತೋಟದ ಮಣ್ಣಿನಲ್ಲಿ ಬೀಜ ಮಲಗಿತು. ಗಾಳಿ ಬಂತು.
+  water_intro:
+    narration: ಈಗ ನೀರು ಬೇಕು. ಹನಿ ಹನಿಯಾಗಿ ಹಾಕೋಣ.
+  water_move:
+    prompt: ಮೆಲ್ಲನೆ ನೀರು ಹಾಕು! ಮೂರು ಸಲ ಹಾಕು!
+    hint: ಮೂರು ಸಲ ಹಾಕು, ಅಥವಾ ನೀರು ಅಂತ ಹೇಳು.
+    choices:
+      pour_action: ನೀರು!
+    acceptedPatterns:
+    - ನೀರು
+    - ನೀರು ಹಾಕು
+    romanizedPatterns:
+    - neeru
+    englishPatterns:
+    - water
+  rain_sound:
+    prompt: ಮಳೆ ಬಂತು! ಚಿಟ ಚಿಟ ಸದ್ದು ಕೇಳು. ನೀನೂ ಹೇಳು!
+    hint: ಚಿಟ ಚಿಟ ಅಂತ ಹೇಳು.
+    choices:
+      say_chita: ಚಿಟ ಚಿಟ!
+    acceptedPatterns:
+    - ಚಿಟ ಚಿಟ
+    - ಚಿಟ
+    romanizedPatterns:
+    - chita chita
+    englishPatterns:
+    - pitter patter
+    - rain
+  wait_narr:
+    narration: ಒಂದು ದಿನ... ಎರಡು ದಿನ... ಮೂರು ದಿನ ಕಾಯೋಣ.
+  day_count:
+    prompt: ಎಷ್ಟು ದಿನ ಕಾಯ್ದೆವು? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು ದಿನ!
+    choices:
+      count_2: ಎರಡು
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+    acceptedPatterns:
+    - ಮೂರು
+    - ಮೂರು ದಿನ
+    romanizedPatterns:
+    - mooru
+    englishPatterns:
+    - three
+  sprout_reveal:
+    narration: ಮಣ್ಣಿನಿಂದ ಚಿಕ್ಕ ಚಿಗುರು ಬಂತು! ಹಸಿರು ಚಿಗುರು!
+  sprout_question:
+    prompt: ಏನು ಬಂತು ಮಣ್ಣಿನಿಂದ? ಚಿಗುರು ಅಂತ ಹೇಳು!
+    hint: ಚಿಗುರು ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_sprout: ಚಿಗುರು!
+    acceptedPatterns:
+    - ಚಿಗುರು
+    romanizedPatterns:
+    - chiguru
+    englishPatterns:
+    - sprout
+    - shoot
+  care_choice:
+    prompt: ಚಿಗುರು ಎಲ್ಲಿರಲಿ? ಬಿಸಿಲಲ್ಲಾ, ನೆರಳಲ್ಲಾ?
+    hint: ಎಲ್ಲಿ ಇಡೋಣ?
+    options:
+      sun: ಬಿಸಿಲು
+      shade: ನೆರಳು
+    acceptedPatterns:
+      sun:
+      - ಬಿಸಿಲು
+      shade:
+      - ನೆರಳು
+    romanizedPatterns:
+      sun:
+      - bisilu
+      shade:
+      - neralu
+    englishPatterns:
+      sun:
+      - sun
+      - sunny
+      shade:
+      - shade
+  sun_1:
+    narration: ಬಿಸಿಲಿತ್ತು. ಚಿಗುರು ನಗ್ತಾ ಎತ್ತರ ಆಯ್ತು!
+  sun_question:
+    prompt: ಬಿಸಿಲು ಹೇಗಿದೆ? ಬೆಚ್ಚಗೆ ಅಂತ ಹೇಳು!
+    hint: ಬೆಚ್ಚಗೆ ಅಂತ ಹೇಳು.
+    choices:
+      say_warm: ಬೆಚ್ಚಗೆ!
+    acceptedPatterns:
+    - ಬೆಚ್ಚಗೆ
+    romanizedPatterns:
+    - bechage
+    englishPatterns:
+    - warm
+  shade_1:
+    narration: ನೆರಳಿತ್ತು. ಚಿಗುರು ಸುಸ್ತಾಗಿ ತಲೆ ತಗ್ಗಿಸಿತು.
+  shade_help:
+    narration: ಅಜ್ಜಿ ನಕ್ಕಳು. ಬಿಸಿಲಿಗೆ ಒಯ್ಯೋಣ ಅಂದಳು.
+  leaves_count:
+    prompt: ಹಸಿರು ಎಲೆ ಎಷ್ಟು? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು ಎಲೆ!
+    choices:
+      count_3: ಮೂರು
+      count_4: ನಾಲ್ಕು
+      count_5: ಐದು
+    acceptedPatterns:
+    - ನಾಲ್ಕು
+    - ನಾಲ್ಕು ಎಲೆ
+    romanizedPatterns:
+    - naalu
+    englishPatterns:
+    - four
+  leaf_colour:
+    prompt: ಎಲೆ ಯಾವ ಬಣ್ಣ? ಹಸಿರು ಅಂತ ಹೇಳು!
+    hint: ಹಸಿರು ಅಂತ ಹೇಳು ಪುಟ್ಟಾ.
+    choices:
+      say_green: ಹಸಿರು!
+    acceptedPatterns:
+    - ಹಸಿರು
+    romanizedPatterns:
+    - hasiru
+    englishPatterns:
+    - green
+  bud_intro:
+    narration: ಒಂದು ಮೊಗ್ಗು ಬಂತು. ಚಿಕ್ಕ ಮೊಗ್ಗು!
+  bee_sound:
+    prompt: ದುಂಬಿ ಬಂತು! ಝುಂ ಝುಂ ಸದ್ದು ನೀನೂ ಮಾಡು!
+    hint: ಝುಂ ಝುಂ ಅಂತ ಹೇಳು.
+    choices:
+      say_jhum: ಝುಂ ಝುಂ!
+    acceptedPatterns:
+    - ಝುಂ ಝುಂ
+    - ಝುಂ
+    romanizedPatterns:
+    - jhum jhum
+    englishPatterns:
+    - buzz buzz
+    - buzz
+  butterfly_colour:
+    prompt: ಚಿಟ್ಟೆ ಯಾವ ಬಣ್ಣದ್ದು? ಹಳದಿ ಅಂತ ಹೇಳು!
+    hint: ಹಳದಿ ಅಂತ ಹೇಳು.
+    choices:
+      say_yellow: ಹಳದಿ!
+    acceptedPatterns:
+    - ಹಳದಿ
+    romanizedPatterns:
+    - haladi
+    englishPatterns:
+    - yellow
+  flower_open:
+    narration: ಮೊಗ್ಗು ತೆರೆಯಿತು! ದೊಡ್ಡ ಹೂವು ಅರಳಿತು!
+  smell_flower:
+    prompt: ಹೂವು ಹೇಗಿದೆ? ಘಮ ಅಂತ ಹೇಳು!
+    hint: ಘಮ ಘಮ ಅಂತ ಹೇಳು.
+    choices:
+      say_ghama: ಘಮ!
+    acceptedPatterns:
+    - ಘಮ
+    - ಘಮ ಘಮ
+    romanizedPatterns:
+    - ghama
+    englishPatterns:
+    - smell
+    - nice smell
+  petal_count:
+    prompt: ಹೂವಿನ ಎಸಳು ಎಷ್ಟು? ಎಣಿಸು!
+    hint: ಒಂದು, ಎರಡು, ಮೂರು, ನಾಲ್ಕು, ಐದು!
+    choices:
+      count_4: ನಾಲ್ಕು
+      count_5: ಐದು
+      count_6: ಆರು
+    acceptedPatterns:
+    - ಐದು
+    - ಐದು ಎಸಳು
+    romanizedPatterns:
+    - aidu
+    englishPatterns:
+    - five
+  finale_sing:
+    prompt: ಹೂವಿಗಾಗಿ ಹಾಡೋಣ! ಲಾ ಲಾ ಅಂತ ಹೇಳು!
+    hint: ಲಾ ಲಾ ಅಂತ ಹಾಡು.
+    choices:
+      sing_la: ಲಾ ಲಾ!
+    acceptedPatterns:
+    - ಲಾ ಲಾ
+    - ಲಾಲಾ
+    romanizedPatterns:
+    - la la
+    englishPatterns:
+    - la la
+    - sing
+  ajji_gift:
+    narration: ಮೀರಾ ಹೂವನ್ನು ಅಜ್ಜಿಗೆ ಕೊಟ್ಟಳು. ಅಜ್ಜಿ ಖುಷಿಯಾದಳು!
+  ending:
+    narration: ಕಥೆ ಮುಗಿಯಿತು. ನೀನು ಒಳ್ಳೆಯ ತೋಟಗಾರ! ಮತ್ತೆ ಬೆಳೆಸೋಣ್ವಾ!
